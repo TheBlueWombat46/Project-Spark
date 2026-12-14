@@ -111,4 +111,4 @@ Each row is already implemented so it can be reviewed. "Alternative" is what cha
 
 | ID | Proposal | Status |
 | --- | --- | --- |
-| D-M4a-12 | Ship the catalog from MTGJSON (MIT) instead of Scryfall. Scryfall stays as a build-time cross-check (never shipped) and as the source of linked card images. This reverses the "Scryfall primary" part of D-M2-02 for the shipped data. | Awaiting owner decision |
+| D-M4a-12 | Ship the catalog from MTGJSON (MIT) instead of Scryfall. Scryfall stays as a build-time cross-check (never shipped) and as the source of linked card images. This reverses the "Scryfall primary" part of D-M2-02 for the shipped data. | **Deferred by owner, 13 Dec 2026.** Stay on Scryfall. Switch if Scryfall restricts access or raises a concern, or before a wide public launch if the risk looks real. The adapters already support it (estimate 3–5 h). |
