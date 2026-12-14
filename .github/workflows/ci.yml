@@ -1,0 +1,37 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/catalog } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - run: python -I -m pytest -q tests
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/web/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      # CI uses the small catalog built from committed real-record fixtures; the full build needs provider files.
+      - run: pip install -r ../../services/catalog/requirements.txt && cd ../../services/catalog && python -m mtgc_catalog.build --sources tests/fixtures --out ../../apps/web/public/catalog --scope test
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+        env: { PW_CHANNEL: chromium }
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with: { name: web-dist, path: apps/web/dist }

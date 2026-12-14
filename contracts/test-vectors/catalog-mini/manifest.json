@@ -1,0 +1,467 @@
+{
+ "format": "mtgc-catalog/1",
+ "buildId": "cat-20261213-fa34c931",
+ "scope": "test",
+ "asOf": "2026-12-13T22:02:00.451+00:00",
+ "builtAt": "2025-12-13T23:59:00Z",
+ "staleAfterHours": 72,
+ "sources": [
+  {
+   "key": "mtgjson-atomic",
+   "provider": "MTGJSON",
+   "role": "secondary",
+   "file": "AtomicCards.json",
+   "url": "https://mtgjson.com/api/v5/AtomicCards.json.gz",
+   "upstreamVersion": null,
+   "sha256": "d3d823b9c6d78e6f464c337600c00adde1aacbf627db81b9cc3a6ba2eab56885",
+   "termsUrl": "https://mtgjson.com/license/",
+   "attribution": "Cross-checked against MTGJSON (MIT licence).",
+   "precedence": 2,
+   "records": 48
+  },
+  {
+   "key": "scryfall-default",
+   "provider": "Scryfall",
+   "role": "primary",
+   "file": "default_cards.jsonl",
+   "url": null,
+   "upstreamVersion": "2026-12-13T22:07:21.105+00:00",
+   "sha256": "4146a43700c012973baed1476767ae0271bba9daaa1fdb46a39cd5aee927033b",
+   "termsUrl": "https://scryfall.com/docs/api",
+   "attribution": "Card data from Scryfall. Card names, text and images are © Wizards of the Coast.",
+   "precedence": 1,
+   "records": 170
+  },
+  {
+   "key": "scryfall-oracle",
+   "provider": "Scryfall",
+   "role": "primary",
+   "file": "oracle_cards.jsonl",
+   "url": null,
+   "upstreamVersion": "2026-12-13T22:02:00.451+00:00",
+   "sha256": "597d0a94042e5e9637f6ba62e7316aa2865b4da85519cc5129335ad68d968c11",
+   "termsUrl": "https://scryfall.com/docs/api",
+   "attribution": "Card data from Scryfall. Card names, text and images are © Wizards of the Coast.",
+   "precedence": 1,
+   "records": 51
+  }
+ ],
+ "counts": {
+  "cards": 48,
+  "commanders": 24,
+  "printings": 148,
+  "pairOnly": 1,
+  "excluded": {
+   "nonGameLayout": 2,
+   "noPaperPrinting": 1
+  },
+  "inputRecords": {
+   "oracle": 51,
+   "default": 170
+  }
+ },
+ "diff": {
+  "added": 0,
+  "changed": 0,
+  "removed": 0,
+  "previous": 0
+ },
+ "reconciliation": {
+  "used": true,
+  "matched": 48,
+  "onlyPrimary": 0,
+  "onlySecondary": 1,
+  "conflicts": 0,
+  "conflictsByField": {}
+ },
+ "fieldPolicy": {
+  "reviewedOn": "2026-12-13",
+  "reviewBy": "2027-06-13",
+  "fields": {
+   "id": {
+    "source": "companion",
+    "display": true,
+    "export": true,
+    "paid": true
+   },
+   "name": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "layout": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "faces": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "manaValue": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "identity": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "colors": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "types": {
+    "source": "companion",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "subtypes": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "keywords": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "commanderLegality": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "gameChanger": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "commanderRole": {
+    "source": "companion",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "commanderReason": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "commanderBlocked": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "pairings": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "rarities": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "printingCount": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "printingShard": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": true
+   },
+   "images": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "printing.id": {
+    "source": "companion",
+    "display": true,
+    "export": true,
+    "paid": true
+   },
+   "printing.set": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "printing.setName": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "printing.collectorNumber": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "printing.rarity": {
+    "source": "scryfall",
+    "display": true,
+    "export": true,
+    "paid": false
+   },
+   "printing.releasedAt": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "printing.finishes": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "printing.image": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   }
+  }
+ },
+ "keywords": [
+  [
+   "Allons-y!",
+   1
+  ],
+  [
+   "Bad Wolf",
+   1
+  ],
+  [
+   "Bushido",
+   1
+  ],
+  [
+   "Choose a background",
+   1
+  ],
+  [
+   "Crew",
+   3
+  ],
+  [
+   "Deathtouch",
+   1
+  ],
+  [
+   "Doctor's companion",
+   1
+  ],
+  [
+   "Double strike",
+   3
+  ],
+  [
+   "First strike",
+   4
+  ],
+  [
+   "Flying",
+   11
+  ],
+  [
+   "Haste",
+   2
+  ],
+  [
+   "Indestructible",
+   1
+  ],
+  [
+   "Investigate",
+   1
+  ],
+  [
+   "Level Up",
+   1
+  ],
+  [
+   "Lifelink",
+   6
+  ],
+  [
+   "Menace",
+   3
+  ],
+  [
+   "Mill",
+   1
+  ],
+  [
+   "Mutate",
+   1
+  ],
+  [
+   "Partner",
+   4
+  ],
+  [
+   "Partner with",
+   1
+  ],
+  [
+   "Prepared",
+   1
+  ],
+  [
+   "Proliferate",
+   1
+  ],
+  [
+   "Prototype",
+   1
+  ],
+  [
+   "Reach",
+   1
+  ],
+  [
+   "Solved",
+   1
+  ],
+  [
+   "Station",
+   2
+  ],
+  [
+   "Time Travel",
+   1
+  ],
+  [
+   "Timey-Wimey",
+   1
+  ],
+  [
+   "Trample",
+   2
+  ],
+  [
+   "Transform",
+   4
+  ],
+  [
+   "Vigilance",
+   7
+  ],
+  [
+   "Ward",
+   2
+  ]
+ ],
+ "files": {
+  "cards": {
+   "path": "cards.json.gz",
+   "sha256": "e1c791798d283568b18de6fd0a77c86470e47ec2c433cd02645258bdc7b9c6e7",
+   "bytes": 9944
+  },
+  "printings": {
+   "pattern": "printings/{shard}.json.gz",
+   "shards": 64,
+   "sha256": {
+    "00": "d15a5ada4db2df101cdf7fa8f738a2aa2254da893af73a7bed31ded6714e34fc",
+    "01": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "02": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "03": "0592fcbe284d5651be97cecbfacddae0c98587f1f0643fbc6239b64f8b511b40",
+    "04": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "05": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "06": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "07": "a00d06272aad5a9f7f2ce93468d66d616cd5790d6a0dff4c41e3e0a20c871d6a",
+    "08": "824cd1298ee3f1d83d16306bfb34db87555be157cbc553f252156263d808f5a0",
+    "09": "2009f48cd80ba76c1b2926fe11b6931e85ec9c7411edc6c730955a2f55d46448",
+    "10": "d62e411dab7ca29ad946b3d8ee9732f7671d33bb057d3991ac376dec1419ccb4",
+    "11": "60495d59f7b664717a21898ce41f049675058b0b873beca3411ede5e56830d82",
+    "12": "a931eb7ca12be148bd7306a9dc5849894a24c2f2b5cf9b60360f894280035d32",
+    "13": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "14": "07d0ac1a7c63d36ed8f6d6d25b0dd2d285ae45574c7bd1522df6f5e78c037bc2",
+    "15": "04c48b518e224c6b330c0700751c77b9e751aeb9d3d7786062c63908759fd530",
+    "16": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "17": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "18": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "19": "ea7d781a4eb2052c7c38d3863551e53731fa7b091331aa23f3039f882fbed94f",
+    "20": "d91588f1c10e6eca9bcb1792d72251b54545be8335bff5a46740e1ac4948a715",
+    "21": "d30f98cc9582b92fc5ca4063d57e76f16a2e792fcff31e7cbd33c74e40f72e79",
+    "22": "05e413fe8985597c8c5d16d2000da3b9f95554f52bbdb57e76ff7fd23e10dce4",
+    "23": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "24": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "25": "bd639b4c289717eb922e1366c6e75c1a1e49b9a96112e4df125ea9bf482c98cf",
+    "26": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "27": "7a805defd1ef774a79dc7e8ac67f19541a9a58e7c3c1aa5d23ef6ce0fe330040",
+    "28": "1aa00ffdba3f952364115af2ad2b15c13b42a7454f7006d233d006e7c53692f3",
+    "29": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "30": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "31": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "32": "6d09f230d6be88f66fb12681fe5dc5c0291091e779ba24cd0c807d5b50e581ae",
+    "33": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "34": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "35": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "36": "3451b294df67fbad276aa2263f21e614c8883cc2734c1000acc93be12208a649",
+    "37": "16254fd06cc62c5589b77888e057381f16ea01a54136f8e3c4c4ef0c21d11273",
+    "38": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "39": "56fbb9cbbe7b922aad185b1bdf9100bb9572c0bd78714e8f4acd6d66939098f1",
+    "40": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "41": "91e8a8edd47e2944b388c40a0c0987f15808d720ab8cbe5cc6408df3f92486de",
+    "42": "ee2f98e0208a935afb4fe8bd79f8c01e23e9dda26a7e19d61d8ff20ddf2dff49",
+    "43": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "44": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "45": "e607d3b6310d25b1445fca24d5ee4e431693550767aae94d9cbd4eaec68401c2",
+    "46": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "47": "4cb1996a49d2e5c5dc2ef8628fc169bbb24013f2f7f326b11aafb7887bc2d83e",
+    "48": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "49": "6dd78f04d52793e7ce4981b07ef24f55870dacecfeca8c306209da3e985dd627",
+    "50": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "51": "3923d82429f043f034a87db26542c83611e2f0e4355c1e98482a5ad6f4f83542",
+    "52": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "53": "a27a3332fb2d313521e05925cbaae44005b67e7cf90595a5e69035cb14414d75",
+    "54": "054fb295e76c26a26f95ad18d73e7c55fe6b4b3a92aaf04a9b18c08b5044d575",
+    "55": "c49231e416efe4752615ee95d22e108003750683daaece5d9bcee954e4203ef2",
+    "56": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "57": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "58": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "59": "89c4868b4570371600533dc0d6384a6060d99a6cbf1bafadc1771fd48c0985db",
+    "60": "2412dbc5dd593a1de1bd153b29247977196458e8c373a07b3444262465cc5a7a",
+    "61": "aa42e17da4f50b654d69fd2d437791b565a9dfe5f0f8284b220b36c797e2ae68",
+    "62": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9",
+    "63": "4874f1409a3bf289d8fddc9a5c5a54c5f7b427e8ffc247e06367bf13223d42e9"
+   }
+  }
+ },
+ "unknownByDesign": [
+  "commanderProfiles",
+  "popularity",
+  "hiddenGems",
+  "deckCounts",
+  "combos",
+  "prices",
+  "rulings"
+ ]
+}

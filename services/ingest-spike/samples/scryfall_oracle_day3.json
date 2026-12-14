@@ -1,0 +1,95 @@
+{
+ "_note": "SAMPLE SHAPE for the M2 spike. IDs and text are placeholders, not real provider data.",
+ "updated_at": "2026-12-12T21:00:00Z",
+ "data": [
+  {
+   "oracle_id": "00000000-0000-4000-8000-000000000001",
+   "name": "Sample Atraxa",
+   "layout": "normal",
+   "color_identity": [
+    "W",
+    "U",
+    "B",
+    "G"
+   ],
+   "cmc": 4,
+   "type_line": "Legendary Creature \u2014 Angel",
+   "oracle_text": "Flying. At end step, proliferate.",
+   "keywords": [
+    "Flying"
+   ],
+   "legalities": {
+    "commander": "legal"
+   },
+   "game_changer": false
+  },
+  {
+   "oracle_id": "00000000-0000-4000-8000-000000000002",
+   "name": "Sample Valki // Sample Tibalt",
+   "layout": "modal_dfc",
+   "color_identity": [
+    "B",
+    "R"
+   ],
+   "cmc": 2,
+   "type_line": "Legendary Creature \u2014 God // Legendary Planeswalker \u2014 Tibalt",
+   "card_faces": [
+    {
+     "oracle_text": "Front face text."
+    },
+    {
+     "oracle_text": "Back face text."
+    }
+   ],
+   "keywords": [],
+   "legalities": {
+    "commander": "legal"
+   },
+   "game_changer": false
+  },
+  {
+   "oracle_id": "00000000-0000-4000-8000-000000000003",
+   "name": "Sample Karn",
+   "layout": "normal",
+   "color_identity": [],
+   "cmc": 5,
+   "type_line": "Legendary Artifact Creature \u2014 Golem",
+   "oracle_text": "Errata wording.",
+   "keywords": [],
+   "legalities": {
+    "commander": "legal"
+   },
+   "game_changer": false
+  },
+  {
+   "oracle_id": "00000000-0000-4000-8000-000000000005",
+   "name": "Sample Study",
+   "layout": "normal",
+   "color_identity": [
+    "U"
+   ],
+   "cmc": 3,
+   "type_line": "Enchantment",
+   "oracle_text": "Draw unless they pay.",
+   "keywords": [],
+   "legalities": {
+    "commander": "legal"
+   },
+   "game_changer": true
+  },
+  {
+   "oracle_id": "00000000-0000-4000-8000-000000000006",
+   "name": "Sample Ring",
+   "layout": "normal",
+   "color_identity": [],
+   "cmc": 1,
+   "type_line": "Artifact",
+   "oracle_text": "Add two mana.",
+   "keywords": [],
+   "legalities": {
+    "commander": "legal"
+   },
+   "game_changer": false
+  }
+ ]
+}

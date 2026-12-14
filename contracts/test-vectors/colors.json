@@ -1,0 +1,18 @@
+{
+  "description": "Commander color filter vectors. Neutral = excluded (D-21); all neutral = any (D-30). Selection uses '!' required and '?' optional. Identity '' = colorless. Shared by the TypeScript prototype and the future Python service.",
+  "identities": ["", "W", "B", "WB", "WU", "WBR", "WUBRG"],
+  "cases": [
+    { "name": "all neutral matches everything", "selection": "", "valid": true, "matches": ["", "W", "B", "WB", "WU", "WBR", "WUBRG"] },
+    { "name": "required W returns mono-W only", "selection": "W!", "valid": true, "matches": ["W"] },
+    { "name": "required W + optional B", "selection": "W!B?", "valid": true, "matches": ["W", "WB"] },
+    { "name": "optional W and B only", "selection": "W?B?", "valid": true, "matches": ["W", "B", "WB"] },
+    { "name": "all five required", "selection": "W!U!B!R!G!", "valid": true, "matches": ["WUBRG"] },
+    { "name": "all five optional", "selection": "W?U?B?R?G?", "valid": true, "matches": ["W", "B", "WB", "WU", "WBR", "WUBRG"] },
+    { "name": "required colorless", "selection": "C!", "valid": true, "matches": [""] },
+    { "name": "optional colorless only", "selection": "C?", "valid": true, "matches": [""] },
+    { "name": "optional colorless + optional W", "selection": "W?C?", "valid": true, "matches": ["", "W"] },
+    { "name": "optional colorless + required W has no effect", "selection": "W!C?", "valid": true, "notices": 1, "matches": ["W"] },
+    { "name": "required colorless + optional B has no effect", "selection": "B?C!", "valid": true, "notices": 1, "matches": [""] },
+    { "name": "required colorless + required W is blocked", "selection": "W!C!", "valid": false }
+  ]
+}

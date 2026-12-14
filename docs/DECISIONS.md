@@ -1,0 +1,101 @@
+# Decision log
+
+Owner-approved decisions, with date and rationale. The open decisions and their defaults are tracked in the M0 review doc. Any open decision that M1a implemented as a default is marked **(default)**.
+
+| ID | Decision | Outcome | Approved | Notes |
+| --- | --- | --- | --- | --- |
+| D-01 | Spec vs initial mockups | The v0.2 spec governs header, comparison and collection display | 2026-12-13 | Spec v0.2 change control |
+| D-02 | Color states | Neutral → Required → Optional → Neutral; no red state | 2026-12-13 | Optional ranking weight still provisional |
+| D-03 | Playstyle selection | One primary plus an optional secondary; no multi-select | 2026-12-13 | |
+| D-05 | Card images | Placeholder card frames; M1 focuses on interface use | 2026-12-13 | Real images after M2 |
+| D-08 | Unavailable modules | Shown in the menu with a "Not available yet" label | 2026-12-13 | |
+| D-09 | Desktop layout | As close to mobile as possible; centered column, max width 760 px | 2026-12-13 | |
+| D-10 | Shortlist and comparison | Approved | 2026-12-13 | Built in M1b |
+| D-11 | Global search | Omitted | 2026-12-13 | |
+| D-16 | M1 scope | Split into M1a and M1b | 2026-12-13 | |
+| D-17 | Physical allocation | Explicit, only in Building/Built; no double allocation; transfers deferred | 2026-12-13 | Not implemented in M1 |
+| D-18 | Ownership indicators | Green available, amber allocated, with labels | 2026-12-13 | Bubbles in M1b |
+| D-21 | Neutral color | Means excluded; identity must stay within required + optional | 2026-12-13 | |
+| D-22 | Primary playstyle | Filters results; unprofiled commanders shown as "Not yet evaluated" | 2026-12-13 | Group display is a default to confirm |
+| D-30 | All colors neutral | Means "Any colors", labeled under the selector | 2026-12-13 | |
+| D-31 | Home favorites | Home shows favorite decks (sample decks starred in the tile) and recently viewed cards; favorite cards move to the Explorer screen under search | 2026-12-13 | Owner test feedback |
+| D-32 | Advanced search colors | Two separate three-state filters, Card color and Color identity, using the same rules as Find Commanders (neutral = excluded, all neutral = any) | 2026-12-13 | Owner test feedback |
+| D-33 | Keywords | Multi-select dropdown; chosen keywords move to an "Included" list with remove buttons; all must be present | 2026-12-13 | Has/May per keyword logged for M3 testing |
+| D-34 | Toughness | Toughness range added under power | 2026-12-13 | |
+| D-35 | Game Changer | Legality filter Yes/No/Any and a line on the card page; flags are sample until the official list is approved as a data source (M2) | 2026-12-13 | |
+| D-04 | Favorites scope | Card-level favorites | 2026-12-13 | Superseded placement by D-31 |
+| D-24 | Ownership display | Profile → Settings: "Available and in decks" (default) or "Total owned" | (default) | |
+| D-06 | Chaos constraints | Required colors present, identity within allowed colors, primary applied; secondary and preferences ignored and disclosed | (default) | |
+| D-07 | Reroll placement | Profile header bar, only when reached via Chaos, plus "Back to filters" | (default) | |
+| D-12 | Preference controls | Segmented levels with a "Require" checkbox (hard filter); budget and hidden gems shown unavailable | (default) | Placeholder for M3 |
+| D-13 | "Highlights for card types" | Colored border plus a type tag, toggled in view settings | (default) | Owner to confirm intent |
+| D-14 | Home content | Real recently viewed + favorites; news shown unavailable | (default) | |
+| D-15 | Contextual launches | Never overwrite a module's saved place | (default) | No contextual launches exist until M1b |
+| D-19 | Profile dropdown | Guest label, Notifications (empty), Shortlist and Settings (M1b), Prototype tools, Reset | (default) | |
+| D-20 | Fixture facts | Entered by hand, labeled unverified | (default) | Snapshot import needs approval |
+| D-23 | Primary = Other | No playstyle filter; description saved and labeled "not used for matching yet" | (default) | |
+
+## M2 — owner decisions (2026-12-13)
+
+| ID | Decision |
+| --- | --- |
+| D-M2-01 | Free with ads now; Patreon for donations; deck builder and AI assistant monetized as added services with tokens (periodic free allowance, subscription tiers, individual purchases). Guardrails: card data never behind tokens; tokens meter our compute only. Legal review or Wizards guidance before tokens go on sale. |
+| D-M2-02 | Scryfall primary, MTGJSON secondary and fallback |
+| D-M2-03 | Build first-party deck analytics (opt-in user decks; MTGJSON precon lists as seed) instead of EDHREC |
+| D-M2-04 | Build first-party combo candidates from analytics, verified before display, instead of Commander Spellbook |
+| D-M2-05 | Network access allowed and confirmed |
+
+## M2 — still pending (proposed 2026-12-13)
+
+| ID | Decision | Recommendation |
+| --- | --- | --- |
+| D-M2-01 | Commercial model given the Wizards Fan Content Policy and Scryfall no-paywall terms | Stay free (ads/sponsorship/donations allowed) until Wizards permission and legal review |
+| D-M2-02 | Catalog sources | Scryfall bulk primary, MTGJSON secondary, both behind adapters |
+| D-M2-03 | Popularity source | Request EDHREC permission; defer global hidden gems; plan first-party opt-in data |
+| D-M2-04 | Combo data | Confirm Commander Spellbook data-use terms in writing before launch |
+| D-M2-05 | Network access for measurements | Allow api.scryfall.com, data.scryfall.io, mtgjson.com in the workspace |
+| D-M2-06 | Raw snapshot retention | Last 14 daily + 1 per month |
+| D-M2-07 | Disappearance hold limit | Start at 2%; tune from measured change rates |
+| P1–P7 | Changes to Architecture, Roadmap and Vision | **Approved 2026-12-13** — see docs/specs/M2-approved-amendments.md |
+
+## M2 — additional decisions (2026-12-13)
+
+| ID | Decision |
+| --- | --- |
+| P1–P7 | Approved; recorded in docs/specs/M2-approved-amendments.md |
+| D-M2-08 | Card images are linked via Scryfall URLs resolved by our API; ask Scryfall before re-hosting |
+| D-M2-09 | Moxfield/Archidekt: user-initiated import (paste or export file) only; bulk data only via written partnership |
+
+## M4a — roadmap change (owner, 2026-12-13)
+
+| ID | Decision |
+| --- | --- |
+| R-M4a | New sequence M2 → M4a → owner review → M3 → M4b. Usability testing uses the real catalog. See docs/specs/M4a-roadmap-adjustment.md |
+
+## M4a — built, awaiting owner approval (2026-12-13)
+
+Each row is already implemented so it can be reviewed. "Alternative" is what changes if you decline.
+
+| ID | Decision (as built) | Why | Alternative |
+| --- | --- | --- | --- |
+| D-M4a-01 | **Static catalog snapshot, searched in the browser.** The import job writes a versioned, checksummed snapshot (4.3 MB compressed for the card list, plus 64 printing files loaded on demand). The app searches it locally behind the existing data ports. The API and PostgreSQL move to M4b. | M3 sessions run from a shared preview link with no server to host or keep running. Search measured 11–40 ms after the first query on desktop. Swapping in an API later changes only the adapter. | Build the API and database now (+10–15 h, and the hosting has to stay up during M3). |
+| D-M4a-02 | **Catalog scope:** every card with a deck-legal layout and at least one paper printing (34,317 cards). Excluded: art cards, tokens, emblems, planes, schemes and vanguards (4,283), plus digital-only cards with no paper printing (812). Printings are paper-only, with oversized cards excluded (103,730). | Commander is a paper format, and digital-only cards would clutter search. | Include digital-only cards with a label. |
+| D-M4a-03 | **Commander rules:** legendary creature (front face decides), legendary Vehicle or Spacecraft with printed power/toughness (2025 rules change), "can be your commander" text, and creature-outside-the-battlefield (Grist). Backgrounds are second-commander only and stay out of single-commander discovery. Banned and not-legal cards are kept, marked "would qualify but…". Meld results are never commanders. Pairings are detected and explained, but discovery still looks at one commander at a time. Result: 3,733 commanders plus 29 Backgrounds, matching Scryfall's own `is:commander` list exactly (checked on 13 Dec). | Our own rules on canonical fields, with no provider logic in the app. | List Backgrounds in discovery with a "needs a partner" label. |
+| D-M4a-04 | **Internal IDs** are minted deterministically from the first source's identifier (`c…`/`p…`, 17 characters). After that, the stored external-ID map is the authority. | Rebuilding from the same documented files reproduces the same IDs, and switching providers later doesn't change our IDs. | Random IDs that exist only in the database (not reproducible without it). |
+| D-M4a-05 | **Card images on by default**, linked from Scryfall's image servers (D-M2-08) and shown whole and unaltered. A labeled placeholder appears if an image can't load. There's a switch in Prototype tools. | Players recognize cards by their art, which matters for M3. | Keep the approved placeholders (D-05) through M3. |
+| D-M4a-06 | **The real catalog is the default data mode.** M1 sample data stays available in Prototype tools (or `?data=sample`) for comparison and the M1 tests. In real-catalog mode, the collection is "unknown", rulings and combos show "Not available yet", and the Rules reader stays sample. | Requirement 10: no invented data. | Hide the sample mode entirely. |
+| D-M4a-07 | **Playstyle and preferences with no profiles:** they behave as approved (D-22). With a primary playstyle chosen, every color match appears under "Not yet evaluated", and the commander form explains why. A required preference hides everything and suggests a fix. | Unknown ≠ zero, and no invented ratings. | For M3: test the playstyle step on sample data as a separate task, or hide playstyle until profiles exist. **Recommended:** keep it as is and add one sample-data task. |
+| D-M4a-08 | **Results load in pages:** 60 at first, then 120 more on scroll or with a "Show N more" button. The number shown is kept when you return from a card. | 34,000 rendered results freeze a phone. | Virtualized scrolling (more complex; harder for screen readers). |
+| D-M4a-09 | **The keyword list has 916 entries** from the catalog, in the approved dropdown. | Real vocabulary. | A type-to-filter picker. Observe in M3 first. |
+| D-M4a-10 | **On phones under 600 px, the card name sits on its own line** below the back, owned, shortlist and favorite buttons. | Real names like "Esika, God of the Tree // The Prismatic Bridge" broke into one word per line. | Shrink the type instead. |
+
+## M4a — permissions still unresolved
+
+| Item | Status |
+| --- | --- |
+| Scryfall: shipping a derived catalog snapshot to browsers as static files (instead of serving it through our API) | Our reading: allowed. The data is free, the app adds value, and nothing is paywalled. **Recommend asking Scryfall** together with the image-caching question. |
+| Scryfall images on the preview host | Linking is allowed by D-M2-08. Not visually verified here because this workspace's network blocks cards.scryfall.io; the tests check the links and the fallback. |
+| Rulings (Wizards rulings via Scryfall) | Not imported. A field-policy entry needs to be decided (display yes, export?). |
+| Comprehensive Rules text | Still sample. Wizards publishes the rules; check its terms before importing. |
+| Card text and names | Shown under the Wizards Fan Content Policy (free app), with attribution in the app. |
+| MTGJSON | MIT licence; used only to cross-check. No MTGJSON field reaches the app. |

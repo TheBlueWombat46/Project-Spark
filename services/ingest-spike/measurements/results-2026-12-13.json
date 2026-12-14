@@ -1,0 +1,120 @@
+{
+ "scryfall_oracle": {
+  "records": 39412,
+  "seconds": 2.0,
+  "peak_rss_mb_after": 41,
+  "field_coverage": {
+   "game_changer": 39412,
+   "edhrec_rank": 32716,
+   "prices": 39412,
+   "color_identity": 39412,
+   "keywords": 39412,
+   "legalities": 39412,
+   "card_faces": 3387
+  },
+  "game_changer_true": 53,
+  "commander_eligible_estimate": 3698,
+  "top_layouts": [
+   [
+    "normal",
+    33842
+   ],
+   [
+    "art_series",
+    2411
+   ],
+   [
+    "token",
+    940
+   ],
+   [
+    "transform",
+    394
+   ],
+   [
+    "front_card",
+    291
+   ],
+   [
+    "planar",
+    263
+   ]
+  ]
+ },
+ "scryfall_default": {
+  "records": 120287,
+  "seconds": 5.2,
+  "peak_rss_mb_after": 41,
+  "top_langs": [
+   [
+    "en",
+    117626
+   ],
+   [
+    "es",
+    1207
+   ],
+   [
+    "ja",
+    663
+   ]
+  ]
+ },
+ "scryfall_rulings": {
+  "records": 80941,
+  "cards_with_rulings": 20387,
+  "by_source": {
+   "wotc": 80872,
+   "scryfall": 69
+  },
+  "seconds": 0.3
+ },
+ "mtgjson_atomic": {
+  "meta": {
+   "date": "2026-12-13",
+   "version": "5.3.0+20261213"
+  },
+  "names": 35613,
+  "load_seconds": 2.3,
+  "peak_rss_mb_after": 928,
+  "without_scryfall_oracle_id": 0,
+  "game_changer_like_keys": {
+   "isGameChanger": 53
+  }
+ },
+ "reconciliation": {
+  "scryfall_oracle_ids": 39412,
+  "mtgjson_with_ref": 35533,
+  "matched": 35533,
+  "only_in_scryfall": 3879,
+  "only_in_mtgjson": 0,
+  "conflicts_by_field": {},
+  "example_per_field": {},
+  "only_in_scryfall_layouts": [
+   [
+    "art_series",
+    2411
+   ],
+   [
+    "token",
+    940
+   ],
+   [
+    "front_card",
+    291
+   ],
+   [
+    "emblem",
+    89
+   ],
+   [
+    "double_faced_token",
+    80
+   ],
+   [
+    "normal",
+    61
+   ]
+  ]
+ }
+}

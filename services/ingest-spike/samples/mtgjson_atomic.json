@@ -1,0 +1,100 @@
+{
+ "_note": "SAMPLE SHAPE for the M2 spike. IDs and text are placeholders, not real provider data.",
+ "meta": {
+  "date": "2026-12-08",
+  "version": "5.x-sample"
+ },
+ "data": {
+  "Sample Atraxa": [
+   {
+    "layout": "normal",
+    "colorIdentity": [
+     "W",
+     "U",
+     "B",
+     "G"
+    ],
+    "manaValue": 4,
+    "type": "Legendary Creature \u2014 Angel",
+    "text": "Flying. At end step, proliferate.",
+    "keywords": [
+     "Flying"
+    ],
+    "legalities": {
+     "commander": "Legal"
+    },
+    "identifiers": {
+     "scryfallOracleId": "00000000-0000-4000-8000-000000000001"
+    }
+   }
+  ],
+  "Sample Valki // Sample Tibalt": [
+   {
+    "layout": "modal_dfc",
+    "colorIdentity": [
+     "B",
+     "R"
+    ],
+    "manaValue": 2,
+    "type": "Legendary Creature \u2014 God",
+    "text": "Front face text.",
+    "keywords": [],
+    "legalities": {
+     "commander": "Legal"
+    },
+    "identifiers": {
+     "scryfallOracleId": "00000000-0000-4000-8000-000000000002"
+    }
+   },
+   {
+    "layout": "modal_dfc",
+    "colorIdentity": [
+     "B",
+     "R"
+    ],
+    "manaValue": 2,
+    "type": "Legendary Planeswalker \u2014 Tibalt",
+    "text": "Back face text.",
+    "keywords": [],
+    "legalities": {
+     "commander": "Legal"
+    },
+    "identifiers": {
+     "scryfallOracleId": "00000000-0000-4000-8000-000000000002"
+    }
+   }
+  ],
+  "Sample Karn": [
+   {
+    "layout": "normal",
+    "colorIdentity": [],
+    "manaValue": 5,
+    "type": "Legendary Artifact Creature \u2014 Golem",
+    "text": "Original wording.",
+    "keywords": [],
+    "legalities": {
+     "commander": "Legal"
+    },
+    "identifiers": {
+     "scryfallOracleId": "00000000-0000-4000-8000-000000000003"
+    }
+   }
+  ],
+  "Sample Unlinked": [
+   {
+    "layout": "normal",
+    "colorIdentity": [
+     "R"
+    ],
+    "manaValue": 1,
+    "type": "Instant",
+    "text": "Deal 3.",
+    "keywords": [],
+    "legalities": {
+     "commander": "Legal"
+    },
+    "identifiers": {}
+   }
+  ]
+ }
+}

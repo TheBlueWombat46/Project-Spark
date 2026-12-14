@@ -1,0 +1,249 @@
+/**
+ * Real-catalog adapter (M4a). Reads the static snapshot built by services/catalog
+ * (`catalog/manifest.json`, `cards.json.gz`, `printings/NN.json.gz`) and answers the
+ * same ports as the fixture adapter, so the UI doesn't change. M4b swaps this for
+ * an HTTP adapter against our API; the snapshot format is ours, not a provider's.
+ *
+ * Unknown stays unknown: no commander profiles, combos, popularity, prices or
+ * rulings exist in this build, and the ports return null / [] for them, never 0.
+ */
+import { SAMPLE_COLLECTION } from '../../fixtures/collection';
+import { SAMPLE_RULES } from '../../fixtures/rules';
+import { autocomplete, filterCards, haystack } from '../domain/cardSearch';
+import { maskFromColors } from '../domain/colors';
+import { countCommanders, randomCommander, searchCommanders, suggestRelaxations, type Candidate } from '../domain/commanderSearch';
+import {
+  PortError,
+  type CardFace, type CardIdentity, type CardLayout, type Color, type CommanderReason, type DataSourceInfo,
+  type Finish, type PairingKind, type Printing, type Rarity,
+} from './contracts';
+import type { DataPorts } from './ports';
+
+export const IMAGE_BASE = 'https://cards.scryfall.io/normal/';
+const FORMAT = 'mtgc-catalog/1';
+
+/* ---------- Snapshot format (written by services/catalog/mtgc_catalog/build.py) ---------- */
+
+type FaceRow = [string, string, string, string, string, string | null, string | null, string | null, string | null];
+export interface CardsFile { format: string; columns: string[]; faceColumns: string[]; rows: unknown[][] }
+export interface PrintingsFile { format: string; columns: string[]; cards: Record<string, unknown[][]> }
+export interface Manifest {
+  format: string; buildId: string; scope: 'full' | 'test'; asOf: string | null; builtAt: string; staleAfterHours: number;
+  sources: { key: string; provider: string; role: 'primary' | 'secondary'; attribution: string | null; termsUrl: string | null }[];
+  counts: { cards: number; commanders: number; pairOnly?: number; printings: number };
+  keywords: [string, number][];
+  files: { cards: { path: string; sha256: string }; printings: { pattern: string; shards: number } };
+  unknownByDesign: string[];
+}
+
+const toColors = (s: string): Color[] => [...s] as Color[];
+
+/** Decode one card row. Exported for tests. */
+export function decodeCard(file: Pick<CardsFile, 'columns'>, row: unknown[]): { card: CardIdentity; shard: number } {
+  const r = Object.fromEntries(file.columns.map((c, i) => [c, row[i]])) as Record<string, unknown>;
+  const faces = (r.faces as FaceRow[]).map((f): CardFace => ({
+    name: f[0], manaCost: f[1], typeLine: f[2], oracleText: f[3], colors: toColors(f[4]),
+    ...(f[5] !== null && { power: f[5] }), ...(f[6] !== null && { toughness: f[6] }),
+    ...(f[7] !== null && { loyalty: f[7] }), ...(f[8] !== null && { defense: f[8] }),
+  }));
+  const role = r.commanderRole as 'commander' | 'pair_only' | null;
+  const gc = r.gameChanger as number | null;
+  const card: CardIdentity = {
+    id: r.id as string,
+    name: r.name as string,
+    faces,
+    layout: r.layout as CardLayout,
+    identityMask: maskFromColors(toColors(r.identity as string)),
+    manaValue: r.manaValue as number,
+    types: r.types as string[],
+    subtypes: r.subtypes as string[],
+    keywords: r.keywords as string[],
+    legalities: { commander: (r.commanderLegality === 'restricted' ? 'banned' : r.commanderLegality) as CardIdentity['legalities']['commander'] },
+    commanderEligible: role === 'commander',
+    pairOnly: role === 'pair_only',
+    commanderReason: r.commanderReason as CommanderReason | null,
+    commanderBlocked: r.commanderBlocked as 'banned' | 'not_legal' | null,
+    pairings: r.pairings as PairingKind[],
+    gameChanger: gc === null ? null : gc === 1,
+    printingIds: [],
+    rarities: r.rarities as Rarity[],
+    printingCount: r.printingCount as number,
+    images: (r.images as (string | null)[]).map((p) => (p ? IMAGE_BASE + p : null)),
+  };
+  return { card, shard: r.printingShard as number };
+}
+
+const FINISH: Record<string, Finish> = { n: 'nonfoil', f: 'foil', e: 'etched' };
+
+export function decodePrintings(file: PrintingsFile, cardId: string): Printing[] {
+  const col = (n: string) => file.columns.indexOf(n);
+  return (file.cards[cardId] ?? []).map((p) => ({
+    id: p[col('id')] as string,
+    cardId,
+    setCode: p[col('set')] as string,
+    setName: p[col('setName')] as string,
+    collectorNumber: p[col('collectorNumber')] as string,
+    rarity: p[col('rarity')] as Rarity,
+    finishes: [...(p[col('finishes')] as string)].map((f) => FINISH[f]!).filter(Boolean),
+    releasedAt: p[col('releasedAt')] as string,
+    imageUrl: p[col('image')] ? IMAGE_BASE + (p[col('image')] as string) : null,
+  }));
+}
+
+/* ---------- Loading ---------- */
+
+/** Reads a .json.gz file whether or not the host already decompressed it (Content-Encoding: gzip). */
+export async function readJson<T>(res: Response): Promise<T> {
+  const buf = new Uint8Array(await res.arrayBuffer());
+  if (buf[0] === 0x1f && buf[1] === 0x8b) {
+    if (typeof DecompressionStream === 'undefined') throw new PortError('UNSUPPORTED', 'This browser can’t open the card catalog. Please update it.');
+    const stream = new Response(buf).body!.pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(stream).text()) as T;
+  }
+  return JSON.parse(new TextDecoder().decode(buf)) as T;
+}
+
+export interface CatalogData {
+  manifest: Manifest;
+  cards: CardIdentity[];
+  byId: Map<string, CardIdentity>;
+  shardOf: Map<string, number>;
+  commanders: Candidate[];
+}
+
+export function indexCatalog(manifest: Manifest, file: CardsFile): CatalogData {
+  if (file.format !== FORMAT || manifest.format !== FORMAT) throw new PortError('FORMAT', 'The card catalog is in a format this version doesn’t understand.');
+  const cards: CardIdentity[] = [];
+  const byId = new Map<string, CardIdentity>();
+  const shardOf = new Map<string, number>();
+  for (const row of file.rows) {
+    const { card, shard } = decodeCard(file, row);
+    cards.push(card);
+    byId.set(card.id, card);
+    shardOf.set(card.id, shard);
+  }
+  // Single-commander discovery: only cards that can lead a deck alone (pair-only Backgrounds stay out).
+  const commanders = cards.filter((c) => c.commanderEligible).map((card) => ({ card, profile: null }));
+  return { manifest, cards, byId, shardOf, commanders };
+}
+
+/** Precompute normalized search text in small slices while the page is idle, so the first search on a phone isn't slow. */
+function warmSearchIndex(cards: CardIdentity[]) {
+  let i = 0;
+  const step = () => {
+    const end = Math.min(i + 1500, cards.length);
+    for (; i < end; i++) haystack(cards[i]!);
+    if (i < cards.length) setTimeout(step, 0);
+  };
+  setTimeout(step, 0);
+}
+
+export interface CatalogAdapterOptions {
+  baseUrl?: string;
+  fetchImpl?: typeof fetch;
+  now?: () => number;
+}
+
+export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts & { load(): Promise<CatalogData> } {
+  const base = opts.baseUrl ?? new URL('catalog/', document.baseURI).toString();
+  const f = opts.fetchImpl ?? ((...a: Parameters<typeof fetch>) => fetch(...a));
+  const now = opts.now ?? Date.now;
+  let loading: Promise<CatalogData> | null = null;
+  const shards = new Map<number, Promise<PrintingsFile>>();
+
+  const get = async (path: string) => {
+    let res: Response;
+    try {
+      res = await f(base + path);
+    } catch {
+      throw new PortError('NETWORK', 'The card catalog couldn’t be reached. Check your connection and try again.');
+    }
+    if (!res.ok) throw new PortError('MISSING', res.status === 404 ? 'The card catalog hasn’t been built for this preview.' : `The card catalog couldn’t be loaded (${res.status}).`);
+    return res;
+  };
+
+  const load = () => {
+    loading ??= (async () => {
+      const manifest = await readJson<Manifest>(await get('manifest.json'));
+      const file = await readJson<CardsFile>(await get(manifest.files.cards.path));
+      const data = indexCatalog(manifest, file);
+      warmSearchIndex(data.cards);
+      return data;
+    })().catch((e) => { loading = null; throw e; });
+    return loading;
+  };
+
+  const printingsOf = async (data: CatalogData, id: string) => {
+    const shard = data.shardOf.get(id);
+    if (shard === undefined) return [];
+    let p = shards.get(shard);
+    if (!p) {
+      const path = data.manifest.files.printings.pattern.replace('{shard}', String(shard).padStart(2, '0'));
+      p = get(path).then((r) => readJson<PrintingsFile>(r));
+      p.catch(() => shards.delete(shard));
+      shards.set(shard, p);
+    }
+    return decodePrintings(await p, id);
+  };
+
+  const card = (data: CatalogData, id: string) => {
+    const c = data.byId.get(id);
+    if (!c) throw new PortError('NOT_FOUND', 'This card isn’t in the catalog.');
+    return c;
+  };
+
+  const source = async (): Promise<DataSourceInfo> => {
+    const { manifest: m } = await load();
+    const asOf = m.asOf;
+    const age = asOf ? (now() - Date.parse(asOf)) / 3.6e6 : Infinity;
+    return {
+      mode: 'catalog', asOf, buildId: m.buildId, stale: age > m.staleAfterHours,
+      sources: [...m.sources].sort((a, b) => (a.role === b.role ? 0 : a.role === 'primary' ? -1 : 1)).map((s) => ({ provider: s.provider, role: s.role, attribution: s.attribution, termsUrl: s.termsUrl }))
+        .filter((s, i, a) => a.findIndex((x) => x.provider === s.provider) === i),
+      counts: { cards: m.counts.cards, commanders: m.counts.commanders, printings: m.counts.printings },
+      unknownByDesign: m.unknownByDesign,
+    };
+  };
+
+  return {
+    mode: 'catalog',
+    load,
+    catalog: {
+      source,
+      keywords: async () => (await load()).manifest.keywords.map(([k]) => k),
+      autocomplete: async (q) => autocomplete((await load()).cards, q),
+      searchCards: async (filters) => {
+        const d = await load();
+        // Ownership isn't connected to the real catalog yet: every card is "unknown".
+        const items = filterCards(d.cards, [], filters, () => 'unknown');
+        return { items, total: items.length, nextCursor: null };
+      },
+      getCard: async (id) => {
+        const d = await load();
+        const c = card(d, id);
+        return { card: c, printings: await printingsOf(d, id) };
+      },
+      getCardsByIds: async (ids) => {
+        const d = await load();
+        return ids.flatMap((id) => (d.byId.has(id) ? [d.byId.get(id)!] : []));
+      },
+      getInteractions: async () => [],
+    },
+    commanders: {
+      searchCommanders: async (c) => searchCommanders((await load()).commanders, c),
+      countCommanders: async (c) => countCommanders((await load()).commanders, c),
+      suggestRelaxations: async (c) => suggestRelaxations((await load()).commanders, c),
+      randomCommander: async (c, seed) => randomCommander((await load()).commanders, c, seed),
+      getProfile: async () => null,
+    },
+    player: {
+      getOwnership: async () => ({ kind: 'unknown' }),
+      getDecks: async () => SAMPLE_COLLECTION.decks.map((d) => ({ ...d })),
+    },
+    rules: {
+      getRulings: async () => [],
+      getRule: async (n) => SAMPLE_RULES.find((r) => r.number === n) ?? null,
+      listRules: async () => [...SAMPLE_RULES],
+    },
+  };
+}

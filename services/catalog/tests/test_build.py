@@ -1,0 +1,189 @@
+"""M4a catalog build tests: real-record fixtures, commander rules, IDs, determinism, gates."""
+import gzip
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from mtgc_catalog import build as B  # noqa: E402
+from mtgc_catalog.adapters.scryfall import AdapterError  # noqa: E402
+
+FIX = ROOT / 'tests' / 'fixtures'
+VECTORS = json.loads((ROOT.parents[1] / 'contracts' / 'test-vectors' / 'commander-eligibility.json').read_text())
+NOW = '2026-12-13T23:59:00Z'
+
+
+def run(src, out, db=None, **kw):
+    return B.build(src, out, db, 'test', 1, kw.get('accept_hold', False), None, now=NOW)
+
+
+def rows(out):
+    d = json.loads(gzip.open(out / 'cards.json.gz').read())
+    return [dict(zip(d['columns'], r)) for r in d['rows']]
+
+
+@pytest.fixture
+def built(tmp_path):
+    m = run(FIX, tmp_path / 'cat', tmp_path / 'c.sqlite')
+    return m, {r['name']: r for r in rows(tmp_path / 'cat')}, tmp_path
+
+
+def copy_fixtures(tmp_path):
+    d = tmp_path / 'src'
+    shutil.copytree(FIX, d)
+    return d
+
+
+def relock(d):
+    lock = json.loads((d / 'sources.lock.json').read_text())
+    for f in lock['files']:
+        f['sha256'] = B.sha256_file(d / f['file'])
+    (d / 'sources.lock.json').write_text(json.dumps(lock))
+
+
+@pytest.mark.parametrize('case', VECTORS['cards'], ids=lambda c: c['name'])
+def test_commander_rules_and_layouts(built, case):
+    _, by_name, _ = built
+    r = by_name[case['name']]
+    assert r['layout'] == case['layout']
+    assert r['identity'] == case['identity']
+    assert r['commanderRole'] == case['role']
+    assert r['commanderReason'] == case['reason']
+    assert r['commanderBlocked'] == case['blocked']
+    assert r['pairings'] == case['pairings']
+    if 'faces' in case:
+        assert len(r['faces']) == case['faces']
+    if 'manaValue' in case:
+        assert r['manaValue'] == case['manaValue']
+    if 'gameChanger' in case:
+        assert r['gameChanger'] == int(case['gameChanger'])
+
+
+def test_excluded_cards_never_reach_the_catalog(built):
+    m, by_name, _ = built
+    for x in VECTORS['excluded']:
+        assert x['name'] not in by_name, x['why']
+    assert m['counts']['excluded'] == {'nonGameLayout': 2, 'noPaperPrinting': 1}
+    assert m['counts']['cards'] == len(VECTORS['cards'])
+
+
+def test_multi_face_cards_keep_every_face_and_image(built):
+    _, by_name, _ = built
+    nissa = by_name['Nissa, Vastwood Seer // Nissa, Sage Animist']
+    assert [f[0] for f in nissa['faces']] == ['Nissa, Vastwood Seer', 'Nissa, Sage Animist']
+    assert nissa['faces'][1][7] is not None            # back face loyalty
+    assert len(nissa['images']) == 2 and all(nissa['images'])
+    fire = by_name['Fire // Ice']
+    assert len(fire['images']) == 1                    # one image for both halves
+    assert fire['types'] == ['Instant']
+
+
+def test_printings_are_paper_only_and_sharded(built):
+    m, by_name, tmp = built
+    total = 0
+    for r in by_name.values():
+        shard = json.loads(gzip.open(tmp / 'cat' / 'printings' / f"{r['printingShard']:02d}.json.gz").read())
+        ps = shard['cards'][r['id']]
+        assert len(ps) == r['printingCount'] >= 1
+        total += len(ps)
+        dates = [p[5] for p in ps]
+        assert dates == sorted(dates, reverse=True)
+    assert total == m['counts']['printings']
+
+
+def test_ids_are_internal_deterministic_and_stable(tmp_path):
+    m1 = run(FIX, tmp_path / 'a', tmp_path / 'x.sqlite')
+    m2 = run(FIX, tmp_path / 'b')                          # fresh store: same files give the same IDs
+    assert m1['files']['cards']['sha256'] == m2['files']['cards']['sha256']
+    assert m1['files']['printings']['sha256'] == m2['files']['printings']['sha256']
+    ids = [r['id'] for r in rows(tmp_path / 'a')]
+    assert all(i.startswith('c') and len(i) == 17 for i in ids)
+    assert not any('-' in i for i in ids)                  # no provider UUIDs leak into our IDs
+    m3 = run(FIX, tmp_path / 'a', tmp_path / 'x.sqlite')    # rebuild on the same store
+    assert m3['diff'] == {'added': 0, 'changed': 0, 'removed': 0, 'previous': len(ids)}
+
+
+def test_disappearance_hold_and_retirement(tmp_path):
+    run(FIX, tmp_path / 'cat', tmp_path / 's.sqlite')
+    src = copy_fixtures(tmp_path)
+    lines = (src / 'oracle_cards.jsonl').read_text().splitlines(keepends=True)
+    (src / 'oracle_cards.jsonl').write_text(''.join(lines[3:]))   # 3 of 48 cards vanish (> 2%)
+    relock(src)
+    before = (tmp_path / 'cat' / 'cards.json.gz').read_bytes()
+    with pytest.raises(B.Held):
+        run(src, tmp_path / 'cat', tmp_path / 's.sqlite')
+    assert (tmp_path / 'cat' / 'cards.json.gz').read_bytes() == before      # nothing published
+    m = run(src, tmp_path / 'cat', tmp_path / 's.sqlite', accept_hold=True)
+    assert m['retired'] >= 1 and m['diff']['removed'] >= 1
+
+
+def test_checksum_mismatch_is_rejected(tmp_path):
+    src = copy_fixtures(tmp_path)
+    with open(src / 'oracle_cards.jsonl', 'a') as fh:
+        fh.write('\n')
+    with pytest.raises(B.Rejected, match='checksum'):
+        run(src, tmp_path / 'cat')
+
+
+def test_corrupt_or_incomplete_records_are_rejected(tmp_path):
+    src = copy_fixtures(tmp_path)
+    with open(src / 'oracle_cards.jsonl', 'a') as fh:
+        fh.write('{"name": "Broken", "layout": "normal"}\n')
+    relock(src)
+    with pytest.raises(AdapterError, match='missing'):
+        run(src, tmp_path / 'cat')
+    (src / 'oracle_cards.jsonl').write_text((FIX / 'oracle_cards.jsonl').read_text() + '{not json\n')
+    relock(src)
+    with pytest.raises(AdapterError, match='not valid JSON'):
+        run(src, tmp_path / 'cat2')
+
+
+def test_field_policy_fails_closed(monkeypatch):
+    policy = json.loads(B.POLICY_PATH.read_text())
+    del policy['fields']['images']
+    with pytest.raises(B.Rejected, match='images'):
+        B.check_policy(policy)
+    policy = json.loads(B.POLICY_PATH.read_text())
+    policy['fields']['name']['paid'] = True
+    with pytest.raises(B.Rejected, match='paid'):
+        B.check_policy(policy)
+
+
+def test_reconciliation_matches_and_logs_conflicts(tmp_path):
+    m = run(FIX, tmp_path / 'cat')
+    r = m['reconciliation']
+    assert r['used'] and r['conflicts'] == 0 and r['matched'] == len(VECTORS['cards'])
+    src = copy_fixtures(tmp_path)
+    data = json.loads((src / 'AtomicCards.json').read_text())
+    data['data']['Lightning Bolt'][0]['colorIdentity'] = ['U']
+    (src / 'AtomicCards.json').write_text(json.dumps(data))
+    relock(src)
+    m2 = run(src, tmp_path / 'cat2')
+    assert m2['reconciliation']['conflictsByField'] == {'identity': 1}
+    bolt = {r['name']: r for r in rows(tmp_path / 'cat2')}['Lightning Bolt']
+    assert bolt['identity'] == 'R'                          # the primary source wins
+
+
+def test_manifest_records_provenance_and_unknowns(built):
+    m, _, _ = built
+    assert m['asOf'].startswith('2026-12-13')
+    roles = {s['key']: s for s in m['sources']}
+    assert roles['scryfall-oracle']['role'] == 'primary' and roles['mtgjson-atomic']['role'] == 'secondary'
+    assert all(len(s['sha256']) == 64 for s in m['sources'])
+    for k in ('commanderProfiles', 'popularity', 'prices', 'combos'):
+        assert k in m['unknownByDesign']
+    assert all(not v['paid'] for k, v in m['fieldPolicy']['fields'].items() if v['source'] != 'companion')
+
+
+def test_committed_mini_catalog_matches_a_fresh_build(tmp_path):
+    """contracts/test-vectors/catalog-mini is what the web adapter tests read. Rebuild it with:
+    SOURCE_DATE_EPOCH=1765670340 python3 -m mtgc_catalog.build --sources tests/fixtures --out ../../contracts/test-vectors/catalog-mini --scope test"""
+    committed = json.loads((ROOT.parents[1] / 'contracts' / 'test-vectors' / 'catalog-mini' / 'manifest.json').read_text())
+    fresh = run(FIX, tmp_path / 'cat')
+    assert committed['files'] == fresh['files'], 'Rebuild contracts/test-vectors/catalog-mini (command in this docstring)'

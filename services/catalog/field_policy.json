@@ -1,0 +1,55 @@
+{
+  "_comment": "Usage policy for every field the build writes to the web catalog (M2 P2: fail closed). A field with no entry, or with display=false, stops the build. paid=false everywhere: external-source data is never used in paid features (P7). Review by the dates given.",
+  "reviewedOn": "2026-12-13",
+  "reviewBy": "2027-06-13",
+  "sources": {
+    "scryfall": {
+      "provider": "Scryfall",
+      "termsUrl": "https://scryfall.com/docs/api",
+      "attribution": "Card data from Scryfall. Card names, text and images are © Wizards of the Coast.",
+      "notes": "Data must stay free (no paywall) and the app must add value. Images are linked, not re-hosted (D-M2-08)."
+    },
+    "mtgjson": {
+      "provider": "MTGJSON",
+      "termsUrl": "https://mtgjson.com/license/",
+      "attribution": "Cross-checked against MTGJSON (MIT licence).",
+      "notes": "Used only to cross-check; no MTGJSON field is shipped to the app in M4a."
+    },
+    "companion": {
+      "provider": "MTG Companion",
+      "termsUrl": null,
+      "attribution": null,
+      "notes": "Values derived by our own rules from canonical fields."
+    }
+  },
+  "fields": {
+    "id":            {"source": "companion", "display": true, "export": true,  "paid": true},
+    "name":          {"source": "scryfall",  "display": true, "export": true,  "paid": false},
+    "layout":        {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "faces":         {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "manaValue":     {"source": "scryfall",  "display": true, "export": true,  "paid": false},
+    "identity":      {"source": "scryfall",  "display": true, "export": true,  "paid": false},
+    "colors":        {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "types":         {"source": "companion", "display": true, "export": true,  "paid": false},
+    "subtypes":      {"source": "companion", "display": true, "export": false, "paid": false},
+    "keywords":      {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "commanderLegality": {"source": "scryfall", "display": true, "export": true, "paid": false},
+    "gameChanger":   {"source": "scryfall",  "display": true, "export": true,  "paid": false},
+    "commanderRole": {"source": "companion", "display": true, "export": true,  "paid": false},
+    "commanderReason": {"source": "companion", "display": true, "export": false, "paid": false},
+    "commanderBlocked": {"source": "companion", "display": true, "export": false, "paid": false},
+    "pairings":      {"source": "companion", "display": true, "export": false, "paid": false},
+    "rarities":      {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "printingCount": {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "printingShard": {"source": "companion", "display": true, "export": false, "paid": true},
+    "images":        {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "printing.id":   {"source": "companion", "display": true, "export": true,  "paid": true},
+    "printing.set":  {"source": "scryfall",  "display": true, "export": true,  "paid": false},
+    "printing.setName": {"source": "scryfall", "display": true, "export": true, "paid": false},
+    "printing.collectorNumber": {"source": "scryfall", "display": true, "export": true, "paid": false},
+    "printing.rarity": {"source": "scryfall", "display": true, "export": true, "paid": false},
+    "printing.releasedAt": {"source": "scryfall", "display": true, "export": false, "paid": false},
+    "printing.finishes": {"source": "scryfall", "display": true, "export": false, "paid": false},
+    "printing.image": {"source": "scryfall", "display": true, "export": false, "paid": false}
+  }
+}

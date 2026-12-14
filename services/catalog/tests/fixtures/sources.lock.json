@@ -1,0 +1,28 @@
+{
+ "files": [
+  {
+   "role": "scryfall-oracle",
+   "file": "oracle_cards.jsonl",
+   "url": null,
+   "upstreamVersion": "2026-12-13T22:02:00.451+00:00",
+   "sha256": "597d0a94042e5e9637f6ba62e7316aa2865b4da85519cc5129335ad68d968c11",
+   "fetchedAt": null
+  },
+  {
+   "role": "scryfall-default",
+   "file": "default_cards.jsonl",
+   "url": null,
+   "upstreamVersion": "2026-12-13T22:07:21.105+00:00",
+   "sha256": "4146a43700c012973baed1476767ae0271bba9daaa1fdb46a39cd5aee927033b",
+   "fetchedAt": null
+  },
+  {
+   "role": "mtgjson-atomic",
+   "file": "AtomicCards.json",
+   "url": "https://mtgjson.com/api/v5/AtomicCards.json.gz",
+   "upstreamVersion": null,
+   "sha256": "d3d823b9c6d78e6f464c337600c00adde1aacbf627db81b9cc3a6ba2eab56885",
+   "fetchedAt": null
+  }
+ ]
+}
