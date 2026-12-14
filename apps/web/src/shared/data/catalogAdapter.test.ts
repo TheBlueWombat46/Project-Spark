@@ -159,6 +159,12 @@ describe('catalog adapter: card search on real cards', () => {
     expect(await p.player.getOwnership('anything')).toEqual({ kind: 'unknown' });
   });
 
+  it('offers only combat and protection keywords in the picker (D-M4a-11)', async () => {
+    const kws = await ports().catalog.keywords();
+    expect(kws).toEqual(expect.arrayContaining(['Flying', 'Lifelink', 'Menace']));
+    for (const k of ['Partner', 'Investigate', 'Landfall', 'Prototype']) expect(kws).not.toContain(k);
+  });
+
   it('autocompletes over the catalog', async () => {
     const r = await ports().catalog.autocomplete('atra');
     expect(r[0]?.name).toBe("Atraxa, Praetors' Voice");

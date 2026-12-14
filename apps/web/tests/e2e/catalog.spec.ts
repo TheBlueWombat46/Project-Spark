@@ -138,16 +138,18 @@ test('M4a-07b image fallback', async ({ page, context }) => {
   await expect(page.locator('.profile-image .card-frame')).toContainText('Image unavailable');
 });
 
-test('M4a-08 advanced search uses the real keyword list and Game Changer list', async ({ page }) => {
+test('M4a-08 advanced search offers combat keywords and the real Game Changer list', async ({ page }) => {
   await page.goto('/#/explorer/advanced');
   await page.getByText('Abilities').click();
   await expect(page.locator('#kw-select option', { hasText: /^Flying$/ })).toHaveCount(1); // the list loads with the catalog
   const options = await page.locator('#kw-select option').allTextContents();
-  expect(options).toEqual(expect.arrayContaining(['Flying', 'Partner', 'Menace']));
-  await page.locator('#kw-select').selectOption('Partner');
-  await page.locator('#kw-select').selectOption('Menace');
+  // Combat and protection keywords only (D-M4a-11): no ability words, mechanics or card names.
+  expect(options).toEqual(expect.arrayContaining(['Flying', 'First strike', 'Indestructible']));
+  for (const k of ['Partner', 'Landfall', 'Investigate']) expect(options).not.toContain(k);
+  await page.locator('#kw-select').selectOption('Flying');
+  await page.locator('#kw-select').selectOption('Lifelink');
   await page.getByRole('button', { name: /^Search/ }).click();
-  await expect(page.getByRole('link', { name: /^Sophina, Spearsage Deserter/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Atraxa, Praetors' Voice/ }).first()).toBeVisible();
 
   await page.goto('/#/explorer/advanced');
   await page.getByRole('button', { name: 'Clear all' }).click();

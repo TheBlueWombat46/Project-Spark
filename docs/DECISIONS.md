@@ -86,16 +86,29 @@ Each row is already implemented so it can be reviewed. "Alternative" is what cha
 | D-M4a-06 | **The real catalog is the default data mode.** M1 sample data stays available in Prototype tools (or `?data=sample`) for comparison and the M1 tests. In real-catalog mode, the collection is "unknown", rulings and combos show "Not available yet", and the Rules reader stays sample. | Requirement 10: no invented data. | Hide the sample mode entirely. |
 | D-M4a-07 | **Playstyle and preferences with no profiles:** they behave as approved (D-22). With a primary playstyle chosen, every color match appears under "Not yet evaluated", and the commander form explains why. A required preference hides everything and suggests a fix. | Unknown ≠ zero, and no invented ratings. | For M3: test the playstyle step on sample data as a separate task, or hide playstyle until profiles exist. **Recommended:** keep it as is and add one sample-data task. |
 | D-M4a-08 | **Results load in pages:** 60 at first, then 120 more on scroll or with a "Show N more" button. The number shown is kept when you return from a card. | 34,000 rendered results freeze a phone. | Virtualized scrolling (more complex; harder for screen readers). |
-| D-M4a-09 | **The keyword list has 916 entries** from the catalog, in the approved dropdown. | Real vocabulary. | A type-to-filter picker. Observe in M3 first. |
+| D-M4a-09 | ~~The keyword list has 916 entries~~. **Superseded by D-M4a-11.** | | |
 | D-M4a-10 | **On phones under 600 px, the card name sits on its own line** below the back, owned, shortlist and favorite buttons. | Real names like "Esika, God of the Tree // The Prismatic Bridge" broke into one word per line. | Shrink the type instead. |
 
 ## M4a — permissions still unresolved
 
 | Item | Status |
 | --- | --- |
-| Scryfall: shipping a derived catalog snapshot to browsers as static files (instead of serving it through our API) | Our reading: allowed. The data is free, the app adds value, and nothing is paywalled. **Recommend asking Scryfall** together with the image-caching question. |
+| Scryfall: shipping a derived catalog snapshot to browsers as static files (instead of serving it through our API) | **Owner, 13 Dec:** no contact with Scryfall before proof of concept. Their terms are self-service (no permission step), and we comply: free, no paywall, value added, images shown whole. The one gray area is their rule against simply republishing data; a public catalog file could be read that way. To remove it, the shipped catalog could come from MTGJSON (MIT licence allows redistribution) — proposed as D-M4a-12. |
 | Scryfall images on the preview host | Linking is allowed by D-M2-08. Not visually verified here because this workspace's network blocks cards.scryfall.io; the tests check the links and the fallback. |
 | Rulings (Wizards rulings via Scryfall) | Not imported. A field-policy entry needs to be decided (display yes, export?). |
 | Comprehensive Rules text | Still sample. Wizards publishes the rules; check its terms before importing. |
 | Card text and names | Shown under the Wizards Fan Content Policy (free app), with attribution in the app. |
 | MTGJSON | MIT licence; used only to cross-check. No MTGJSON field reaches the app. |
+
+## M4a — owner decisions (13 Dec 2026, later)
+
+| ID | Decision |
+| --- | --- |
+| D-M4a-11 | **The Advanced search keyword picker offers only combat and protection keywords:** Deathtouch, Defender, Double strike, First strike, Flying, Haste, Hexproof, Indestructible, Lifelink, Menace, Protection, Reach, Shroud, Trample, Vigilance, Ward. Provider lists mix in ability words, triggered mechanics and even card names. A second category (e.g. Affinity, Alliance, Buyback) only if M3 testing asks for it. The list lives in `apps/web/src/shared/domain/keywords.ts`. |
+| D-M4a-13 | **No outreach to Scryfall before proof of concept.** |
+
+## M4a — proposed
+
+| ID | Proposal | Status |
+| --- | --- | --- |
+| D-M4a-12 | Ship the catalog from MTGJSON (MIT) instead of Scryfall. Scryfall stays as a build-time cross-check (never shipped) and as the source of linked card images. This reverses the "Scryfall primary" part of D-M2-02 for the shipped data. | Awaiting owner decision |

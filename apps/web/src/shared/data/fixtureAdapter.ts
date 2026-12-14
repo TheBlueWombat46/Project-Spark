@@ -7,6 +7,7 @@ import { countCommanders, randomCommander, searchCommanders, suggestRelaxations,
 import { cardOwnership, validateCollection } from '../domain/ownership';
 import { useDevSettings } from '../state/devSettings';
 import { PortError } from './contracts';
+import { COMBAT_KEYWORDS } from '../domain/keywords';
 import type { DataPorts } from './ports';
 
 const collectionErrors = validateCollection(SAMPLE_COLLECTION);
@@ -36,7 +37,6 @@ function ownershipOf(cardId: string) {
   return cardOwnership(card, printings, unknown ? null : SAMPLE_COLLECTION);
 }
 
-const SAMPLE_KEYWORDS = ['Deathtouch', 'First strike', 'Flying', 'Haste', 'Lifelink', 'Menace', 'Partner', 'Trample', 'Vigilance'];
 
 export const fixturePorts: DataPorts = {
   mode: 'sample',
@@ -46,7 +46,7 @@ export const fixturePorts: DataPorts = {
       counts: { cards: cards.length, commanders: cards.filter((c) => c.commanderEligible).length, printings: printings.length },
       unknownByDesign: [],
     }),
-    keywords: async () => SAMPLE_KEYWORDS,
+    keywords: async () => [...COMBAT_KEYWORDS],
     // Autocomplete stays instant and never fails, like a local index would.
     autocomplete: async (q) => autocomplete(cards, q),
     searchCards: (filters) =>

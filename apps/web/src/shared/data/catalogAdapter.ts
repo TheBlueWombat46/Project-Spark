@@ -11,6 +11,7 @@ import { SAMPLE_COLLECTION } from '../../fixtures/collection';
 import { SAMPLE_RULES } from '../../fixtures/rules';
 import { autocomplete, filterCards, haystack } from '../domain/cardSearch';
 import { maskFromColors } from '../domain/colors';
+import { pickerKeywords } from '../domain/keywords';
 import { countCommanders, randomCommander, searchCommanders, suggestRelaxations, type Candidate } from '../domain/commanderSearch';
 import {
   PortError,
@@ -210,7 +211,7 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
     load,
     catalog: {
       source,
-      keywords: async () => (await load()).manifest.keywords.map(([k]) => k),
+      keywords: async () => pickerKeywords((await load()).manifest.keywords.map(([k]) => k)),
       autocomplete: async (q) => autocomplete((await load()).cards, q),
       searchCards: async (filters) => {
         const d = await load();
