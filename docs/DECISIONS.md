@@ -121,3 +121,18 @@ Each row is already implemented so it can be reviewed. "Alternative" is what cha
 | D-M4a-15 | **The card page's actions sit in a column to the right of the card image** (owner sketch): heart (favorite), then a compare circle with an empty box that grows into "☑ Comparing" when picked, then the collection marker. The card name gets the full header width. On phones under 480 px, "Comparing" shows under the box inside a taller button, because there's no room beside the card. |
 | D-M4a-16 | **Compare stays commanders-only.** Comparing other card types needs its own design and testing; revisit later. |
 | D-M4a-17 | **The collection marker becomes a circle under the compare button**, keeping its meaning: green = in your collection (with the copy count when more than one), grey = not owned, dashed "?" = unknown. Tapping it opens Printings and collection, where the details are. |
+
+## M2 — change-rate measurement (14 Dec 2026)
+
+Scryfall Oracle Cards, 13 Dec vs 14 Dec 2026 (both published 22:02 UTC), game cards only. Data: `services/ingest-spike/measurements/change-rate-2026-12-14.json`.
+
+| Measure | Value |
+| --- | --- |
+| Cards | 35,129 → 35,131 |
+| Added | 2 (0.006%) |
+| Removed | 0 |
+| Changed | 27 (0.08%): 14 Game Changer flags (list grew from 53 to 59), 13 rules-text updates, 2 Commander legality changes, 1 type line |
+
+| ID | Recommendation | Status |
+| --- | --- | --- |
+| D-M2-07 | **Hold limit: 0.5% of cards disappearing** (about 175 cards), down from the provisional 2%. A normal day removes none, so 0.5% still allows a real cleanup while catching a truncated or broken file sooner. Re-check after a week of daily measurements (automated in M4b). Changes to Game Changer flags or Commander legality are reported in the build summary, not held, because official list updates are expected. | Awaiting owner approval; code still uses 2% |

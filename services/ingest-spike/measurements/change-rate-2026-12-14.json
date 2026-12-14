@@ -1,0 +1,18 @@
+{
+ "prev": 35129,
+ "now": 35131,
+ "added": 2,
+ "removed": 0,
+ "changed": 27,
+ "byField": {
+  "game_changer": 14,
+  "text": 13,
+  "commander": 2,
+  "type_line": 1
+ },
+ "addedNames": [
+  "Heroes of Bloomburrow",
+  "Feldon's Candy Cane"
+ ],
+ "removedNames": []
+}
