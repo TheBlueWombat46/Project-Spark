@@ -126,15 +126,17 @@ test('T63–T66 rule popup, Open in Rules, back to card; T09 contextual launch k
   await expect(page.getByText('No linked rule')).toBeVisible();
 });
 
-test('T53–T56 shortlist, compare 2 with unknowns visible, export, Anvil unavailable', async ({ page }) => {
+test('T53–T56 compare list (was shortlist), compare 2 with unknowns visible, export, Anvil unavailable', async ({ page }) => {
   for (const id of ['atraxa', 'omnath-mana', 'kozilek-gd']) {
     await page.goto(`/#/explorer/card/${id}`);
-    await page.getByRole('button', { name: /Add .* to shortlist/ }).click();
+    await page.getByRole('button', { name: /Add .* to compare/ }).click();
+    // The circle grows into "Comparing" once picked.
+    await expect(page.getByRole('button', { name: /Remove .* from compare/ })).toContainText('Comparing');
   }
   await page.goto('/#/explorer/card/jace-tms');
-  await expect(page.getByRole('button', { name: /shortlist/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /to compare/ })).toHaveCount(0); // commanders only
 
-  await profileItem(page, 'Shortlist');
+  await profileItem(page, 'Compare \\(3\\)');
   const sheet = page.getByRole('dialog');
   await expect(sheet.getByRole('checkbox')).toHaveCount(3);
   await sheet.getByRole('checkbox').nth(2).uncheck();

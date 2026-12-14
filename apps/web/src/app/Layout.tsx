@@ -97,8 +97,8 @@ function ProfileMenu() {
               <span className="menu-label">Notifications</span>
             </DropdownMenu.Item>
             <DropdownMenu.Item className="menu-item" onSelect={() => setShortlistOpen(true)}>
-              <span className="menu-label">Shortlist</span>
-              <span className="menu-sub">{shortlistCount} commander{shortlistCount === 1 ? '' : 's'} · compare and export</span>
+              <span className="menu-label">Compare{shortlistCount ? ` (${shortlistCount})` : ''}</span>
+              <span className="menu-sub">{shortlistCount} commander{shortlistCount === 1 ? '' : 's'} picked · compare side by side, export</span>
             </DropdownMenu.Item>
             <DropdownMenu.Item className="menu-item" onSelect={() => setDialog('settings')}>
               <span className="menu-label">Settings</span>

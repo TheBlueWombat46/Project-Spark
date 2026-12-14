@@ -251,16 +251,41 @@ button, input, select { font: inherit; color: inherit; }
 .profile-name { flex: 1; font-size: 1.3rem; min-width: 0; overflow-wrap: anywhere; }
 /* Real names run long ("Esika, God of the Tree // The Prismatic Bridge"): on phones the name gets its own line under the buttons. */
 @media (max-width: 600px) {
-  .profile-top .back-btn { margin-right: auto; }
-  .profile-name { order: 10; flex-basis: 100%; font-size: 1.2rem; }
+  .profile-name { font-size: 1.2rem; }
 }
 .owned { font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
 .owned-yes { background: var(--ok-bg); color: var(--ok); }
 .owned-none { background: #eee9df; color: var(--muted); }
 .owned-unknown { background: #fff; border: 1px dashed var(--muted); color: var(--muted); }
 .fav.on { color: #b3261e; border-color: #e3a19c; }
-.profile-image { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 14px; }
-.profile-image .card-frame, .profile-image .card-image { width: min(320px, 85vw); }
+/* Card image with an action rail on its right (owner sketch, 14 Dec 2026): heart, compare, collection marker.
+   The image stays centered; the rail sits in the right-hand gutter so "Comparing" can grow without moving the card. */
+.profile-media { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: start; margin-bottom: 14px; }
+.profile-image { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.profile-image .card-frame, .profile-image .card-image { width: min(320px, calc(100vw - 32px - 2 * 60px)); }
+.card-rail { grid-column: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.rail-btn {
+  min-width: var(--tap); height: var(--tap); border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  cursor: pointer; font-size: 1.2rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0;
+  transition: padding 0.18s ease, background-color 0.18s ease;
+}
+.rail-btn:hover { background: #f0ece3; }
+.rail-btn.fav.on { color: #b3261e; }
+.compare-btn.on { padding: 0 14px 0 10px; color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.rail-word { font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+.owned-marker { font-size: 1rem; font-weight: 800; }
+.owned-marker.owned-yes { background: var(--ok-bg); color: var(--ok); border: 2px solid #2f7d46; }
+.owned-marker.owned-none { background: #eee9df; color: var(--muted); }
+.owned-marker.owned-unknown { background: #fff; border: 1px dashed var(--muted); color: var(--muted); }
+/* Narrow phones: the gutter can't hold the pill, so the rail sits close to the card and "Comparing" shows under the circle. */
+@media (max-width: 480px) {
+  .profile-media { grid-template-columns: 1fr auto; }
+  .profile-image { grid-column: 1; }
+  .card-rail { grid-column: 2; align-items: center; width: 64px; }
+  .profile-image .card-frame, .profile-image .card-image { width: min(320px, calc(100vw - 32px - 76px)); }
+  .compare-btn.on { flex-direction: column; gap: 2px; height: auto; min-height: 56px; width: 64px; border-radius: 16px; padding: 6px 0; }
+  .compare-btn.on .rail-word { font-size: 0.62rem; letter-spacing: 0.01em; }
+}
 .card-image { position: relative; aspect-ratio: 63 / 88; border-radius: 4.75% / 3.5%; overflow: hidden; background: #ddd; }
 .card-image:not(.compact) { max-width: 320px; margin: 0 auto; }
 .card-image img { display: block; width: 100%; height: 100%; object-fit: contain; }

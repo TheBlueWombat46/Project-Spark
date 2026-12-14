@@ -112,3 +112,12 @@ Each row is already implemented so it can be reviewed. "Alternative" is what cha
 | ID | Proposal | Status |
 | --- | --- | --- |
 | D-M4a-12 | Ship the catalog from MTGJSON (MIT) instead of Scryfall. Scryfall stays as a build-time cross-check (never shipped) and as the source of linked card images. This reverses the "Scryfall primary" part of D-M2-02 for the shipped data. | **Deferred by owner, 13 Dec 2026.** Stay on Scryfall. Switch if Scryfall restricts access or raises a concern, or before a wide public launch if the risk looks real. The adapters already support it (estimate 3–5 h). |
+
+## Owner decisions (14 Dec 2026)
+
+| ID | Decision |
+| --- | --- |
+| D-M4a-14 | **"Shortlist" is renamed "Compare"** throughout: the card-page button, the Profile menu ("Compare (3)"), its sheet, empty states and export file names. Reason: players weren't expected to recognize what a shortlist is for. |
+| D-M4a-15 | **The card page's actions sit in a column to the right of the card image** (owner sketch): heart (favorite), then a compare circle with an empty box that grows into "☑ Comparing" when picked, then the collection marker. The card name gets the full header width. On phones under 480 px, "Comparing" shows under the box inside a taller button, because there's no room beside the card. |
+| D-M4a-16 | **Compare stays commanders-only.** Comparing other card types needs its own design and testing; revisit later. |
+| D-M4a-17 | **The collection marker becomes a circle under the compare button**, keeping its meaning: green = in your collection (with the copy count when more than one), grey = not owned, dashed "?" = unknown. Tapping it opens Printings and collection, where the details are. |

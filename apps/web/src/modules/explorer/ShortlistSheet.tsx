@@ -33,8 +33,8 @@ export function ExportButtons({ rows }: { rows: ShortlistRow[] }) {
   return (
     <div className="export">
       <div className="btn-row">
-        <button className="btn btn-secondary" disabled={disabled} onClick={() => download(toCsv(rows), 'commander-shortlist.csv', 'text/csv')}>Download CSV</button>
-        <button className="btn btn-secondary" disabled={disabled} onClick={() => download(toJson(rows), 'commander-shortlist.json', 'application/json')}>Download JSON</button>
+        <button className="btn btn-secondary" disabled={disabled} onClick={() => download(toCsv(rows), 'commanders-to-compare.csv', 'text/csv')}>Download CSV</button>
+        <button className="btn btn-secondary" disabled={disabled} onClick={() => download(toJson(rows), 'commanders-to-compare.json', 'application/json')}>Download JSON</button>
         <button className="btn btn-secondary" disabled={disabled} onClick={() => copy(toCsv(rows), 'CSV')}>Copy CSV</button>
       </div>
       {msg && <p className="small muted" role="status">{msg}</p>}
@@ -48,7 +48,7 @@ export function ShortlistSheet({ open, onClose }: { open: boolean; onClose: () =
       <Dialog.Portal>
         <Dialog.Overlay className="overlay" />
         <Dialog.Content className="sheet" aria-describedby="sl-desc">
-          <Dialog.Title>Shortlist</Dialog.Title>
+          <Dialog.Title>Compare</Dialog.Title>
           <p id="sl-desc" className="muted small">Saved on this device. Choose 2 or 3 commanders to compare side by side.</p>
           {open && <ShortlistBody onClose={onClose} />}
           <Dialog.Close asChild><button className="btn btn-secondary sheet-close">Close</button></Dialog.Close>
@@ -68,7 +68,7 @@ function ShortlistBody({ onClose }: { onClose: () => void }) {
   if (s.status === 'loading') return <Loading />;
   if (s.status === 'error') return <ErrorState error={s.error} onRetry={s.retry} />;
   if (s.data.length === 0) {
-    return <p>Your shortlist is empty. Open a commander and tap <strong>Shortlist</strong>.</p>;
+    return <p>Nothing to compare yet. Open a commander and tap the <span aria-hidden="true">☐</span> compare button next to its card.</p>;
   }
   const pickedValid = picked.filter((p) => ids.includes(p));
   return (
@@ -84,7 +84,7 @@ function ShortlistBody({ onClose }: { onClose: () => void }) {
                   onChange={() => setPicked(on ? pickedValid.filter((x) => x !== card.id) : [...pickedValid, card.id])} />
                 <span><Link to={`/explorer/card/${card.id}`} onClick={onClose}>{card.name}</Link> <IdentityPips mask={card.identityMask} /></span>
               </label>
-              <button className="icon-btn" aria-label={`Remove ${card.name} from shortlist`} onClick={() => toggle(card.id)}><span aria-hidden="true">×</span></button>
+              <button className="icon-btn" aria-label={`Remove ${card.name} from compare`} onClick={() => toggle(card.id)}><span aria-hidden="true">×</span></button>
             </li>
           );
         })}

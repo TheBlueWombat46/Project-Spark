@@ -50,9 +50,6 @@ export function CardProfilePage() {
         {s.status === 'success' && (
           <>
             <h1 className="profile-name">{s.data.card.name}</h1>
-            <OwnedIcon o={s.data.ownership} />
-            {s.data.card.commanderEligible && <ShortlistButton cardId={id} name={s.data.card.name} />}
-            <FavoriteButton cardId={id} name={s.data.card.name} />
           </>
         )}
       </div>
@@ -104,23 +101,36 @@ function ChaosBar() {
   );
 }
 
-function OwnedIcon({ o }: { o: CardOwnership }) {
-  if (o.kind === 'unknown') return <span className="owned owned-unknown" title="Collection status unknown">? <span className="sr-only">Collection status unknown</span><span aria-hidden="true">Unknown</span></span>;
-  if (o.owned === 0) return <span className="owned owned-none">Not owned</span>;
+/** Opens the Printings section and brings it into view: the marker's details live there. */
+function showPrintings() {
+  const el = document.getElementById('printings') as HTMLDetailsElement | null;
+  if (!el) return;
+  el.open = true;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/** Collection marker (owner, 14 Dec 2026): green circle = in your collection; details under Printings. */
+function CollectionMarker({ o }: { o: CardOwnership }) {
+  const [cls, visible, label] =
+    o.kind === 'unknown' ? ['owned-unknown', '?', 'Collection status unknown']
+    : o.owned === 0 ? ['owned-none', '', 'Not in your collection']
+    : ['owned-yes', o.owned > 1 ? String(o.owned) : '✓', `In your collection: ${o.owned} ${o.owned === 1 ? 'copy' : 'copies'}`];
   return (
-    <span className="owned owned-yes" title="You own at least one printing">
-      <span aria-hidden="true">●</span> Owned{o.owned > 1 ? ` ×${o.owned}` : ''}
-    </span>
+    <button className={`rail-btn owned-marker ${cls}`} onClick={showPrintings} aria-label={`${label}. Show printings`} title={label}>
+      <span aria-hidden="true">{visible}</span>
+    </button>
   );
 }
 
-function ShortlistButton({ cardId, name }: { cardId: string; name: string }) {
+/** Compare toggle (owner, 14 Dec 2026; was "Shortlist"): a circle with an empty box that grows into "Comparing". Commanders only. */
+function CompareButton({ cardId, name }: { cardId: string; name: string }) {
   const on = useWorkspace((s) => s.shortlist.includes(cardId));
   const toggle = useWorkspace((s) => s.toggleShortlist);
   return (
-    <button className={`icon-btn shortlist ${on ? 'on' : ''}`} aria-pressed={on}
-      aria-label={on ? `Remove ${name} from shortlist` : `Add ${name} to shortlist`} onClick={() => toggle(cardId)}>
-      <span aria-hidden="true">{on ? '▣' : '☐'}</span><span className="btn-word">{on ? 'Shortlisted' : 'Shortlist'}</span>
+    <button className={`rail-btn compare-btn ${on ? 'on' : ''}`} aria-pressed={on}
+      aria-label={on ? `Remove ${name} from compare` : `Add ${name} to compare`} onClick={() => toggle(cardId)}>
+      <span aria-hidden="true" className="rail-icon">{on ? '☑' : '☐'}</span>
+      {on && <span className="rail-word" aria-hidden="true">Comparing</span>}
     </button>
   );
 }
@@ -129,8 +139,8 @@ function FavoriteButton({ cardId, name }: { cardId: string; name: string }) {
   const fav = useWorkspace((s) => s.favorites.includes(cardId));
   const toggle = useWorkspace((s) => s.toggleFavorite);
   return (
-    <button className={`icon-btn fav ${fav ? 'on' : ''}`} aria-pressed={fav} aria-label={fav ? `Remove ${name} from favorites` : `Add ${name} to favorites`} onClick={() => toggle(cardId)}>
-      <span aria-hidden="true">{fav ? '♥' : '♡'}</span>
+    <button className={`rail-btn fav ${fav ? 'on' : ''}`} aria-pressed={fav} aria-label={fav ? `Remove ${name} from favorites` : `Add ${name} to favorites`} onClick={() => toggle(cardId)}>
+      <span aria-hidden="true" className="rail-icon">{fav ? '♥' : '♡'}</span>
     </button>
   );
 }
@@ -171,13 +181,20 @@ function ProfileBody({ data }: { data: Loaded }) {
   const pairings = card.pairings ?? [];
   return (
     <>
-      <div className="profile-image">
-        <CardFrame card={card} faceIndex={faceIndex} />
-        {flippable && (
-          <button className="btn btn-secondary" onClick={() => setFaceIndex((f) => (f + 1) % card.faces.length)}>
-            Show {faceIndex === 0 ? 'back' : 'front'} face
-          </button>
-        )}
+      <div className="profile-media">
+        <div className="profile-image">
+          <CardFrame card={card} faceIndex={faceIndex} />
+          {flippable && (
+            <button className="btn btn-secondary" onClick={() => setFaceIndex((f) => (f + 1) % card.faces.length)}>
+              Show {faceIndex === 0 ? 'back' : 'front'} face
+            </button>
+          )}
+        </div>
+        <div className="card-rail" role="group" aria-label="Card actions">
+          <FavoriteButton cardId={card.id} name={card.name} />
+          {card.commanderEligible && <CompareButton cardId={card.id} name={card.name} />}
+          <CollectionMarker o={data.ownership} />
+        </div>
       </div>
 
       <Section title="Card information" defaultOpen>
@@ -219,7 +236,7 @@ function ProfileBody({ data }: { data: Loaded }) {
       <Section title="Combos and interactions">
         <CombosSection cardId={card.id} />
       </Section>
-      <Section title="Printings and collection">
+      <Section title="Printings and collection" id="printings">
         <PrintingsSection printings={data.printings} ownership={data.ownership} />
       </Section>
       <Section title="Rulings">
@@ -229,10 +246,10 @@ function ProfileBody({ data }: { data: Loaded }) {
   );
 }
 
-function Section({ title, children, defaultOpen = false, badge }: { title: string; children: React.ReactNode; defaultOpen?: boolean; badge?: React.ReactNode }) {
+function Section({ title, children, defaultOpen = false, badge, id }: { title: string; children: React.ReactNode; defaultOpen?: boolean; badge?: React.ReactNode; id?: string }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <details className="category" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+    <details className="category" id={id} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary><span>{title}</span>{badge}</summary>
       <div className="category-body">{children}</div>
     </details>

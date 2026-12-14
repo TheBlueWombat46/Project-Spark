@@ -185,8 +185,10 @@ test('T45–T50 profile order, ineligible cards, unknown metrics, multi-face', a
 
 test('T47, T58 owned icon; favorite cards appear on the Explorer screen', async ({ page }) => {
   await page.goto('/#/explorer/card/sol-ring');
-  await expect(page.getByText(/Owned ×3/)).toBeVisible();
-  await page.getByText('Printings and collection').click();
+  // Collection marker beside the image (owner, 14 Dec 2026): green circle, details under Printings.
+  const marker = page.getByRole('button', { name: /In your collection: 3 copies/ });
+  await expect(marker).toHaveText('3');
+  await marker.click();
   await expect(page.getByText('Wanted by Sample deck C (Talrand) (Planning) — not reserved')).toBeVisible();
   await page.getByRole('button', { name: /Add Sol Ring to favorites/ }).click();
   await openMenuTo(page, 'Explorer');
@@ -201,7 +203,7 @@ test('T58 unknown collection is not zero', async ({ page, context }) => {
     localStorage.setItem('mtgc.dev.v1', JSON.stringify(s));
   });
   await page.goto('/#/explorer/card/krenko');
-  await expect(page.getByText('Collection status unknown')).toBeAttached();
+  await expect(page.getByRole('button', { name: /Collection status unknown/ })).toHaveText('?');
   await expect(page.getByText('Not owned')).toHaveCount(0);
 });
 

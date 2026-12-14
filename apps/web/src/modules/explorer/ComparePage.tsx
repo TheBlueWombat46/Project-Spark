@@ -34,7 +34,7 @@ export function ComparePage() {
       {s.status === 'loading' && <Loading />}
       {s.status === 'error' && <ErrorState error={s.error} onRetry={s.retry} />}
       {s.status === 'success' && (s.data.length < 2 ? (
-        <p>Pick at least two commanders from your shortlist to compare.</p>
+        <p>Add at least two commanders to compare first: tap the compare button next to a commander’s card.</p>
       ) : (
         <>
           <div className="scroll">
