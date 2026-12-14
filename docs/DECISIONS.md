@@ -136,3 +136,9 @@ Scryfall Oracle Cards, 13 Dec vs 14 Dec 2026 (both published 22:02 UTC), game ca
 | ID | Recommendation | Status |
 | --- | --- | --- |
 | D-M2-07 | **Hold limit: 0.5% of cards disappearing** (about 175 cards), down from the provisional 2%. A normal day removes none, so 0.5% still allows a real cleanup while catching a truncated or broken file sooner. Re-check after a week of daily measurements (automated in M4b). Changes to Game Changer flags or Commander legality are reported in the build summary, not held, because official list updates are expected. | Awaiting owner approval; code still uses 2% |
+
+## Owner decisions (14 Dec 2026, evening) — planned for M4b, not built
+
+| ID | Decision |
+| --- | --- |
+| D-M4a-18 | **Move the compare entry out of the Profile menu** into a floating button in the bottom-right corner, shown only when commanders are picked, with their count. The compare screen gains **Clear all**, and takes over choosing which ones to show and exporting. Details in docs/specs/M4a-roadmap-adjustment.md. |

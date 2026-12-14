@@ -31,6 +31,12 @@ M3 usability testing now runs against the real card catalog instead of the M1 sa
 - **Collection on the real catalog.** Ownership and the sample collection connected to real printings.
 - **Automation.** Scheduled daily refresh and change-rate monitoring. The first measurement runs on 14 Dec (D-M2-07).
 
+## Added to M4b by the owner (14 Dec 2026)
+
+- **Floating compare button (D-M4a-18).** The compare entry leaves the Profile menu. In its place, a round button sits in the bottom-right corner of every screen, like a scroll-to-top arrow. It appears only when at least one commander is picked for comparison and shows how many are picked. Tapping it opens the compare screen.
+- **The compare screen takes over the Profile sheet's jobs:** choosing which 2–3 to show side by side when more are picked, removing one, export, and a new **Clear all** (with an undo, since it removes several at once).
+- M3 still tests the current Profile placement. Any findings about finding the compare list feed into this design before it is built.
+
 ## Estimate
 
 M4 was 25–45 h (P5). M4a used roughly 60% of that range. M4b keeps the remaining work: 12–20 h, plus whatever M3 adds.
