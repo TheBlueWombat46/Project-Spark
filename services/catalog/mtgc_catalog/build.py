@@ -241,12 +241,15 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
     try:
         enc = _gz if compress else (lambda b: b)  # plain JSON for hosts that won't serve .gz (they compress in transit)
         ext = '.json.gz' if compress else '.json'
-        cards_blob = enc(_dumps({'format': FORMAT, 'columns': CARD_COLUMNS, 'faceColumns': FACE_COLUMNS, 'rows': card_rows}))
+        cards_raw = _dumps({'format': FORMAT, 'columns': CARD_COLUMNS, 'faceColumns': FACE_COLUMNS, 'rows': card_rows})
+        cards_blob = enc(cards_raw)
         (tmp / f'cards{ext}').write_bytes(cards_blob)
         (tmp / 'printings').mkdir(mode=0o755)
-        shard_hashes = {}
+        shard_hashes, shard_content = {}, {}
         for i in range(SHARDS):
-            blob = enc(_dumps({'format': FORMAT, 'columns': PRINTING_COLUMNS, 'cards': dict(sorted(shards.get(i, {}).items()))}))
+            raw = _dumps({'format': FORMAT, 'columns': PRINTING_COLUMNS, 'cards': dict(sorted(shards.get(i, {}).items()))})
+            blob = enc(raw)
+            shard_content[f'{i:02d}'] = hashlib.sha256(raw).hexdigest()
             (tmp / 'printings' / f'{i:02d}{ext}').write_bytes(blob)
             shard_hashes[f'{i:02d}'] = hashlib.sha256(blob).hexdigest()
         src_meta = []
@@ -266,8 +269,10 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
             'fieldPolicy': {'reviewedOn': policy['reviewedOn'], 'reviewBy': policy['reviewBy'],
                             'fields': {k: {kk: v[kk] for kk in ('source', 'display', 'export', 'paid')} for k, v in policy['fields'].items()}},
             'keywords': sorted(kw.items()),
-            'files': {'cards': {'path': f'cards{ext}', 'sha256': hashlib.sha256(cards_blob).hexdigest(), 'bytes': len(cards_blob)},
-                      'printings': {'pattern': 'printings/{shard}' + ext, 'shards': SHARDS, 'sha256': shard_hashes}},
+            # sha256 = the file as written; contentSha256 = the JSON inside (stable across zlib versions)
+            'files': {'cards': {'path': f'cards{ext}', 'sha256': hashlib.sha256(cards_blob).hexdigest(), 'bytes': len(cards_blob),
+                                'contentSha256': hashlib.sha256(cards_raw).hexdigest()},
+                      'printings': {'pattern': 'printings/{shard}' + ext, 'shards': SHARDS, 'sha256': shard_hashes, 'contentSha256': shard_content}},
             'unknownByDesign': ['commanderProfiles', 'popularity', 'hiddenGems', 'deckCounts', 'combos', 'prices', 'rulings'],
         }
         (tmp / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False))

@@ -100,8 +100,8 @@ def test_printings_are_paper_only_and_sharded(built):
 def test_ids_are_internal_deterministic_and_stable(tmp_path):
     m1 = run(FIX, tmp_path / 'a', tmp_path / 'x.sqlite')
     m2 = run(FIX, tmp_path / 'b')                          # fresh store: same files give the same IDs
-    assert m1['files']['cards']['sha256'] == m2['files']['cards']['sha256']
-    assert m1['files']['printings']['sha256'] == m2['files']['printings']['sha256']
+    assert m1['files']['cards']['contentSha256'] == m2['files']['cards']['contentSha256']
+    assert m1['files']['printings']['contentSha256'] == m2['files']['printings']['contentSha256']
     ids = [r['id'] for r in rows(tmp_path / 'a')]
     assert all(i.startswith('c') and len(i) == 17 for i in ids)
     assert not any('-' in i for i in ids)                  # no provider UUIDs leak into our IDs
@@ -186,4 +186,5 @@ def test_committed_mini_catalog_matches_a_fresh_build(tmp_path):
     SOURCE_DATE_EPOCH=1765670340 python3 -m mtgc_catalog.build --sources tests/fixtures --out ../../contracts/test-vectors/catalog-mini --scope test"""
     committed = json.loads((ROOT.parents[1] / 'contracts' / 'test-vectors' / 'catalog-mini' / 'manifest.json').read_text())
     fresh = run(FIX, tmp_path / 'cat')
-    assert committed['files'] == fresh['files'], 'Rebuild contracts/test-vectors/catalog-mini (command in this docstring)'
+    content = lambda m: (m['files']['cards']['contentSha256'], m['files']['printings']['contentSha256'])
+    assert content(committed) == content(fresh), 'Rebuild contracts/test-vectors/catalog-mini (command in this docstring)'
