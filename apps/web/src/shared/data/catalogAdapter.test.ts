@@ -234,10 +234,28 @@ describe('catalog adapter: card detail, provenance and loading', () => {
     await expect(p.catalog.getCard('cnotarealid000000')).rejects.toThrow(/isn’t in the catalog/);
   });
 
-  it('returns no combos or rulings rather than inventing them', async () => {
+  it('returns no combos rather than inventing them', async () => {
     const p = ports();
     const id = (await p.load()).cards[0]!.id;
     expect(await p.catalog.getInteractions(id)).toEqual([]);
-    expect(await p.rules.getRulings(id)).toEqual([]);
+  });
+
+  it('loads official rulings per card, oldest first, from one shard (D-M4b-03)', async () => {
+    const calls: string[] = [];
+    const p = ports({ fetchImpl: diskFetch(calls) });
+    const atraxa = (await p.load()).cards.find((c) => c.name === "Atraxa, Praetors' Voice")!;
+    const r = await p.rules.getRulings(atraxa.id);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every((x) => !x.isSample && (x.source === 'wotc' || x.source === 'scryfall'))).toBe(true);
+    expect(r.map((x) => x.date)).toEqual([...r.map((x) => x.date)].sort());
+    expect(calls.filter((c) => c.startsWith('rulings/'))).toHaveLength(1);
+    const s = await p.catalog.source();
+    expect(s.unknownByDesign).not.toContain('rulings');
+  });
+
+  it('finds the rule numbers a ruling cites', async () => {
+    const { ruleRefsIn } = await import('./catalogAdapter');
+    expect(ruleRefsIn('See rule 702.19c, and rules 613 for layers.')).toEqual(['702.19c', '613']);
+    expect(ruleRefsIn('It deals 3 damage.')).toEqual([]);
   });
 });

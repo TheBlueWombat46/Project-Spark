@@ -23,6 +23,7 @@ MTGJSON_ATOMIC = 'https://mtgjson.com/api/v5/AtomicCards.json.gz'
 FILES = {
     'scryfall-oracle': ('oracle_cards', 'oracle_cards.jsonl.gz'),
     'scryfall-default': ('default_cards', 'default_cards.jsonl.gz'),
+    'scryfall-rulings': ('rulings', 'rulings.jsonl.gz'),  # optional for builds; M4b item 3
 }
 
 

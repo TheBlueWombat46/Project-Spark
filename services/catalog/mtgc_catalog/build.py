@@ -38,6 +38,7 @@ CARD_COLUMNS = ['id', 'name', 'layout', 'faces', 'manaValue', 'identity', 'color
                 'rarities', 'printingCount', 'printingShard', 'images']
 FACE_COLUMNS = ['name', 'manaCost', 'typeLine', 'oracleText', 'colors', 'power', 'toughness', 'loyalty', 'defense']
 PRINTING_COLUMNS = ['id', 'set', 'setName', 'collectorNumber', 'rarity', 'releasedAt', 'finishes', 'image']
+RULING_COLUMNS = ['date', 'source', 'text']  # D-M4b-03: shown, not exported, never paid
 
 
 class Rejected(Exception):
@@ -67,7 +68,7 @@ def _gz(data: bytes) -> bytes:
 def check_policy(policy: dict):
     """Fail closed: every shipped field needs a policy entry that allows display."""
     fields = policy['fields']
-    shipped = CARD_COLUMNS + [f'printing.{c}' for c in PRINTING_COLUMNS]
+    shipped = CARD_COLUMNS + [f'printing.{c}' for c in PRINTING_COLUMNS] + [f'ruling.{c}' for c in RULING_COLUMNS]
     bad = [f for f in shipped if not fields.get(f, {}).get('display')]
     if bad:
         raise Rejected(f'Field policy does not allow display of: {", ".join(bad)}')
@@ -195,6 +196,24 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
         shards[shard][c.card_id] = rows
         counts['printings'] += len(prints)
 
+    # Rulings (optional input, M4b item 3): grouped per card, in the card's printing shard number.
+    rulings_by_shard: dict[int, dict[str, list]] = defaultdict(dict)
+    n_rulings = 0
+    if 'scryfall-rulings' in inputs:
+        where = {c.source_ref: c.card_id for c in cards}
+        shard_of = {row[0]: row[CARD_COLUMNS.index('printingShard')] for row in card_rows}
+        per_card: dict[str, list] = defaultdict(list)
+        for rec in scryfall.open_records(str(inputs['scryfall-rulings']['path'])):
+            ref, date, source, text = scryfall.to_ruling(rec)
+            cid = where.get(ref)
+            if cid:
+                per_card[cid].append([date, source, text])
+        for cid, rows in per_card.items():
+            rows.sort(key=lambda r: (r[0], r[2]))
+            rulings_by_shard[shard_of[cid]][cid] = rows
+            n_rulings += len(rows)
+        counts['rulings'] = n_rulings
+
     # 6. Diff against the last published build (0.5% disappearance hold)
     diff = {'added': 0, 'changed': 0, 'removed': 0, 'previous': 0}
     if store:
@@ -258,6 +277,17 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
             shard_content[f'{i:02d}'] = hashlib.sha256(raw).hexdigest()
             (tmp / 'printings' / f'{i:02d}{ext}').write_bytes(blob)
             shard_hashes[f'{i:02d}'] = hashlib.sha256(blob).hexdigest()
+        rulings_files = None
+        if 'scryfall-rulings' in inputs:
+            (tmp / 'rulings').mkdir(mode=0o755)
+            r_hash, r_content = {}, {}
+            for i in range(SHARDS):
+                raw = _dumps({'format': FORMAT, 'columns': RULING_COLUMNS, 'cards': dict(sorted(rulings_by_shard.get(i, {}).items()))})
+                blob = enc(raw)
+                (tmp / 'rulings' / f'{i:02d}{ext}').write_bytes(blob)
+                r_hash[f'{i:02d}'] = hashlib.sha256(blob).hexdigest()
+                r_content[f'{i:02d}'] = hashlib.sha256(raw).hexdigest()
+            rulings_files = {'pattern': 'rulings/{shard}' + ext, 'shards': SHARDS, 'sha256': r_hash, 'contentSha256': r_content}
         src_meta = []
         for role, e in sorted(inputs.items()):
             prov = 'scryfall' if role.startswith('scryfall') else 'mtgjson'
@@ -266,7 +296,7 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
                              'file': e['file'], 'url': e.get('url'), 'upstreamVersion': e.get('upstreamVersion'),
                              'sha256': e['sha256'], 'termsUrl': sp['termsUrl'], 'attribution': sp['attribution'],
                              'precedence': 1 if prov == 'scryfall' else 2,
-                             'records': {'scryfall-oracle': n_oracle, 'scryfall-default': n_default}.get(role, recon.get('matched', 0))})
+                             'records': {'scryfall-oracle': n_oracle, 'scryfall-default': n_default, 'scryfall-rulings': n_rulings}.get(role, recon.get('matched', 0))})
         manifest = {
             'format': FORMAT, 'buildId': build_id, 'scope': scope, 'asOf': oracle_entry.get('upstreamVersion'), 'builtAt': now,
             'staleAfterHours': 72, 'sources': src_meta,
@@ -278,8 +308,10 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
             # sha256 = the file as written; contentSha256 = the JSON inside (stable across zlib versions)
             'files': {'cards': {'path': f'cards{ext}', 'sha256': hashlib.sha256(cards_blob).hexdigest(), 'bytes': len(cards_blob),
                                 'contentSha256': hashlib.sha256(cards_raw).hexdigest()},
-                      'printings': {'pattern': 'printings/{shard}' + ext, 'shards': SHARDS, 'sha256': shard_hashes, 'contentSha256': shard_content}},
-            'unknownByDesign': ['commanderProfiles', 'popularity', 'hiddenGems', 'deckCounts', 'combos', 'prices', 'rulings'],
+                      'printings': {'pattern': 'printings/{shard}' + ext, 'shards': SHARDS, 'sha256': shard_hashes, 'contentSha256': shard_content},
+                      **({'rulings': rulings_files} if rulings_files else {})},
+            'unknownByDesign': ['commanderProfiles', 'popularity', 'hiddenGems', 'deckCounts', 'combos', 'prices']
+                               + ([] if rulings_files else ['rulings']),
         }
         (tmp / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
         if store and store.has_build(build_id):  # same input files as a published build: a no-op for the store

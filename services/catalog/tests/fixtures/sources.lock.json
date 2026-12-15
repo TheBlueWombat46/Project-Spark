@@ -23,6 +23,14 @@
    "upstreamVersion": null,
    "sha256": "d3d823b9c6d78e6f464c337600c00adde1aacbf627db81b9cc3a6ba2eab56885",
    "fetchedAt": null
+  },
+  {
+   "role": "scryfall-rulings",
+   "file": "rulings.jsonl",
+   "url": null,
+   "upstreamVersion": "2026-12-13",
+   "sha256": "c3ffaf0c8498be20d741e9297d8dd0271f18054bc1470d03472f1aada31c5706",
+   "fetchedAt": null
   }
  ]
 }

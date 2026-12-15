@@ -240,7 +240,11 @@ export type CardOwnership =
 /* ---------- Rules, rulings, interactions (SAMPLE in M1) ---------- */
 
 export interface Rule { version: string; number: string; title: string; text: string; isSample: true }
-export interface Ruling { cardId: string; date: string; text: string; ruleRefs: string[]; isSample: true }
+/** A card ruling. Sample data: paraphrased placeholders. Real catalog: official rulings via Scryfall (D-M4b-03). */
+export interface Ruling { cardId: string; date: string; text: string; ruleRefs: string[]; isSample: boolean; source?: 'wotc' | 'scryfall' }
+
+/** Wizards' official Comprehensive Rules page. We link to it rather than copy it (D-M4b-04, Fan Content Policy). */
+export const OFFICIAL_RULES_URL = 'https://magic.wizards.com/en/rules';
 export type InteractionCategory = 'infinite' | 'game-ending' | 'value engine' | 'lock' | 'unique synergy';
 export interface Interaction {
   id: string;

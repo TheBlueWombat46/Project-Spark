@@ -136,3 +136,11 @@ def to_printing(rec: dict) -> PrintingRecord:
         finishes=[f for f in rec.get('finishes') or [] if f in ('nonfoil', 'foil', 'etched')],
         image_ref=img,
     )
+
+
+def to_ruling(rec: dict) -> tuple[str, str, str, str]:
+    """(oracle ref, published date, source 'wotc' | 'scryfall', text) from a Scryfall rulings record."""
+    for k in ('oracle_id', 'published_at', 'source', 'comment'):
+        if k not in rec:
+            raise AdapterError(f'Scryfall ruling is missing {k}')
+    return rec['oracle_id'], rec['published_at'], rec['source'], rec['comment']

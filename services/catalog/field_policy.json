@@ -50,6 +50,9 @@
     "printing.rarity": {"source": "scryfall", "display": true, "export": true, "paid": false},
     "printing.releasedAt": {"source": "scryfall", "display": true, "export": false, "paid": false},
     "printing.finishes": {"source": "scryfall", "display": true, "export": false, "paid": false},
-    "printing.image": {"source": "scryfall", "display": true, "export": false, "paid": false}
+    "printing.image": {"source": "scryfall", "display": true, "export": false, "paid": false},
+    "ruling.date":   {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "ruling.source": {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "ruling.text":   {"source": "scryfall",  "display": true, "export": false, "paid": false}
   }
 }

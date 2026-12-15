@@ -208,3 +208,27 @@ def test_hold_limit_is_half_a_percent_and_official_updates_are_reported(tmp_path
     m = run(src, tmp_path / 'cat', tmp_path / 's.sqlite')  # not held: nothing disappeared
     assert m['diff']['gameChangerChanged'] == ['Sol Ring']
     assert m['diff']['legalityChanged'] == ['Nadu, Winged Wisdom']
+
+
+def test_rulings_are_grouped_per_card_and_shipped_by_shard(built):
+    m, by_name, tmp = built
+    assert 'rulings' not in m['unknownByDesign']
+    assert m['counts']['rulings'] > 0
+    atraxa = by_name["Atraxa, Praetors' Voice"]
+    shard = json.loads(gzip.open(tmp / 'cat' / 'rulings' / f"{atraxa['printingShard']:02d}.json.gz").read())
+    rows = shard['cards'][atraxa['id']]
+    assert shard['columns'] == ['date', 'source', 'text']
+    assert rows and all(r[1] in ('wotc', 'scryfall') for r in rows)
+    assert [r[0] for r in rows] == sorted(r[0] for r in rows)
+    total = sum(len(v) for i in range(64)
+                for v in json.loads(gzip.open(tmp / 'cat' / 'rulings' / f'{i:02d}.json.gz').read())['cards'].values())
+    assert total == m['counts']['rulings']
+
+
+def test_rulings_are_optional(tmp_path):
+    src = copy_fixtures(tmp_path)
+    lock = json.loads((src / 'sources.lock.json').read_text())
+    lock['files'] = [f for f in lock['files'] if f['role'] != 'scryfall-rulings']
+    (src / 'sources.lock.json').write_text(json.dumps(lock))
+    m = run(src, tmp_path / 'cat')
+    assert 'rulings' in m['unknownByDesign'] and 'rulings' not in m['files']

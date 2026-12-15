@@ -120,7 +120,8 @@ test('M4a-06 card detail: provenance, unknown is not zero, real printings', asyn
   await expect(page.locator('.printing-row').first()).toBeVisible();
   await expect(page.getByText(/ownership is unknown/)).toBeVisible();
   await page.getByText('Rulings', { exact: true }).click();
-  await expect(page.getByText('Official rulings aren’t imported in this build.')).toBeVisible();
+  await expect(page.getByText('Official rulings, via Scryfall. Newest last.')).toBeVisible();
+  await expect(page.locator('ul.rulings li').first()).toBeVisible();
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations.map((v) => v.id)).toEqual([]);
 });
@@ -245,4 +246,12 @@ test('M4b-02b partner-style pairings have their own search', async ({ page }) =>
 
   await openCard(page, "Atraxa, Praetors' Voice");
   await expect(page.getByRole('link', { name: /^Find a / })).toHaveCount(0);
+});
+
+test('M4b-05 the Rules page links to the official rules instead of copying them', async ({ page }) => {
+  await page.goto('/#/rules?r=702.19c');
+  const official = page.getByRole('link', { name: /Open the official rules/ });
+  await expect(official).toHaveAttribute('href', 'https://magic.wizards.com/en/rules');
+  await expect(official).toHaveAttribute('target', '_blank');
+  await expect(page.getByText('Rule 702.19c isn’t among our notes; look it up in the official rules.')).toBeVisible();
 });

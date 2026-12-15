@@ -1,3 +1,5 @@
+import { useSourceInfo } from '../../shared/data/useSource';
+import { OFFICIAL_RULES_URL } from '../../shared/data/contracts';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -169,26 +171,30 @@ function CollectionSheet({ printing, ownership, unknown, onClose, returnFocus }:
 
 export function RulingsSection({ cardId }: { cardId: string }) {
   const { rules, mode } = usePorts();
+  const info = useSourceInfo();
   const s = useAsync<Ruling[]>(() => rules.getRulings(cardId), [cardId]);
   const [ruleNo, setRuleNo] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   if (s.status === 'loading') return <Loading />;
   if (s.status === 'error') return <ErrorState error={s.error} onRetry={s.retry} />;
   if (s.data.length === 0) {
-    return mode === 'sample'
-      ? <p className="muted">No rulings in the sample data for this card.</p>
-      : <p className="muted"><span className="tag tag-unavailable">Not available yet</span> Official rulings aren’t imported in this build.</p>;
+    if (mode === 'sample') return <p className="muted">No rulings in the sample data for this card.</p>;
+    return info && info.unknownByDesign.includes('rulings')
+      ? <p className="muted"><span className="tag tag-unavailable">Not available yet</span> Official rulings aren’t imported in this build.</p>
+      : <p className="muted">There are no official rulings for this card.</p>;
   }
+  const sample = s.data.some((r) => r.isSample);
   return (
     <>
-      <p className="muted small">Sample rulings, paraphrased for testing — not official rulings.</p>
+      <p className="muted small">{sample ? 'Sample rulings, paraphrased for testing — not official rulings.' : 'Official rulings, via Scryfall. Newest last.'}</p>
       <ul className="rulings">
-        {s.data.map((r) => (
-          <li key={r.text}>
+        {s.data.map((r, i) => (
+          <li key={`${r.date}-${i}`}>
             <p>{r.text}</p>
             <p className="small muted">
               {r.date}
-              {r.ruleRefs.length === 0 && ' · No linked rule'}
+              {r.source === 'scryfall' && ' · Note from Scryfall'}
+              {sample && r.ruleRefs.length === 0 && ' · No linked rule'}
               {r.ruleRefs.map((n) => (
                 <button key={n} className="rule-chip" onClick={(e) => { opener.current = e.currentTarget; setRuleNo(n); }} aria-haspopup="dialog">Rule {n}</button>
               ))}
@@ -229,7 +235,12 @@ function RulePopup({ number, onClose, returnFocus }: {
                 navigate(`/rules?r=${encodeURIComponent(number!)}`, { state: { from: location.pathname + location.search, contextual: true } });
               }}>Open in Rules</button>
             </>
-          ) : <p id="rule-text">This rule isn’t in the sample data.</p>)}
+          ) : (
+            <p id="rule-text">
+              Rule {number} is in Wizards of the Coast’s official Comprehensive Rules. We link to them rather than copy them.{' '}
+              <a href={OFFICIAL_RULES_URL} target="_blank" rel="noopener noreferrer">Open the official rules<span className="sr-only"> (opens in a new tab)</span></a>
+            </p>
+          ))}
           <Dialog.Close asChild><button className="btn sheet-close">Close</button></Dialog.Close>
         </Dialog.Content>
       </Dialog.Portal>

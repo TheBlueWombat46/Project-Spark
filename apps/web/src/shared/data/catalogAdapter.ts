@@ -16,7 +16,7 @@ import { countCommanders, randomCommander, searchCommanders, suggestRelaxations,
 import {
   PortError,
   type CardFace, type CardIdentity, type CardLayout, type Color, type CommanderReason, type DataSourceInfo,
-  type Finish, type PairingKind, type Printing, type Rarity,
+  type Finish, type PairingKind, type Printing, type Rarity, type Ruling,
 } from './contracts';
 import type { DataPorts } from './ports';
 
@@ -28,12 +28,13 @@ const FORMAT = 'mtgc-catalog/1';
 type FaceRow = [string, string, string, string, string, string | null, string | null, string | null, string | null];
 export interface CardsFile { format: string; columns: string[]; faceColumns: string[]; rows: unknown[][] }
 export interface PrintingsFile { format: string; columns: string[]; cards: Record<string, unknown[][]> }
+export interface RulingsFile { format: string; columns: string[]; cards: Record<string, [string, 'wotc' | 'scryfall', string][]> }
 export interface Manifest {
   format: string; buildId: string; scope: 'full' | 'test'; asOf: string | null; builtAt: string; staleAfterHours: number;
   sources: { key: string; provider: string; role: 'primary' | 'secondary'; attribution: string | null; termsUrl: string | null }[];
   counts: { cards: number; commanders: number; pairOnly?: number; printings: number };
   keywords: [string, number][];
-  files: { cards: { path: string; sha256: string }; printings: { pattern: string; shards: number } };
+  files: { cards: { path: string; sha256: string }; printings: { pattern: string; shards: number }; rulings?: { pattern: string; shards: number } };
   unknownByDesign: string[];
 }
 
@@ -89,6 +90,15 @@ export function decodePrintings(file: PrintingsFile, cardId: string): Printing[]
     releasedAt: p[col('releasedAt')] as string,
     imageUrl: p[col('image')] ? IMAGE_BASE + (p[col('image')] as string) : null,
   }));
+}
+
+/** Rule numbers a ruling cites ("see rule 702.19c"), for links to the official rules. */
+export function ruleRefsIn(text: string): string[] {
+  return [...new Set([...text.matchAll(/\brules? (\d{3}(?:\.\d+[a-z]?)?)/gi)].map((m) => m[1]!))];
+}
+
+export function decodeRulings(file: RulingsFile, cardId: string): Ruling[] {
+  return (file.cards[cardId] ?? []).map(([date, source, text]) => ({ cardId, date, source, text, ruleRefs: ruleRefsIn(text), isSample: false }));
 }
 
 /* ---------- Loading ---------- */
@@ -151,6 +161,7 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
   const now = opts.now ?? Date.now;
   let loading: Promise<CatalogData> | null = null;
   const shards = new Map<number, Promise<PrintingsFile>>();
+  const rulingShards = new Map<number, Promise<RulingsFile>>();
 
   const get = async (path: string) => {
     let res: Response;
@@ -244,7 +255,19 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
       getDecks: async () => SAMPLE_COLLECTION.decks.map((d) => ({ ...d })),
     },
     rules: {
-      getRulings: async () => [],
+      getRulings: async (id) => {
+        const d = await load();
+        const files = d.manifest.files.rulings;
+        const shard = d.shardOf.get(id);
+        if (!files || shard === undefined) return [];
+        let p = rulingShards.get(shard);
+        if (!p) {
+          p = get(files.pattern.replace('{shard}', String(shard).padStart(2, '0'))).then((r) => readJson<RulingsFile>(r));
+          p.catch(() => rulingShards.delete(shard));
+          rulingShards.set(shard, p);
+        }
+        return decodeRulings(await p, id);
+      },
       getRule: async (n) => SAMPLE_RULES.find((r) => r.number === n) ?? null,
       listRules: async () => [...SAMPLE_RULES],
     },
