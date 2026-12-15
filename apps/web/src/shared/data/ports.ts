@@ -24,6 +24,8 @@ export interface CommanderPort {
   suggestRelaxations(c: CommanderCriteria): Promise<Relaxation[]>;
   randomCommander(c: CommanderCriteria, seed: number): Promise<RandomResult>;
   getProfile(cardId: string): Promise<CommanderProfile | null>;
+  /** Backgrounds: second-commander-only cards for "Choose a Background" commanders (D-M4a-03). */
+  getBackgrounds(): Promise<CardIdentity[]>;
 }
 
 export interface PlayerPort {

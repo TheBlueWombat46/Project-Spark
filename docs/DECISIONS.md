@@ -187,3 +187,4 @@ Plan: "MTG Companion — M4b plan" (Claude Docs). Phase 1 started 15 Dec 2026.
 | Item | Status |
 | --- | --- |
 | 1 Floating compare button + Clear all (D-M4a-18) | **Built 15 Dec 2026.** The Profile menu entry and its sheet are gone. The compare screen holds the picks (show up to 3, remove, Clear all with undo) and export. The shown picks are kept in the address, so a comparison can be shared or bookmarked. |
+| 2 Background search (D-M4a-03) | **Built 15 Dec 2026.** A "Choose a Background" commander's page has a Find a Background button. It lists all Backgrounds, grouped by the colors each adds ("adds no colors" first), with the deck's combined colors shown on each. Backgrounds still never appear in commander discovery. |

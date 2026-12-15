@@ -211,3 +211,21 @@ test('M4a-12 catalog failure shows a retryable error, then recovers', async ({ p
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByText(/\d results?/)).toBeVisible();
 });
+
+test('M4b-02 "Choose a Background" commanders find Backgrounds; others have no button', async ({ page }) => {
+  await openCard(page, 'Wilson, Refined Grizzly');
+  await page.getByRole('link', { name: 'Find a Background' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Backgrounds for Wilson, Refined Grizzly' })).toBeVisible();
+  const blue = page.getByRole('region', { name: /^Adds blue$/ });
+  await expect(blue.getByRole('link', { name: 'Candlekeep Sage' })).toBeVisible();
+  await expect(blue).toContainText('Deck colors with it: Blue, Green');
+  await blue.getByRole('link', { name: 'Candlekeep Sage' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Candlekeep Sage' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1, name: /Backgrounds for Wilson/ })).toBeVisible();
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.map((v) => v.id)).toEqual([]);
+
+  await openCard(page, 'Tymna the Weaver');
+  await expect(page.getByRole('link', { name: 'Find a Background' })).toHaveCount(0);
+});

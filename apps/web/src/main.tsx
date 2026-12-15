@@ -11,6 +11,7 @@ import { CommanderPage } from './modules/explorer/CommanderPage';
 import { ResultsPage } from './modules/explorer/ResultsPage';
 import { CardProfilePage } from './modules/explorer/CardProfilePage';
 import { RulesPage } from './modules/rules/RulesPage';
+import { BackgroundsPage } from './modules/explorer/BackgroundsPage';
 import { ComparePage } from './modules/explorer/ComparePage';
 import './styles.css';
 
@@ -26,6 +27,7 @@ const router = createHashRouter([
       { path: '/explorer/results', element: <ResultsPage /> },
       { path: '/explorer/card/:id', element: <CardProfilePage /> },
       { path: '/explorer/compare', element: <ComparePage /> },
+      { path: '/explorer/backgrounds/:id', element: <BackgroundsPage /> },
       { path: '/anvil', element: <StubPage module="anvil" /> },
       { path: '/training', element: <StubPage module="training" /> },
       { path: '/collection', element: <StubPage module="collection" /> },

@@ -236,6 +236,7 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
       suggestRelaxations: async (c) => suggestRelaxations((await load()).commanders, c),
       randomCommander: async (c, seed) => randomCommander((await load()).commanders, c, seed),
       getProfile: async () => null,
+      getBackgrounds: async () => (await load()).cards.filter((c) => c.pairOnly),
     },
     player: {
       getOwnership: async () => ({ kind: 'unknown' }),

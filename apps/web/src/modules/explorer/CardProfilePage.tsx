@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   BackButton, CardFrame, ErrorState, IdentityPips, Loading, ManaCost, SampleTag,
 } from '../../shared/components/ui';
@@ -179,6 +179,8 @@ function ProfileBody({ data }: { data: Loaded }) {
   const multi = card.faces.length > 1;
   const flippable = multi && DOUBLE_FACED.includes(card.layout);
   const pairings = card.pairings ?? [];
+  const loc = useLocation();
+  const here = loc.pathname + loc.search;
   return (
     <>
       <div className="profile-media">
@@ -220,6 +222,9 @@ function ProfileBody({ data }: { data: Loaded }) {
         {pairings.length > 0 && (
           <p className="msg msg-info">
             Can pair with a second commander: {pairings.map((k) => PAIRING_LABEL[k]).join(', ')}. Commander discovery looks at one commander at a time for now.
+            {pairings.includes('choose_background') && (
+              <> <Link className="btn btn-secondary bg-link" to={`/explorer/backgrounds/${card.id}`} state={{ from: here }}>Find a Background</Link></>
+            )}
           </p>
         )}
         <SourceNote sample="Card text is sample data entered by hand and not verified." />

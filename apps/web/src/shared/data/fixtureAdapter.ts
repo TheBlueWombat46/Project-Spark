@@ -6,7 +6,7 @@ import { autocomplete, filterCards } from '../domain/cardSearch';
 import { countCommanders, randomCommander, searchCommanders, suggestRelaxations, type Candidate } from '../domain/commanderSearch';
 import { cardOwnership, validateCollection } from '../domain/ownership';
 import { useDevSettings } from '../state/devSettings';
-import { PortError } from './contracts';
+import { PortError, type CardIdentity } from './contracts';
 import { COMBAT_KEYWORDS } from '../domain/keywords';
 import type { DataPorts } from './ports';
 
@@ -74,6 +74,8 @@ export const fixturePorts: DataPorts = {
     suggestRelaxations: async (c) => suggestRelaxations(candidates, c),
     randomCommander: (c, seed) => simulate(() => randomCommander(candidates, c, seed)),
     getProfile: (id) => simulate(() => profileById.get(id) ?? null),
+    // The M1 sample data has no Backgrounds.
+    getBackgrounds: () => simulate(() => [] as CardIdentity[]),
   },
   player: {
     getOwnership: (id) => simulate(() => ownershipOf(id)),

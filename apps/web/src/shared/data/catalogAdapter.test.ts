@@ -109,6 +109,11 @@ describe('catalog adapter: commander discovery', () => {
     expect(relax[0]?.label).toMatch(/preference instead of a requirement/);
   });
 
+  it('offers Backgrounds only through getBackgrounds, never as commanders (D-M4a-03)', async () => {
+    const p = ports();
+    expect((await p.commanders.getBackgrounds()).map((c) => c.name)).toEqual(['Candlekeep Sage']);
+  });
+
   it('Chaos draws from eligible commanders only', async () => {
     const p = ports();
     const r = await p.commanders.randomCommander(defaultCriteria(), 7);
