@@ -13,7 +13,7 @@ export interface BackgroundGroup {
  * deck's color identity becomes the pair's combined identity. Groups by the colors a Background adds,
  * "adds no colors" first, then fewer added colors before more, WUBRG order, names A–Z inside a group.
  */
-export function groupBackgrounds(commander: CardIdentity, backgrounds: CardIdentity[]): BackgroundGroup[] {
+export function groupByAddedColors(commander: CardIdentity, backgrounds: CardIdentity[]): BackgroundGroup[] {
   const groups = new Map<number, CardIdentity[]>();
   for (const b of backgrounds) {
     const added = b.identityMask & ~commander.identityMask;
@@ -30,3 +30,6 @@ export function groupBackgrounds(commander: CardIdentity, backgrounds: CardIdent
 }
 
 export const canChooseBackground = (c: CardIdentity) => (c.pairings ?? []).includes('choose_background');
+
+/** Kept for the Background page. */
+export const groupBackgrounds = groupByAddedColors;

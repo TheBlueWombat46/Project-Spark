@@ -61,6 +61,16 @@ describe.skipIf(!full)('full catalog', () => {
     console.log('M4a catalog timings (ms):', JSON.stringify(timings, null, 1));
   });
 
+  it('finds partners across the full catalog', async () => {
+    const d = await p.load();
+    const by = new Map(d.cards.map((c) => [c.name, c]));
+    const pool = d.commanders.map((c) => c.card);
+    const { partnerCandidates } = await import('../domain/partners');
+    expect(partnerCandidates(by.get('Pir, Imaginative Rascal')!, pool).map((c) => c.name)).toEqual(['Toothy, Imaginary Friend']);
+    expect(partnerCandidates(by.get('Tymna the Weaver')!, pool).length).toBeGreaterThan(50);
+    expect(partnerCandidates(by.get('Tymna the Weaver')!, pool).map((c) => c.name)).toContain('Thrasios, Triton Hero');
+  });
+
   it('finds well-known commanders across unusual layouts', async () => {
     const d = await p.load();
     const names = new Set(d.commanders.map((c) => c.card.name));

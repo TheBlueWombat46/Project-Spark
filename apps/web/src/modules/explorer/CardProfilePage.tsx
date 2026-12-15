@@ -10,6 +10,7 @@ import {
 } from '../../shared/data/contracts';
 import { usePorts } from '../../shared/data/DataContext';
 import { SourceNote } from '../../shared/data/useSource';
+import { partnerLabels, partnerRule } from '../../shared/domain/partners';
 import { identityLabel } from '../../shared/domain/colors';
 import { newSeed } from '../../shared/domain/sampler';
 import { useAsync } from '../../shared/hooks/useAsync';
@@ -181,6 +182,7 @@ function ProfileBody({ data }: { data: Loaded }) {
   const pairings = card.pairings ?? [];
   const loc = useLocation();
   const here = loc.pathname + loc.search;
+  const partner = partnerRule(card);
   return (
     <>
       <div className="profile-media">
@@ -224,6 +226,9 @@ function ProfileBody({ data }: { data: Loaded }) {
             Can pair with a second commander: {pairings.map((k) => PAIRING_LABEL[k]).join(', ')}. Commander discovery looks at one commander at a time for now.
             {pairings.includes('choose_background') && (
               <> <Link className="btn btn-secondary bg-link" to={`/explorer/backgrounds/${card.id}`} state={{ from: here }}>Find a Background</Link></>
+            )}
+            {partner && (
+              <> <Link className="btn btn-secondary bg-link" to={`/explorer/partners/${card.id}`} state={{ from: here }}>{partnerLabels(partner).button}</Link></>
             )}
           </p>
         )}

@@ -37,6 +37,7 @@ M3 usability testing now runs against the real card catalog instead of the M1 sa
 - **The compare screen takes over the Profile sheet's jobs:** choosing which 2–3 to show side by side when more are picked, removing one, export, and a new **Clear all** (with an undo, since it removes several at once).
 - M3 still tests the current Profile placement. Any findings about finding the compare list feed into this design before it is built.
 
+- **Partner search (owner, 15 Dec 2026):** the same page for every partner-style pairing (Partner, Partner with, Friends forever, group partners, Doctor and companion).
 - **Background search for "Choose a Background" commanders (D-M4a-03).** From such a commander (its card page and its results), browse the Backgrounds that can join it, filtered to the pair's combined color identity. Backgrounds stay out of ordinary commander discovery.
 
 ## M4b plan (approved 15 Dec 2026)

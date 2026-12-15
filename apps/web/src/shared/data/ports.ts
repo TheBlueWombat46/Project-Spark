@@ -26,6 +26,8 @@ export interface CommanderPort {
   getProfile(cardId: string): Promise<CommanderProfile | null>;
   /** Backgrounds: second-commander-only cards for "Choose a Background" commanders (D-M4a-03). */
   getBackgrounds(): Promise<CardIdentity[]>;
+  /** Every card that can lead a deck alone, for partner-style pairings. */
+  getCommanders(): Promise<CardIdentity[]>;
 }
 
 export interface PlayerPort {

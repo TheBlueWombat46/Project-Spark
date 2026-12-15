@@ -229,3 +229,20 @@ test('M4b-02 "Choose a Background" commanders find Backgrounds; others have no b
   await openCard(page, 'Tymna the Weaver');
   await expect(page.getByRole('link', { name: 'Find a Background' })).toHaveCount(0);
 });
+
+test('M4b-02b partner-style pairings have their own search', async ({ page }) => {
+  await openCard(page, 'Tymna the Weaver');
+  await page.getByRole('link', { name: 'Find a partner' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Partners for Tymna the Weaver' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Sakashima of a Thousand Faces' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Atraxa, Praetors\' Voice' })).toHaveCount(0);
+
+  await openCard(page, 'Rose Tyler');
+  await page.getByRole('link', { name: 'Find a Doctor' }).click();
+  await expect(page.getByRole('link', { name: 'The Tenth Doctor' })).toBeVisible();
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.map((v) => v.id)).toEqual([]);
+
+  await openCard(page, "Atraxa, Praetors' Voice");
+  await expect(page.getByRole('link', { name: /^Find a / })).toHaveCount(0);
+});

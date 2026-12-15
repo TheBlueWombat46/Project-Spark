@@ -114,6 +114,16 @@ describe('catalog adapter: commander discovery', () => {
     expect((await p.commanders.getBackgrounds()).map((c) => c.name)).toEqual(['Candlekeep Sage']);
   });
 
+  it('finds partners on real cards', async () => {
+    const p = ports();
+    const by = await byName();
+    const pool = await p.commanders.getCommanders();
+    const { partnerCandidates } = await import('../domain/partners');
+    expect(partnerCandidates(by.get('Tymna the Weaver')!, pool).map((c) => c.name)).toEqual(['Sakashima of a Thousand Faces']);
+    expect(partnerCandidates(by.get('Rose Tyler')!, pool).map((c) => c.name)).toEqual(['The Tenth Doctor']);
+    expect(partnerCandidates(by.get('Pir, Imaginative Rascal')!, pool)).toEqual([]); // Toothy isn't in the mini catalog
+  });
+
   it('Chaos draws from eligible commanders only', async () => {
     const p = ports();
     const r = await p.commanders.randomCommander(defaultCriteria(), 7);

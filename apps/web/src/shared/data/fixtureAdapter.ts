@@ -76,6 +76,7 @@ export const fixturePorts: DataPorts = {
     getProfile: (id) => simulate(() => profileById.get(id) ?? null),
     // The M1 sample data has no Backgrounds.
     getBackgrounds: () => simulate(() => [] as CardIdentity[]),
+    getCommanders: () => simulate(() => cards.filter((c) => c.commanderEligible)),
   },
   player: {
     getOwnership: (id) => simulate(() => ownershipOf(id)),
