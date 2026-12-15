@@ -45,6 +45,8 @@ interface WorkspaceState {
   toggleFavorite: (cardId: string) => void;
   toggleFavoriteDeck: (deckId: string) => void;
   toggleShortlist: (cardId: string) => void;
+  /** Replace the whole compare list: Clear all ([]) and its undo (the previous list). */
+  setShortlist: (ids: string[]) => void;
   setOwnershipDisplay: (d: 'availability' | 'total') => void;
   pushRecent: (cardId: string) => void;
   reset: () => void;
@@ -86,6 +88,7 @@ export const useWorkspace = create<WorkspaceState>()(
         set((s) => ({ favoriteDecks: s.favoriteDecks.includes(id) ? s.favoriteDecks.filter((f) => f !== id) : [...s.favoriteDecks, id] })),
       toggleShortlist: (id) =>
         set((s) => ({ shortlist: s.shortlist.includes(id) ? s.shortlist.filter((f) => f !== id) : [...s.shortlist, id] })),
+      setShortlist: (shortlist) => set({ shortlist }),
       setOwnershipDisplay: (ownershipDisplay) => set({ ownershipDisplay }),
       pushRecent: (id) => set((s) => ({ recent: [id, ...s.recent.filter((r) => r !== id)].slice(0, 8) })),
       reset: () => set(initial()),

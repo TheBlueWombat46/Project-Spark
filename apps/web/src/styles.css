@@ -376,3 +376,18 @@ button, input, select { font: inherit; color: inherit; }
 .compare thead th { background: #f0ece3; }
 .compare tbody th { font-weight: 600; color: var(--muted); width: 32%; }
 @media (max-width: 480px) { .compare { font-size: 0.8rem; } .compare th, .compare td { padding: 6px; } }
+
+/* Floating compare button (D-M4a-18): bottom-right, only while commanders are picked. */
+.compare-fab {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
+  display: inline-flex; align-items: center; gap: 6px; height: 56px; min-width: 56px; padding: 0 16px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.compare-fab:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+.fab-icon { font-size: 1.3rem; }
+.fab-count { font-size: 1.05rem; }
+/* Room under the last content so the button never covers it. */
+.app-main { padding-bottom: 88px; }
+.picks-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.undo-bar { display: flex; align-items: center; gap: 8px; }

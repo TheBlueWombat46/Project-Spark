@@ -182,12 +182,11 @@ test('M4a-09 large result sets render in pages and keep their place', async ({ p
 });
 
 test('M4a-10 compare shows Unknown for real commanders, not scores', async ({ page }) => {
-  const ids: string[] = [];
   for (const name of ['Tymna the Weaver', 'Kenrith, the Returned King']) {
     await openCard(page, name);
-    ids.push(page.url().split('/explorer/card/')[1]!.split(/[?#]/)[0]!);
+    await page.getByRole('button', { name: new RegExp(`Add ${name} to compare`) }).click();
   }
-  await page.goto(`/#/explorer/compare?ids=${ids.join(',')}`);
+  await page.getByRole('link', { name: 'Compare 2 commanders' }).click();
   await expect(page.getByText('Ratings aren’t available yet, so they show as Unknown.')).toBeVisible();
   await expect(page.locator('td .metric-unknown').first()).toBeVisible();
   await expect(page.locator('td strong', { hasText: /\/5$/ })).toHaveCount(0);

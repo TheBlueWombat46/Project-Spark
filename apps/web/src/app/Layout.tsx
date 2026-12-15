@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { MODULES, moduleOfPath, useWorkspace, type ModuleKey } from '../shared/state/workspace';
 import { useDevSettings } from '../shared/state/devSettings';
-import { ShortlistSheet } from '../modules/explorer/ShortlistSheet';
+import { CompareFab } from '../shared/components/CompareFab';
 
 /**
  * Global shell (F02, v0.2 change control): menu top-left, profile top-right, no global search.
@@ -73,14 +73,13 @@ export function Layout() {
       <main id="main" className="app-main" tabIndex={-1}>
         <Outlet />
       </main>
+      <CompareFab />
     </div>
   );
 }
 
 function ProfileMenu() {
   const [dialog, setDialog] = useState<null | 'notifications' | 'tools' | 'reset' | 'settings'>(null);
-  const [shortlistOpen, setShortlistOpen] = useState(false);
-  const shortlistCount = useWorkspace((s) => s.shortlist.length);
   const { mode } = usePorts();
   return (
     <>
@@ -95,10 +94,6 @@ function ProfileMenu() {
             <DropdownMenu.Label className="menu-heading">Guest{mode === 'sample' ? ' · sample data' : ''}</DropdownMenu.Label>
             <DropdownMenu.Item className="menu-item" onSelect={() => setDialog('notifications')}>
               <span className="menu-label">Notifications</span>
-            </DropdownMenu.Item>
-            <DropdownMenu.Item className="menu-item" onSelect={() => setShortlistOpen(true)}>
-              <span className="menu-label">Compare{shortlistCount ? ` (${shortlistCount})` : ''}</span>
-              <span className="menu-sub">{shortlistCount} commander{shortlistCount === 1 ? '' : 's'} picked · compare side by side, export</span>
             </DropdownMenu.Item>
             <DropdownMenu.Item className="menu-item" onSelect={() => setDialog('settings')}>
               <span className="menu-label">Settings</span>
@@ -116,7 +111,6 @@ function ProfileMenu() {
         </DropdownMenu.Portal>
       </DropdownMenu.Root>
 
-      <ShortlistSheet open={shortlistOpen} onClose={() => setShortlistOpen(false)} />
       <Dialog.Root open={dialog !== null} onOpenChange={(o) => !o && setDialog(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="overlay" />

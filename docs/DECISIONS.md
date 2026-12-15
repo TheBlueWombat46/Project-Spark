@@ -181,3 +181,9 @@ Owner accepted the revised flows (14 Dec); every issue is logged (I-01 to I-04 i
 | D-M4b-06 | **Collection import:** Moxfield, Archidekt and plain CSV together. |
 
 Plan: "MTG Companion — M4b plan" (Claude Docs). Phase 1 started 15 Dec 2026.
+
+## M4b phase 1 progress
+
+| Item | Status |
+| --- | --- |
+| 1 Floating compare button + Clear all (D-M4a-18) | **Built 15 Dec 2026.** The Profile menu entry and its sheet are gone. The compare screen holds the picks (show up to 3, remove, Clear all with undo) and export. The shown picks are kept in the address, so a comparison can be shared or bookmarked. |

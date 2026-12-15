@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 async function boot(page: Page) {
@@ -126,7 +127,9 @@ test('T63–T66 rule popup, Open in Rules, back to card; T09 contextual launch k
   await expect(page.getByText('No linked rule')).toBeVisible();
 });
 
-test('T53–T56 compare list (was shortlist), compare 2 with unknowns visible, export, Anvil unavailable', async ({ page }) => {
+test('T53–T56 compare: pick on card pages, floating button with count, compare 2, export, Anvil unavailable', async ({ page }) => {
+  await page.goto('/#/explorer/card/atraxa');
+  await expect(page.getByRole('link', { name: /^Compare \d+ commander/ })).toHaveCount(0); // hidden until something is picked
   for (const id of ['atraxa', 'omnath-mana', 'kozilek-gd']) {
     await page.goto(`/#/explorer/card/${id}`);
     await page.getByRole('button', { name: /Add .* to compare/ }).click();
@@ -136,17 +139,49 @@ test('T53–T56 compare list (was shortlist), compare 2 with unknowns visible, e
   await page.goto('/#/explorer/card/jace-tms');
   await expect(page.getByRole('button', { name: /to compare/ })).toHaveCount(0); // commanders only
 
-  await profileItem(page, 'Compare \\(3\\)');
-  const sheet = page.getByRole('dialog');
-  await expect(sheet.getByRole('checkbox')).toHaveCount(3);
-  await sheet.getByRole('checkbox').nth(2).uncheck();
-  await sheet.getByRole('button', { name: 'Compare 2' }).click();
+  // D-M4a-18: the compare list left the Profile menu; a floating button with the count opens it.
+  await page.getByRole('button', { name: 'Open profile menu' }).click();
+  await expect(page.getByRole('menuitem', { name: /^Compare/ })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  const fab = page.getByRole('link', { name: 'Compare 3 commanders' });
+  await expect(fab).toHaveText(/3/);
+  await fab.click();
   await expect(page.getByRole('heading', { name: 'Compare commanders' })).toBeVisible();
+  await expect(fab).toHaveCount(0); // not shown on the compare screen itself
+
+  const picks = page.getByRole('region', { name: /Your picks/ });
+  await expect(picks.getByRole('checkbox')).toHaveCount(3);
+  // Unticking updates the address (so the comparison can be shared), so wait for the result.
+  await picks.getByRole('checkbox').nth(2).click();
+  await expect(picks.getByRole('checkbox').nth(2)).not.toBeChecked();
+  await expect(page).toHaveURL(/ids=atraxa%2Comnath-mana$/);
   const table = page.locator('table.compare');
   await expect(table.locator('thead th')).toHaveCount(3);
   await expect(table.getByText('Unknown').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Build with The Anvil' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Download CSV' })).toBeEnabled();
+});
+
+test('D-M4a-18 compare screen: remove one, Clear all with undo', async ({ page }) => {
+  for (const id of ['atraxa', 'omnath-mana', 'kozilek-gd']) {
+    await page.goto(`/#/explorer/card/${id}`);
+    await page.getByRole('button', { name: /Add .* to compare/ }).click();
+  }
+  await page.getByRole('link', { name: 'Compare 3 commanders' }).click();
+  await page.getByRole('button', { name: /Remove Kozilek.* from compare/ }).click();
+  await expect(page.getByRole('region', { name: /Your picks/ }).getByRole('checkbox')).toHaveCount(2);
+
+  await page.getByRole('button', { name: 'Clear all' }).click();
+  await expect(page.getByRole('status')).toContainText('Cleared 2 commanders.');
+  await expect(page.locator('table.compare')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.locator('table.compare thead th')).toHaveCount(3);
+
+  await page.getByRole('button', { name: 'Clear all' }).click();
+  await page.goBack();
+  await expect(page.getByRole('link', { name: /^Compare \d+ commander/ })).toHaveCount(0); // nothing picked, no button
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.map((v) => v.id)).toEqual([]);
 });
 
 test('T44 view settings persist across reload', async ({ page }) => {
