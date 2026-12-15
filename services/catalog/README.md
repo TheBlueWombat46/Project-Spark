@@ -18,7 +18,7 @@ To reproduce the 13 Dec 2026 build exactly, use the files whose checksums are li
 | 1 Check | The field policy must allow every shipped field, and external fields are never usable in paid features (fail closed). `sources.lock.json` must list both Scryfall files. |
 | 2 Checksum | Every input is checked against the lock. A mismatch rejects the build. |
 | 3–5 Stage, validate, normalize | Files are streamed (about 22 s and 440 MB peak for the full set). Records missing required fields or with broken JSON are rejected. Non-game layouts and cards without a paper printing are dropped. |
-| 6 Diff | Results are compared with the last published build. If more than 2% of cards would disappear, nothing is published (exit code 3) until you rerun with `--accept-hold`. |
+| 6 Diff | Results are compared with the last published build. If more than 0.5% of cards would disappear, nothing is published (exit code 3) until you rerun with `--accept-hold`. |
 | 7 Reconcile | Cards are matched to MTGJSON by oracle ID. Identity, mana value, legality and Game Changer differences are logged, and Scryfall wins. |
 | 8 Publish | One store transaction, then an atomic swap of the snapshot folder. |
 

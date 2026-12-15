@@ -106,7 +106,7 @@ def test_ids_are_internal_deterministic_and_stable(tmp_path):
     assert all(i.startswith('c') and len(i) == 17 for i in ids)
     assert not any('-' in i for i in ids)                  # no provider UUIDs leak into our IDs
     m3 = run(FIX, tmp_path / 'a', tmp_path / 'x.sqlite')    # rebuild on the same store
-    assert m3['diff'] == {'added': 0, 'changed': 0, 'removed': 0, 'previous': len(ids)}
+    assert m3['diff'] == {'added': 0, 'changed': 0, 'removed': 0, 'previous': len(ids), 'gameChangerChanged': [], 'legalityChanged': []}
 
 
 def test_disappearance_hold_and_retirement(tmp_path):
@@ -188,3 +188,23 @@ def test_committed_mini_catalog_matches_a_fresh_build(tmp_path):
     fresh = run(FIX, tmp_path / 'cat')
     content = lambda m: (m['files']['cards']['contentSha256'], m['files']['printings']['contentSha256'])
     assert content(committed) == content(fresh), 'Rebuild contracts/test-vectors/catalog-mini (command in this docstring)'
+
+
+def test_hold_limit_is_half_a_percent_and_official_updates_are_reported(tmp_path):
+    assert B.HOLD_RATIO == 0.005
+    run(FIX, tmp_path / 'cat', tmp_path / 's.sqlite')
+    src = copy_fixtures(tmp_path)
+    lines = (src / 'oracle_cards.jsonl').read_text().splitlines(keepends=True)
+    out = []
+    for line in lines:
+        rec = json.loads(line)
+        if rec['name'] == 'Sol Ring':
+            rec['game_changer'] = True                    # an official list update
+        if rec['name'] == 'Nadu, Winged Wisdom':
+            rec['legalities']['commander'] = 'legal'      # an unban
+        out.append(json.dumps(rec) + '\n')
+    (src / 'oracle_cards.jsonl').write_text(''.join(out))
+    relock(src)
+    m = run(src, tmp_path / 'cat', tmp_path / 's.sqlite')  # not held: nothing disappeared
+    assert m['diff']['gameChangerChanged'] == ['Sol Ring']
+    assert m['diff']['legalityChanged'] == ['Nadu, Winged Wisdom']

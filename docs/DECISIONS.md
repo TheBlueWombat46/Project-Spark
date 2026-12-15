@@ -135,7 +135,7 @@ Scryfall Oracle Cards, 13 Dec vs 14 Dec 2026 (both published 22:02 UTC), game ca
 
 | ID | Recommendation | Status |
 | --- | --- | --- |
-| D-M2-07 | **Hold limit: 0.5% of cards disappearing** (about 175 cards), down from the provisional 2%. A normal day removes none, so 0.5% still allows a real cleanup while catching a truncated or broken file sooner. Re-check after a week of daily measurements (automated in M4b). Changes to Game Changer flags or Commander legality are reported in the build summary, not held, because official list updates are expected. | Awaiting owner approval; code still uses 2% |
+| D-M2-07 | **Hold limit: 0.5% of cards disappearing** (about 175 cards), down from the provisional 2%. A normal day removes none, so 0.5% still allows a real cleanup while catching a truncated or broken file sooner. Re-check after a week of daily measurements (automated in M4b). Changes to Game Changer flags or Commander legality are reported in the build summary, not held, because official list updates are expected. | **Approved 15 Dec 2026 and built.** Builds now also report Game Changer and legality changes. |
 
 ## Owner decisions (14 Dec 2026, evening) — planned for M4b, not built
 
@@ -164,3 +164,7 @@ Scryfall Oracle Cards, 13 Dec vs 14 Dec 2026 (both published 22:02 UTC), game ca
 | D-M4a-08 | **Approved.** |
 | D-M4a-09 | Superseded by D-M4a-11. |
 | D-M4a-10 | **Approved**, since superseded in practice by D-M4a-15: with the buttons moved beside the image, the name fits beside the back arrow. |
+
+## M3 closed (15 Dec 2026)
+
+Owner accepted the revised flows (14 Dec); every issue is logged (I-01 to I-04 in the M3 results sheet). Report: docs/milestones/M3-report.md.

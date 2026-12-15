@@ -3,7 +3,7 @@
     python3 -I -m mtgc_catalog.build --sources DIR --out apps/web/public/catalog [--db catalog.sqlite]
 
 DIR holds the provider files and `sources.lock.json` (written by `mtgc_catalog.fetch`).
-Steps: 1 check  2 checksum  3 stage  4 validate  5 normalize  6 diff (2% hold)
+Steps: 1 check  2 checksum  3 stage  4 validate  5 normalize  6 diff (0.5% hold)
        7 reconcile with the secondary source  8 atomic publish.
 Exit codes: 0 published, 2 input rejected, 3 held for review (nothing published).
 """
@@ -30,7 +30,7 @@ from .store import Store
 
 FORMAT = 'mtgc-catalog/1'
 SHARDS = 64
-HOLD_RATIO = 0.02  # D-M2-07 placeholder until the change-rate measurement lands
+HOLD_RATIO = 0.005  # D-M2-07 (approved 15 Dec 2026): a normal day removes no cards (measured 14 Dec)
 POLICY_PATH = Path(__file__).resolve().parent.parent / 'field_policy.json'
 
 CARD_COLUMNS = ['id', 'name', 'layout', 'faces', 'manaValue', 'identity', 'colors', 'types', 'subtypes', 'keywords',
@@ -195,7 +195,7 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
         shards[shard][c.card_id] = rows
         counts['printings'] += len(prints)
 
-    # 6. Diff against the last published build (2% disappearance hold)
+    # 6. Diff against the last published build (0.5% disappearance hold)
     diff = {'added': 0, 'changed': 0, 'removed': 0, 'previous': 0}
     if store:
         prev = store.card_hashes()
@@ -204,9 +204,15 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
         diff['added'] = sum(1 for k in now_ids if k not in prev)
         diff['removed'] = sum(1 for k in prev if k not in now_ids)
         diff['changed'] = sum(1 for k, h in now_ids.items() if k in prev and prev[k] != h)
+        # Reported, never held: official Game Changer and legality updates are expected (D-M2-07).
+        changed_ids = [k for k, h in now_ids.items() if k in prev and prev[k] != h]
+        old = store.canonical_of(changed_ids)
+        new = {c['id']: c['canonical'] for c in canon_cards}
+        for key, field in (('gameChangerChanged', 'gameChanger'), ('legalityChanged', 'commanderLegality')):
+            diff[key] = sorted(new[k]['name'] for k in changed_ids if k in old and old[k].get(field) != new[k][field])
         if prev and diff['removed'] / len(prev) > HOLD_RATIO and not accept_hold:
             raise Held(f'{diff["removed"]} of {len(prev)} cards ({diff["removed"] / len(prev):.1%}) would disappear; '
-                       f'the limit is {HOLD_RATIO:.0%}. Review, then rerun with --accept-hold.')
+                       f'the limit is {HOLD_RATIO:.1%}. Review, then rerun with --accept-hold.')
 
     # 7. Reconcile with MTGJSON (cross-reference only; Scryfall wins on conflict)
     recon = {'used': False}

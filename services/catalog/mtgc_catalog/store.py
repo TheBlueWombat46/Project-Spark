@@ -59,6 +59,14 @@ class Store:
     def active_card_ids(self) -> set[str]:
         return {r[0] for r in self.db.execute("SELECT card_id FROM card WHERE status='active'")}
 
+    def canonical_of(self, ids: list[str]) -> dict[str, dict]:
+        out = {}
+        for i in range(0, len(ids), 500):
+            chunk = ids[i:i + 500]
+            q = f"SELECT card_id, canonical FROM card WHERE card_id IN ({','.join('?' * len(chunk))})"
+            out.update({k: json.loads(v) for k, v in self.db.execute(q, chunk)})
+        return out
+
     def card_hashes(self) -> dict[str, str]:
         return dict(self.db.execute("SELECT card_id, content_hash FROM card WHERE status='active'"))
 
