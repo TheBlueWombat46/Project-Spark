@@ -39,9 +39,9 @@ M3 usability testing now runs against the real card catalog instead of the M1 sa
 
 - **Background search for "Choose a Background" commanders (D-M4a-03).** From such a commander (its card page and its results), browse the Backgrounds that can join it, filtered to the pair's combined color identity. Backgrounds stay out of ordinary commander discovery.
 
-## M4b plan (draft, 15 Dec 2026)
+## M4b plan (approved 15 Dec 2026)
 
-The draft plan is in Claude Docs: "MTG Companion — M4b plan" (https://claude.ai/artifact/5zASgvTYedp1wy572qzUni). It proposes two phases: phase 1 ships player-facing work to the static test site; phase 2 adds the API and database once a feature needs a server. Six owner decisions are pending, including moving the API later, which changes P4, P5 and D-M4a-01.
+The draft plan is in Claude Docs: "MTG Companion — M4b plan" (https://claude.ai/artifact/5zASgvTYedp1wy572qzUni). It proposes two phases: phase 1 ships player-facing work to the static test site; phase 2 adds the API and database once a feature needs a server. All six owner decisions were approved (D-M4b-01 to 06), including moving the API later.
 
 ## Estimate
 

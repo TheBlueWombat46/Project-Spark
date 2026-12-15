@@ -168,3 +168,16 @@ Scryfall Oracle Cards, 13 Dec vs 14 Dec 2026 (both published 22:02 UTC), game ca
 ## M3 closed (15 Dec 2026)
 
 Owner accepted the revised flows (14 Dec); every issue is logged (I-01 to I-04 in the M3 results sheet). Report: docs/milestones/M3-report.md.
+
+## M4b plan decisions (owner, 15 Dec 2026)
+
+| ID | Decision |
+| --- | --- |
+| D-M4b-01 | **The API and database move to phase 2**, built when a feature needs a server (accounts, sync between devices, cloud deck saving, the AI assistant, or the catalog getting too heavy for phones). Amends P4, P5 and the M4b part of D-M4a-01. |
+| D-M4b-02 | **Until accounts exist, the collection lives in the player's browser**, with an "Export collection" backup file. Nothing leaves the device. |
+| D-M4b-03 | **Rulings:** shown (with date and "Rulings via Scryfall"); not exported; never in paid features. |
+| D-M4b-04 | **Comprehensive Rules:** check Wizards' terms first; if copying isn't clearly allowed, show our rule index and link each rule to the official document. |
+| D-M4b-05 | **Daily catalog refresh at 5:30 PM Chicago (23:30 UTC)**, after Scryfall's daily update. |
+| D-M4b-06 | **Collection import:** Moxfield, Archidekt and plain CSV together. |
+
+Plan: "MTG Companion — M4b plan" (Claude Docs). Phase 1 started 15 Dec 2026.
