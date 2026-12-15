@@ -197,3 +197,7 @@ Plan: "MTG Companion — M4b plan" (Claude Docs). Phase 1 started 15 Dec 2026.
 | 8 Owner re-test | **15 Dec 2026: approved to continue.** Collection page layout and flow to be redesigned later (deferred, see report). |
 
 Phase 1 closed 15 Dec 2026. Report: docs/milestones/M4b-phase1-report.md. Paused for owner review.
+
+## M5 gap review and M6 Commander Intelligence plan (proposed 15 Dec 2026)
+
+Owner assignment 15 Dec 2026: brief M5 gap review, then initialize M6 (Commander Intelligence design). Document: "MTG Companion — M5 gap review and M6 Commander Intelligence plan" (Claude Docs, https://claude.ai/artifact/PM7K7yyL5FmDpd3Z1jxkN3). It holds the M5 gap analysis, M6 design plan, Commander Intelligence Framework v0.1, the updated roadmap proposal and decisions **D-M6-01 to D-M6-14**, all awaiting owner approval. Nothing is implemented. Paused at the review gate.
