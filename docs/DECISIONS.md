@@ -149,3 +149,18 @@ Scryfall Oracle Cards, 13 Dec vs 14 Dec 2026 (both published 22:02 UTC), game ca
 | --- | --- |
 | D-M4a-19 | **Keywords come before rules text in Advanced search → Abilities.** Testers typed keywords like "lifelink" into the rules-text box. Keywords also come first on a creature's text box. Built 14 Dec. |
 | D-M4a-20 | **Design-stage note:** the colors in the color selector may not stand out enough. No change now (placeholder visuals). Revisit contrast and the required/optional states when the visual design is done. |
+
+## Owner review of D-M4a-01 to 10 (15 Dec 2026)
+
+| ID | Owner decision |
+| --- | --- |
+| D-M4a-01 | **Approved.** Static catalog searched in the browser for now; API and database in M4b. |
+| D-M4a-02 | **Approved.** Paper cards only. Owner note: digital-only cards can be revisited later; Wizards has said it will stop making new ones. |
+| D-M4a-03 | **Approved with an addition.** Backgrounds stay out of commander discovery: they aren't commanders themselves but enhancements for a "Choose a Background" commander. **New requirement (planned, not built):** when a commander has "Choose a Background", let the player search Backgrounds for it, within the pair's combined color identity. |
+| D-M4a-04 | **Approved.** |
+| D-M4a-05 | **Approved.** |
+| D-M4a-06 | **Approved.** |
+| D-M4a-07 | **Owner asked for more detail** before deciding (playstyle and preferences without commander profiles). |
+| D-M4a-08 | **Approved.** |
+| D-M4a-09 | Superseded by D-M4a-11. |
+| D-M4a-10 | **Approved**, since superseded in practice by D-M4a-15: with the buttons moved beside the image, the name fits beside the back arrow. |
