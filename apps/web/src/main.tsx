@@ -13,6 +13,7 @@ import { CardProfilePage } from './modules/explorer/CardProfilePage';
 import { RulesPage } from './modules/rules/RulesPage';
 import { BackgroundsPage } from './modules/explorer/BackgroundsPage';
 import { PartnersPage } from './modules/explorer/PartnersPage';
+import { CollectionPage } from './modules/collection/CollectionPage';
 import { ComparePage } from './modules/explorer/ComparePage';
 import './styles.css';
 
@@ -32,7 +33,7 @@ const router = createHashRouter([
       { path: '/explorer/partners/:id', element: <PartnersPage /> },
       { path: '/anvil', element: <StubPage module="anvil" /> },
       { path: '/training', element: <StubPage module="training" /> },
-      { path: '/collection', element: <StubPage module="collection" /> },
+      { path: '/collection', element: <CollectionPage /> },
       { path: '/battlegrounds', element: <StubPage module="battlegrounds" /> },
       { path: '/rules', element: <RulesPage /> },
       { path: '*', element: <Navigate to="/" replace /> },

@@ -92,7 +92,9 @@ export function PrintingsSection({ printings, ownership }: { printings: Printing
   return (
     <>
       {ownership.kind === 'unknown'
-        ? <p className="msg msg-info">{dataMode === 'catalog' ? 'Your collection isn’t connected to the real catalog yet, so ownership is unknown — not the same as owning none.' : 'Collection status is unknown — that isn’t the same as owning none.'}</p>
+        ? <p className="msg msg-info">{dataMode === 'catalog'
+          ? <>You haven’t imported your collection, so ownership is unknown — not the same as owning none. <Link to="/collection">Import it in Collection</Link></>
+          : 'Collection status is unknown — that isn’t the same as owning none.'}</p>
         : (
           <p className="small">
             Owned {ownership.owned} · <span className="avail">{ownership.available} available</span> · <span className="alloc">{ownership.allocated} in decks</span>

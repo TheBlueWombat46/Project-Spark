@@ -183,6 +183,24 @@ describe('catalog adapter: card search on real cards', () => {
     expect(sets.map((x) => x.releasedAt)).toEqual([...sets.map((x) => x.releasedAt)].sort().reverse());
   });
 
+  it('uses the imported collection for ownership; never imported means unknown (D-M4b-02)', async () => {
+    const { useCollection } = await import('../state/collection');
+    const p = ports();
+    const by = await byName();
+    const atraxa = by.get("Atraxa, Praetors' Voice")!;
+    const printing = (await p.catalog.getCard(atraxa.id)).printings[0]!;
+    useCollection.setState({ importedAt: '2026-12-15T00:00:00Z', source: 'test', lots: [
+      { id: `${printing.id}:foil`, printingId: printing.id, cardId: atraxa.id, name: atraxa.name, setCode: printing.setCode, collectorNumber: printing.collectorNumber, finish: 'foil', quantity: 2 },
+    ] });
+    const o = await p.player.getOwnership(atraxa.id);
+    expect(o).toMatchObject({ kind: 'known', owned: 2, allocated: 0, available: 2 });
+    expect(await search({ ownership: 'owned' })).toEqual(["Atraxa, Praetors' Voice"]);
+    expect(await search({ ownership: 'not_owned' })).not.toContain("Atraxa, Praetors' Voice");
+    expect((await p.player.getOwnership(by.get('Sol Ring')!.id))).toMatchObject({ kind: 'known', owned: 0 });
+    useCollection.getState().clear();
+    expect(await p.player.getOwnership(atraxa.id)).toEqual({ kind: 'unknown' });
+  });
+
   it('reports ownership as unknown, so ownership filters match nothing', async () => {
     expect(await search({ ownership: 'owned' })).toEqual([]);
     expect(await search({ ownership: 'not_owned' })).toEqual([]);

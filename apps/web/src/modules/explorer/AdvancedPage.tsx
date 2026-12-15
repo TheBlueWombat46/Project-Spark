@@ -105,7 +105,7 @@ export function AdvancedPage() {
             <select value={f.ownership} onChange={(e) => set('ownership', e.target.value as CardFilters['ownership'])}>
               <option value="any">Any</option><option value="owned">Owned</option><option value="not_owned">Not owned</option>
             </select></label>
-          <p className="muted small">{mode === 'sample' ? 'Uses the sample collection.' : 'Your collection isn’t connected to the real catalog yet, so ownership is unknown and these filters match nothing.'}</p>
+          <p className="muted small">{mode === 'sample' ? 'Uses the sample collection.' : 'Uses the collection you imported in Collection. Before you import, ownership is unknown and these filters match nothing.'}</p>
         </Category>
 
         <div className="footer-bar">

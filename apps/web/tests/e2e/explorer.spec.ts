@@ -29,8 +29,8 @@ test('T05–T07 menu lists 7 destinations, unavailable ones labeled, header has 
   await page.getByRole('button', { name: 'Open menu' }).click();
   const items = page.getByRole('menuitem');
   await expect(items).toHaveCount(7);
-  await expect(page.getByRole('menu').getByText('Not available yet')).toHaveCount(4);
-  await expect(page.getByRole('menu').getByText('Preview')).toHaveCount(1);
+  await expect(page.getByRole('menu').getByText('Not available yet')).toHaveCount(3);
+  await expect(page.getByRole('menu').getByText('Preview')).toHaveCount(2);
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Open profile menu' }).click();
   await page.getByRole('menuitem', { name: /Notifications/ }).click();

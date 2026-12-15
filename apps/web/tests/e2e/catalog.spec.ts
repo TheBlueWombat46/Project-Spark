@@ -266,3 +266,35 @@ test('M4b-04 set and finish filters in Advanced search', async ({ page }) => {
   await expect(page).toHaveURL(/finish=etched/);
   await expect(page.getByText(/\d results?/)).toBeVisible();
 });
+
+test('M4b-06 import a collection, see ownership on cards, back it up and clear it', async ({ page }) => {
+  await openCard(page, "Atraxa, Praetors' Voice");
+  await expect(page.getByRole('button', { name: /Collection status unknown/ })).toBeVisible();
+
+  await page.goto('/#/collection');
+  await page.getByLabel('Or paste it here').fill("2 Sol Ring\n1 Atraxa, Praetors' Voice\n1 Not A Real Card\nSol Ring");
+  await page.getByRole('button', { name: 'Check pasted list' }).click();
+  const preview = page.locator('.import-preview');
+  await expect(preview).toContainText('2 rows matched, 1 not found, 1 unreadable');
+  await expect(preview).toContainText('Not A Real Card');
+  await preview.getByRole('button', { name: 'Save as my collection' }).click();
+  await expect(page.getByRole('status')).toContainText('Saved 3 copies.');
+  await expect(page.getByText(/2\s*cards, 3\s*copies/)).toBeVisible();
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.map((v) => v.id)).toEqual([]);
+
+  await page.getByRole('link', { name: "Atraxa, Praetors' Voice" }).click();
+  await expect(page.getByRole('button', { name: /In your collection: 1 copy/ })).toBeVisible();
+
+  await page.goto('/#/explorer/results?type=cards&ownership=owned');
+  await expect(page.getByText('2 results')).toBeVisible();
+
+  await page.goto('/#/collection');
+  const dl = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download backup' }).click();
+  expect((await dl).suggestedFilename()).toMatch(/^mtg-companion-collection-\d{4}-\d{2}-\d{2}\.json$/);
+
+  await page.getByRole('button', { name: 'Clear collection' }).click();
+  await page.getByRole('button', { name: /Yes, clear 3 copies/ }).click();
+  await expect(page.getByText('Nothing imported yet')).toBeVisible();
+});

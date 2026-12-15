@@ -39,7 +39,7 @@ export function Layout() {
       <div className="proto-banner" role="note">
         {mode === 'sample'
           ? <><strong>Prototype</strong> · Sample data only. Card text was entered by hand; ratings are generated placeholders, not evaluations.</>
-          : <><strong>Prototype</strong> · Real card catalog{info ? ` (${info.counts.cards.toLocaleString()} cards, ${info.sources.find((x) => x.role === 'primary')?.provider ?? ''}, as of ${formatAsOf(info.asOf)})` : ''}. Ratings, popularity, prices, combos and rulings aren’t available yet.</>}
+          : <><strong>Prototype</strong> · Real card catalog{info ? ` (${info.counts.cards.toLocaleString()} cards, ${info.sources.find((x) => x.role === 'primary')?.provider ?? ''}, as of ${formatAsOf(info.asOf)})` : ''}. Ratings, popularity, prices and combos aren’t available yet.</>}
       </div>
       </aside>
       <header className="app-header">

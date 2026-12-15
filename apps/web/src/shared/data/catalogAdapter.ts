@@ -10,6 +10,8 @@
 import { SAMPLE_COLLECTION } from '../../fixtures/collection';
 import { SAMPLE_RULES } from '../../fixtures/rules';
 import { autocomplete, filterCards, haystack } from '../domain/cardSearch';
+import { cardOwnership } from '../domain/ownership';
+import { useCollection } from '../state/collection';
 import { maskFromColors } from '../domain/colors';
 import { pickerKeywords } from '../domain/keywords';
 import { countCommanders, randomCommander, searchCommanders, suggestRelaxations, type Candidate } from '../domain/commanderSearch';
@@ -230,8 +232,10 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
       autocomplete: async (q) => autocomplete((await load()).cards, q),
       searchCards: async (filters) => {
         const d = await load();
-        // Ownership isn't connected to the real catalog yet: every card is "unknown".
-        const items = filterCards(d.cards, [], filters, () => 'unknown');
+        // Ownership comes from the collection kept in this browser (D-M4b-02); never imported = unknown.
+        const col = useCollection.getState();
+        const owned = new Set(col.lots.map((l) => l.cardId));
+        const items = filterCards(d.cards, [], filters, (id) => (col.importedAt === null ? 'unknown' : owned.has(id) ? 'owned' : 'not_owned'));
         return { items, total: items.length, nextCursor: null };
       },
       getCard: async (id) => {
@@ -255,7 +259,16 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
       getCommanders: async () => (await load()).commanders.map((x) => x.card),
     },
     player: {
-      getOwnership: async () => ({ kind: 'unknown' }),
+      getOwnership: async (id) => {
+        const col = useCollection.getState();
+        if (col.importedAt === null) return { kind: 'unknown' };
+        const d = await load();
+        const card = d.byId.get(id);
+        if (!card) return { kind: 'unknown' };
+        const lots = col.lots.filter((l) => l.cardId === id).map(({ id: lotId, printingId, finish, quantity }) => ({ id: lotId, printingId, finish, quantity }));
+        // Decks and allocations arrive with The Anvil; until then nothing is allocated.
+        return cardOwnership(card, await printingsOf(d, id), { lots, allocations: [], decks: [], plannedDemand: [] });
+      },
       getDecks: async () => SAMPLE_COLLECTION.decks.map((d) => ({ ...d })),
     },
     rules: {

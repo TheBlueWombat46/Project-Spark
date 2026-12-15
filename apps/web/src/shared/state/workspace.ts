@@ -103,7 +103,7 @@ export const MODULES: { key: ModuleKey; label: string; subtitle: string; path: s
   { key: 'anvil', label: 'The Anvil', subtitle: 'Build and upgrade decks', path: '/anvil', available: false },
   { key: 'training', label: 'Training Grounds', subtitle: 'Test and analyze decks', path: '/training', available: false },
   { key: 'explorer', label: 'Explorer', subtitle: 'Discover cards and commanders', path: '/explorer', available: true },
-  { key: 'collection', label: 'Collection', subtitle: 'Manage what you own', path: '/collection', available: false },
+  { key: 'collection', label: 'Collection', subtitle: 'Import what you own', path: '/collection', available: true, preview: true },
   { key: 'battlegrounds', label: 'Battlegrounds', subtitle: 'Play and track games', path: '/battlegrounds', available: false },
   { key: 'rules', label: 'Rules', subtitle: 'Comprehensive rules reference', path: '/rules', available: true, preview: true },
 ];
