@@ -210,6 +210,39 @@ def test_hold_limit_is_half_a_percent_and_official_updates_are_reported(tmp_path
     assert m['diff']['legalityChanged'] == ['Nadu, Winged Wisdom']
 
 
+def test_daily_run_compares_with_the_live_catalog_when_there_is_no_store(tmp_path):
+    """M4b item 7: GitHub Actions has no database, so it diffs against the published site's card list."""
+    B.build(FIX, tmp_path / 'live', None, 'test', 1, False, None, now=NOW)
+    same = B.build(FIX, tmp_path / 'same', None, 'test', 1, False, None, now=NOW, previous=tmp_path / 'live')
+    assert {k: same['diff'][k] for k in ('added', 'changed', 'removed')} == {'added': 0, 'changed': 0, 'removed': 0}
+    assert same['diff']['previous'] == same['counts']['cards']
+
+    src = copy_fixtures(tmp_path)
+    out = []
+    for line in (src / 'oracle_cards.jsonl').read_text().splitlines(keepends=True):
+        rec = json.loads(line)
+        if rec['name'] == 'Sol Ring':
+            rec['game_changer'] = True
+        if rec['name'] == 'Lightning Bolt':
+            continue                                      # one card disappears
+        out.append(json.dumps(rec) + '\n')
+    (src / 'oracle_cards.jsonl').write_text(''.join(out))
+    relock(src)
+    with pytest.raises(B.Held):                           # 1 of a few hundred is over 0.5%: the live site stays as it is
+        B.build(src, tmp_path / 'next', None, 'test', 1, False, None, now=NOW, previous=tmp_path / 'live')
+    m = B.build(src, tmp_path / 'next', None, 'test', 1, True, None, now=NOW, previous=tmp_path / 'live')
+    assert m['diff']['removed'] == 1 and m['diff']['removedNames'] == ['Lightning Bolt']
+    assert m['diff']['gameChangerChanged'] == ['Sol Ring']
+
+
+def test_image_tokens_and_storage_slots_are_not_changes():
+    cols = ['id', 'name', 'gameChanger', 'commanderLegality', 'images', 'printingShard', 'manaValue']
+    a = B.published_index(cols, [['c1', 'X', 0, 'legal', ['a.jpg?1'], 3, 1]])
+    b = B.published_index(cols, [['c1', 'X', 0, 'legal', ['a.jpg?2'], 9, 1]])
+    c = B.published_index(cols, [['c1', 'X', 0, 'legal', ['a.jpg?1'], 3, 2]])
+    assert a == b and a != c
+
+
 def test_rulings_are_grouped_per_card_and_shipped_by_shard(built):
     m, by_name, tmp = built
     assert 'rulings' not in m['unknownByDesign']

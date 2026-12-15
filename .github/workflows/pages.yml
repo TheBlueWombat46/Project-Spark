@@ -1,25 +1,58 @@
-# Test site for M3 players: builds the real catalog from today's Scryfall + MTGJSON files and publishes to GitHub Pages.
-# Runs when you press "Run workflow" (Actions tab) and after each push to main. No daily schedule yet (M4b).
+# Test site: builds the real catalog from today's Scryfall + MTGJSON files and publishes to GitHub Pages.
+# Runs every day at 23:30 UTC (5:30 PM Chicago in winter, 6:30 PM in summer), after each push to main,
+# and when you press "Run workflow" (Actions tab).
+#
+# Daily safety check (M4b item 7, 0.5% hold): the new build is compared with the catalog on the live site.
+# If more than 0.5% of cards would disappear, the run stops and the live site keeps yesterday's catalog.
+# To accept a large change after checking it, run the workflow by hand with "Accept the hold" ticked.
+# Official Game Changer and legality updates never stop a run; they are listed in the run summary.
+#
+# Note: GitHub turns off scheduled runs in a public repository after 60 days with no commits.
+# If the daily run stops, push any commit or re-enable it in the Actions tab.
 name: Test site
 on:
+  schedule:
+    - cron: '30 23 * * *'
   workflow_dispatch:
+    inputs:
+      accept_hold:
+        description: Accept the hold (publish even if more than 0.5% of cards would disappear)
+        type: boolean
+        default: false
   push: { branches: [main] }
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      LIVE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/catalog
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: Download the catalog that is live now
+        run: |
+          mkdir -p "$RUNNER_TEMP/live"
+          if curl -fsS -A "MTGCompanion-catalog/0.1" -o "$RUNNER_TEMP/live/cards.json.gz" "$LIVE/cards.json.gz"; then
+            echo "PREVIOUS=--previous $RUNNER_TEMP/live" >> "$GITHUB_ENV"
+          else
+            echo "No live catalog found; this run is not compared with one." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Download source files and build the catalog
+        id: catalog
         working-directory: services/catalog
+        env:
+          ACCEPT: ${{ github.event_name == 'workflow_dispatch' && inputs.accept_hold && '--accept-hold' || '' }}
         run: |
           pip install -r requirements.txt
           python -m mtgc_catalog.fetch download "$RUNNER_TEMP/sources"
-          python -m mtgc_catalog.build --sources "$RUNNER_TEMP/sources" --out ../../apps/web/public/catalog --report-dir "$RUNNER_TEMP/reports"
+          python -m mtgc_catalog.build --sources "$RUNNER_TEMP/sources" --out ../../apps/web/public/catalog \
+            --report-dir "$RUNNER_TEMP/reports" $PREVIOUS $ACCEPT 2> >(tee "$RUNNER_TEMP/build-errors.txt" >&2)
           cp "$RUNNER_TEMP/sources/sources.lock.json" ../../apps/web/public/catalog/sources.lock.json
+      - name: Run summary
+        if: always()
+        run: python3 .github/scripts/catalog_summary.py apps/web/public/catalog/manifest.json "$RUNNER_TEMP/build-errors.txt" >> "$GITHUB_STEP_SUMMARY"
       - uses: pnpm/action-setup@v4
         with: { version: 10 }
       - uses: actions/setup-node@v4
@@ -31,7 +64,8 @@ jobs:
           pnpm lint && pnpm typecheck && pnpm test
           pnpm build
       - uses: actions/upload-artifact@v4
-        with: { name: catalog-build-report, path: "${{ runner.temp }}/reports" }
+        if: always()
+        with: { name: catalog-build-report, path: "${{ runner.temp }}/reports", if-no-files-found: ignore }
       - uses: actions/upload-pages-artifact@v3
         with: { path: apps/web/dist }
   deploy:

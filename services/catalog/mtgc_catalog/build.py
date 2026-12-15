@@ -97,8 +97,34 @@ def card_canonical(c: CardRecord, facts: rules.CommanderFacts, types, rarities: 
     }
 
 
+# Columns that change without the card changing (image cache tokens, storage slot) are left out of the comparison.
+VOLATILE_COLUMNS = {'images', 'printingShard'}
+
+
+def published_index(columns: list[str], rows: list[list]) -> dict[str, tuple[str, str, object, object]]:
+    """id -> (row hash, name, gameChanger, commanderLegality) from a published cards file."""
+    keep = [i for i, c in enumerate(columns) if c not in VOLATILE_COLUMNS]
+    ix = {c: i for i, c in enumerate(columns)}
+    out = {}
+    for r in rows:
+        h = hashlib.sha256(json.dumps([r[i] for i in keep], ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+        out[r[ix['id']]] = (h, r[ix['name']], bool(r[ix['gameChanger']]), r[ix['commanderLegality']])
+    return out
+
+
+def read_previous(prev_dir: Path) -> dict[str, tuple[str, str, object, object]]:
+    """The last published catalog (e.g. downloaded from the live site), for the diff when there is no store."""
+    for name in ('cards.json.gz', 'cards.json'):
+        f = prev_dir / name
+        if f.exists():
+            raw = gzip.decompress(f.read_bytes()) if name.endswith('.gz') else f.read_bytes()
+            d = json.loads(raw)
+            return published_index(d['columns'], d['rows'])
+    raise ValueError(f'no cards.json(.gz) in {prev_dir}')
+
+
 def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int, accept_hold: bool, report_dir: Path | None,
-          now: str | None = None, compress: bool = True) -> dict:
+          now: str | None = None, compress: bool = True, previous: Path | None = None) -> dict:
     if not now and os.environ.get('SOURCE_DATE_EPOCH'):  # reproducible builds: fixed build time
         now = dt.datetime.fromtimestamp(int(os.environ['SOURCE_DATE_EPOCH']), dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     now = now or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -239,6 +265,20 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
         if prev and diff['removed'] / len(prev) > HOLD_RATIO and not accept_hold:
             raise Held(f'{diff["removed"]} of {len(prev)} cards ({diff["removed"] / len(prev):.1%}) would disappear; '
                        f'the limit is {HOLD_RATIO:.1%}. Review, then rerun with --accept-hold.')
+    elif previous:  # no store (e.g. GitHub Actions): compare with the published catalog we were given
+        prev_ix = read_previous(previous)
+        now_ix = published_index(CARD_COLUMNS, card_rows)
+        diff['previous'] = len(prev_ix)
+        diff['added'] = sum(1 for k in now_ix if k not in prev_ix)
+        diff['removed'] = sum(1 for k in prev_ix if k not in now_ix)
+        changed = [k for k, v in now_ix.items() if k in prev_ix and prev_ix[k][0] != v[0]]
+        diff['changed'] = len(changed)
+        diff['gameChangerChanged'] = sorted(now_ix[k][1] for k in changed if prev_ix[k][2] != now_ix[k][2])
+        diff['legalityChanged'] = sorted(now_ix[k][1] for k in changed if prev_ix[k][3] != now_ix[k][3])
+        diff['removedNames'] = sorted(prev_ix[k][1] for k in prev_ix if k not in now_ix)[:50]
+        if prev_ix and diff['removed'] / len(prev_ix) > HOLD_RATIO and not accept_hold:
+            raise Held(f'{diff["removed"]} of {len(prev_ix)} cards ({diff["removed"] / len(prev_ix):.1%}) would disappear; '
+                       f'the limit is {HOLD_RATIO:.1%}. Review, then rerun with --accept-hold.')
 
     # 7. Reconcile with MTGJSON (cross-reference only; Scryfall wins on conflict)
     recon = {'used': False}
@@ -357,11 +397,12 @@ def main(argv=None):
     ap.add_argument('--scope', choices=['full', 'test'], default='full')
     ap.add_argument('--min-cards', type=int, default=None)
     ap.add_argument('--accept-hold', action='store_true')
+    ap.add_argument('--previous', type=Path, help='last published catalog folder, compared when there is no --db')
     ap.add_argument('--plain', action='store_true', help='write uncompressed .json (for hosts that do not serve .gz files)')
     a = ap.parse_args(argv)
     min_cards = a.min_cards if a.min_cards is not None else (25000 if a.scope == 'full' else 1)
     try:
-        m = build(a.sources, a.out, a.db, a.scope, min_cards, a.accept_hold, a.report_dir, compress=not a.plain)
+        m = build(a.sources, a.out, a.db, a.scope, min_cards, a.accept_hold, a.report_dir, compress=not a.plain, previous=a.previous)
     except (Rejected, scryfall.AdapterError) as e:
         print(f'REJECTED: {e}', file=sys.stderr)
         return 2
