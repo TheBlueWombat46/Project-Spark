@@ -232,3 +232,15 @@ def test_rulings_are_optional(tmp_path):
     (src / 'sources.lock.json').write_text(json.dumps(lock))
     m = run(src, tmp_path / 'cat')
     assert 'rulings' in m['unknownByDesign'] and 'rulings' not in m['files']
+
+
+def test_sets_and_finishes_for_the_printing_filters(built):
+    m, by_name, tmp = built
+    bolt = by_name['Lightning Bolt']
+    shard = json.loads(gzip.open(tmp / 'cat' / 'printings' / f"{bolt['printingShard']:02d}.json.gz").read())
+    codes = [p[1] for p in shard['cards'][bolt['id']]]
+    assert bolt['sets'] == list(dict.fromkeys(codes))            # every paper printing's set, newest first
+    assert set(bolt['finishes']) <= set('nfe') and bolt['finishes']
+    sets = {s[0]: s for s in m['sets']}
+    assert all(code in sets for code in bolt['sets'])
+    assert [s[2] for s in m['sets']] == sorted((s[2] for s in m['sets']), reverse=True)

@@ -72,6 +72,9 @@ export interface CardIdentity {
   printingCount?: number;
   /** Catalog only: linked card image per face (D-M2-08); null when the source has none. */
   images?: (string | null)[];
+  /** Catalog only: set codes and finishes across paper printings, for the printing filters. */
+  sets?: string[];
+  finishes?: Finish[];
 }
 
 export interface Printing {
@@ -183,8 +186,13 @@ export interface CardFilters {
   commanderLegal: 'any' | 'legal' | 'not_legal';
   gameChanger: 'any' | 'yes' | 'no';
   rarity: Rarity | 'any';
+  /** Set code ('' = any): matches if any paper printing is in that set (M4b item 4). */
+  set: string;
+  finish: Finish | 'any';
   ownership: 'any' | 'owned' | 'not_owned';
 }
+
+export interface SetInfo { code: string; name: string; releasedAt: string; cardCount: number }
 
 export type SortKey = 'relevance' | 'name' | 'manaValue';
 export type GroupKey = 'none' | 'type' | 'color' | 'manaValue';

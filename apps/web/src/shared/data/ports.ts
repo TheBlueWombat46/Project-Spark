@@ -1,6 +1,6 @@
 import type {
   CardFilters, DataSourceInfo, CardIdentity, CardOwnership, CommanderCriteria, CommanderProfile,
-  CommanderSearchResult, Deck, Interaction, Page, Printing, RandomResult, Rule, Ruling,
+  CommanderSearchResult, Deck, Interaction, Page, Printing, RandomResult, Rule, Ruling, SetInfo,
 } from './contracts';
 import type { Relaxation } from '../domain/commanderSearch';
 
@@ -11,6 +11,8 @@ export interface CatalogPort {
   source(): Promise<DataSourceInfo>;
   /** Keyword vocabulary for the advanced search picker. */
   keywords(): Promise<string[]>;
+  /** Sets with paper printings, newest first, for the set filter. */
+  sets(): Promise<SetInfo[]>;
   autocomplete(q: string): Promise<CardIdentity[]>;
   searchCards(filters: CardFilters): Promise<Page<CardIdentity>>;
   getCard(id: string): Promise<{ card: CardIdentity; printings: Printing[] }>;

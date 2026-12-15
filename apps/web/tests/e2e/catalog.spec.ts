@@ -255,3 +255,14 @@ test('M4b-05 the Rules page links to the official rules instead of copying them'
   await expect(official).toHaveAttribute('target', '_blank');
   await expect(page.getByText('Rule 702.19c isn’t among our notes; look it up in the official rules.')).toBeVisible();
 });
+
+test('M4b-04 set and finish filters in Advanced search', async ({ page }) => {
+  await page.goto('/#/explorer/advanced');
+  await page.getByText('Printing', { exact: true }).click();
+  const setPicker = page.getByLabel('Set');
+  await expect(setPicker.locator('option').nth(1)).toBeAttached();     // the set list loads with the catalog
+  await page.getByLabel('Finish').selectOption('etched');
+  await page.getByRole('button', { name: /^Search/ }).click();
+  await expect(page).toHaveURL(/finish=etched/);
+  await expect(page.getByText(/\d results?/)).toBeVisible();
+});

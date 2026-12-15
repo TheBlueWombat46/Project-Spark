@@ -34,6 +34,7 @@ export interface Manifest {
   sources: { key: string; provider: string; role: 'primary' | 'secondary'; attribution: string | null; termsUrl: string | null }[];
   counts: { cards: number; commanders: number; pairOnly?: number; printings: number };
   keywords: [string, number][];
+  sets?: [string, string, string, number][];
   files: { cards: { path: string; sha256: string }; printings: { pattern: string; shards: number }; rulings?: { pattern: string; shards: number } };
   unknownByDesign: string[];
 }
@@ -71,6 +72,8 @@ export function decodeCard(file: Pick<CardsFile, 'columns'>, row: unknown[]): { 
     rarities: r.rarities as Rarity[],
     printingCount: r.printingCount as number,
     images: (r.images as (string | null)[]).map((p) => (p ? IMAGE_BASE + p : null)),
+    ...(r.sets !== undefined && { sets: r.sets as string[] }),
+    ...(r.finishes !== undefined && { finishes: [...(r.finishes as string)].map((x) => FINISH[x]!).filter(Boolean) }),
   };
   return { card, shard: r.printingShard as number };
 }
@@ -223,6 +226,7 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
     catalog: {
       source,
       keywords: async () => pickerKeywords((await load()).manifest.keywords.map(([k]) => k)),
+      sets: async () => ((await load()).manifest.sets ?? []).map(([code, name, releasedAt, cardCount]) => ({ code, name, releasedAt, cardCount })),
       autocomplete: async (q) => autocomplete((await load()).cards, q),
       searchCards: async (filters) => {
         const d = await load();

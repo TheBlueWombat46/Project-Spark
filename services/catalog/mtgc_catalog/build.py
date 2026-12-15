@@ -35,7 +35,7 @@ POLICY_PATH = Path(__file__).resolve().parent.parent / 'field_policy.json'
 
 CARD_COLUMNS = ['id', 'name', 'layout', 'faces', 'manaValue', 'identity', 'colors', 'types', 'subtypes', 'keywords',
                 'commanderLegality', 'gameChanger', 'commanderRole', 'commanderReason', 'commanderBlocked', 'pairings',
-                'rarities', 'printingCount', 'printingShard', 'images']
+                'rarities', 'printingCount', 'printingShard', 'images', 'sets', 'finishes']
 FACE_COLUMNS = ['name', 'manaCost', 'typeLine', 'oracleText', 'colors', 'power', 'toughness', 'loyalty', 'defense']
 PRINTING_COLUMNS = ['id', 'set', 'setName', 'collectorNumber', 'rarity', 'releasedAt', 'finishes', 'image']
 RULING_COLUMNS = ['date', 'source', 'text']  # D-M4b-03: shown, not exported, never paid
@@ -162,6 +162,7 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
     canon_printings = []
     kw = Counter()
     counts = Counter()
+    set_info: dict[str, list] = {}
     for c in sorted(cards, key=lambda x: (x.name, x.source_ref)):
         c.card_id = idmap.card(scryfall.PROVIDER, c.source_ref)
         facts = rules.commander_facts(c)
@@ -185,7 +186,13 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
             c.commander_legality, None if c.game_changer is None else int(c.game_changer),
             facts.role, facts.reason, facts.blocked_by, list(facts.pairings),
             sorted(rarities, key=RARITIES.index), len(prints), shard, c.image_ref,
+            list(dict.fromkeys(p.set_code for p in prints)),                           # newest first (M4b item 4)
+            ''.join(f[0] for f in ('nonfoil', 'foil', 'etched') if any(f in p.finishes for p in prints)),
         ])
+        for p in prints:
+            set_info.setdefault(p.set_code, [p.set_name, p.released_at, set()])[2].add(c.card_id)
+            if p.released_at < set_info[p.set_code][1]:
+                set_info[p.set_code][1] = p.released_at
         rows = []
         for p in prints:
             p.printing_id = idmap.printing(scryfall.PROVIDER, p.source_ref)
@@ -305,6 +312,8 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
             'fieldPolicy': {'reviewedOn': policy['reviewedOn'], 'reviewBy': policy['reviewBy'],
                             'fields': {k: {kk: v[kk] for kk in ('source', 'display', 'export', 'paid')} for k, v in policy['fields'].items()}},
             'keywords': sorted(kw.items()),
+            # [code, name, first release date, cards with a paper printing in it], newest first, for the set filter.
+            'sets': sorted(([code, v[0], v[1], len(v[2])] for code, v in set_info.items()), key=lambda r: (r[2], r[0]), reverse=True),
             # sha256 = the file as written; contentSha256 = the JSON inside (stable across zlib versions)
             'files': {'cards': {'path': f'cards{ext}', 'sha256': hashlib.sha256(cards_blob).hexdigest(), 'bytes': len(cards_blob),
                                 'contentSha256': hashlib.sha256(cards_raw).hexdigest()},

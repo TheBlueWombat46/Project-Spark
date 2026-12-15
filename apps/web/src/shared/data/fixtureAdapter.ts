@@ -6,7 +6,7 @@ import { autocomplete, filterCards } from '../domain/cardSearch';
 import { countCommanders, randomCommander, searchCommanders, suggestRelaxations, type Candidate } from '../domain/commanderSearch';
 import { cardOwnership, validateCollection } from '../domain/ownership';
 import { useDevSettings } from '../state/devSettings';
-import { PortError, type CardIdentity } from './contracts';
+import { PortError, type CardIdentity, type SetInfo } from './contracts';
 import { COMBAT_KEYWORDS } from '../domain/keywords';
 import type { DataPorts } from './ports';
 
@@ -47,6 +47,15 @@ export const fixturePorts: DataPorts = {
       unknownByDesign: [],
     }),
     keywords: async () => [...COMBAT_KEYWORDS],
+    sets: async () => {
+      const by = new Map<string, SetInfo>();
+      for (const p of printings) {
+        const s = by.get(p.setCode) ?? { code: p.setCode, name: p.setName, releasedAt: '', cardCount: 0 };
+        s.cardCount += 1;
+        by.set(p.setCode, s);
+      }
+      return [...by.values()].sort((a, b) => a.name.localeCompare(b.name));
+    },
     // Autocomplete stays instant and never fails, like a local index would.
     autocomplete: async (q) => autocomplete(cards, q),
     searchCards: (filters) =>

@@ -7,7 +7,7 @@ export function emptyFilters(): CardFilters {
   return {
     name: '', cardColors: emptySelection(), identity: emptySelection(), typeLine: '', oracleText: '', keywords: [],
     mvMin: '', mvMax: '', powMin: '', powMax: '', touMin: '', touMax: '',
-    commanderLegal: 'any', gameChanger: 'any', rarity: 'any', ownership: 'any',
+    commanderLegal: 'any', gameChanger: 'any', rarity: 'any', set: '', finish: 'any', ownership: 'any',
   };
 }
 
@@ -16,7 +16,7 @@ export const FILTER_CATEGORIES = {
   abilities: ['oracleText', 'keywords'],
   characteristics: ['mvMin', 'mvMax', 'powMin', 'powMax', 'touMin', 'touMax'],
   legality: ['commanderLegal', 'gameChanger'],
-  printing: ['rarity'],
+  printing: ['rarity', 'set', 'finish'],
   ownership: ['ownership'],
 } as const satisfies Record<string, readonly (keyof CardFilters)[]>;
 export type FilterCategory = keyof typeof FILTER_CATEGORIES;
@@ -85,8 +85,17 @@ export function filterCards(
   const mvMin = num(f.mvMin), mvMax = num(f.mvMax), pMin = num(f.powMin), pMax = num(f.powMax);
   const tMin = num(f.touMin), tMax = num(f.touMax);
   if (filterConflicts(f).length) return [];
-  const byCard = f.rarity !== 'any' && cards.some((c) => !c.rarities) ? new Map<string, Set<string>>() : null;
-  if (byCard) for (const p of printings) (byCard.get(p.cardId) ?? byCard.set(p.cardId, new Set()).get(p.cardId)!).add(p.rarity);
+  // Sample data has no per-card summaries, so its printings are read directly.
+  const needs = f.rarity !== 'any' || f.set !== '' || f.finish !== 'any';
+  const byCard = needs && cards.some((c) => !c.rarities) ? new Map<string, Set<string>>() : null;
+  if (byCard) {
+    for (const p of printings) {
+      const s = byCard.get(p.cardId) ?? byCard.set(p.cardId, new Set()).get(p.cardId)!;
+      s.add(`r:${p.rarity}`); s.add(`s:${p.setCode}`);
+      for (const fin of p.finishes) s.add(`f:${fin}`);
+    }
+  }
+  const setCode = f.set.trim().toUpperCase();
 
   return cards.filter((c) => {
     const h = haystack(c);
@@ -113,7 +122,9 @@ export function filterCards(
     // Unknown Game Changer status matches neither "yes" nor "no" (unknown ≠ no).
     if (f.gameChanger !== 'any' && c.gameChanger !== (f.gameChanger === 'yes')) return false;
     if (f.commanderLegal !== 'any' && c.legalities.commander !== f.commanderLegal) return false;
-    if (f.rarity !== 'any' && !(c.rarities ? c.rarities.includes(f.rarity) : byCard?.get(c.id)?.has(f.rarity))) return false;
+    if (f.rarity !== 'any' && !(c.rarities ? c.rarities.includes(f.rarity) : byCard?.get(c.id)?.has(`r:${f.rarity}`))) return false;
+    if (setCode && !(c.sets ? c.sets.includes(setCode) : byCard?.get(c.id)?.has(`s:${setCode}`))) return false;
+    if (f.finish !== 'any' && !(c.finishes ? c.finishes.includes(f.finish) : byCard?.get(c.id)?.has(`f:${f.finish}`))) return false;
     if (f.ownership !== 'any') {
       const o = ownership(c.id);
       if (o === 'unknown') return false;

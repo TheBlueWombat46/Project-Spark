@@ -167,6 +167,22 @@ describe('catalog adapter: card search on real cards', () => {
     expect(three).toContain('Bonecrusher Giant // Stomp');
   });
 
+  it('filters by set and finish across paper printings (M4b item 4)', async () => {
+    const p = ports();
+    const bolt = (await byName()).get('Lightning Bolt')!;
+    const code = bolt.sets![0]!;
+    expect(await search({ set: code })).toContain('Lightning Bolt');
+    expect(await search({ set: code.toLowerCase() })).toContain('Lightning Bolt');   // case doesn't matter
+    expect(await search({ set: 'NOTASET' })).toEqual([]);
+    const etched = await search({ finish: 'etched' });
+    const by = await byName();
+    expect(etched.length).toBeGreaterThan(0);
+    expect(etched.every((n) => by.get(n)!.finishes!.includes('etched'))).toBe(true);
+    const sets = await p.catalog.sets();
+    expect(sets.some((x) => x.code === code)).toBe(true);
+    expect(sets.map((x) => x.releasedAt)).toEqual([...sets.map((x) => x.releasedAt)].sort().reverse());
+  });
+
   it('reports ownership as unknown, so ownership filters match nothing', async () => {
     expect(await search({ ownership: 'owned' })).toEqual([]);
     expect(await search({ ownership: 'not_owned' })).toEqual([]);

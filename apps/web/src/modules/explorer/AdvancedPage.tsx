@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BackButton, PageHeader } from '../../shared/components/ui';
 import { ColorSelector } from '../../shared/components/ColorSelector';
-import type { CardFilters } from '../../shared/data/contracts';
+import type { CardFilters, SetInfo } from '../../shared/data/contracts';
 import { activeCount, emptyFilters, filterConflicts, totalActive, type FilterCategory } from '../../shared/domain/cardSearch';
 import { useWorkspace } from '../../shared/state/workspace';
 import { usePorts } from '../../shared/data/DataContext';
@@ -87,7 +87,12 @@ export function AdvancedPage() {
               <option value="rare">Rare</option><option value="mythic">Mythic</option>
               {mode === 'catalog' && <><option value="special">Special</option><option value="bonus">Bonus</option></>}
             </select></label>
-          <p className="muted small">{mode === 'sample' ? 'Sets and finishes arrive with real printing data (M4).' : 'Matches a card if any paper printing has this rarity. Set and finish filters come later.'}</p>
+          <SetPicker value={f.set} onChange={(v) => set('set', v)} />
+          <label className="field"><span>Finish</span>
+            <select value={f.finish} onChange={(e) => set('finish', e.target.value as CardFilters['finish'])}>
+              <option value="any">Any</option><option value="nonfoil">Nonfoil</option><option value="foil">Foil</option><option value="etched">Etched foil</option>
+            </select></label>
+          <p className="muted small">A card matches if any of its paper printings does.</p>
         </Category>
 
         <details className="category">
@@ -131,6 +136,27 @@ function Category({ id, title, f, children }: { id: FilterCategory; title: strin
 }
 
 /** Multi-keyword picker: choose from the dropdown, chosen ones move to an "Included" list with remove buttons. All must be present. */
+function SetPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { catalog } = usePorts();
+  const [sets, setSets] = useState<SetInfo[]>([]);
+  useEffect(() => {
+    let alive = true;
+    catalog.sets().then((x) => alive && setSets(x), () => alive && setSets([]));
+    return () => { alive = false; };
+  }, [catalog]);
+  return (
+    <label className="field"><span>Set</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">Any set</option>
+        {value && !sets.some((x) => x.code === value) && <option value={value}>{value}</option>}
+        {sets.map((x) => (
+          <option key={x.code} value={x.code}>{x.name} ({x.code}){x.releasedAt ? ` · ${x.releasedAt.slice(0, 4)}` : ''}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 function KeywordPicker({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
   const { catalog } = usePorts();
   const [all, setAll] = useState<string[]>([]);

@@ -212,6 +212,18 @@
     "export": false,
     "paid": false
    },
+   "sets": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "finishes": {
+    "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
    "printing.id": {
     "source": "companion",
     "display": true,
@@ -410,12 +422,386 @@
    2
   ]
  ],
+ "sets": [
+  [
+   "PW26",
+   "Wizards Play Network 2026",
+   "2026-12-11",
+   1
+  ],
+  [
+   "SLP",
+   "Secret Lair Promo",
+   "2026-12-04",
+   1
+  ],
+  [
+   "TRC",
+   "Star Trek Commander",
+   "2026-11-13",
+   1
+  ],
+  [
+   "SDS",
+   "Stardates",
+   "2026-11-13",
+   1
+  ],
+  [
+   "SLC",
+   "Secret Lair Countdown",
+   "2026-11-02",
+   1
+  ],
+  [
+   "FDC",
+   "Foundations Commander",
+   "2026-10-02",
+   2
+  ],
+  [
+   "PF26",
+   "MagicFest 2026",
+   "2026-07-13",
+   2
+  ],
+  [
+   "SOS",
+   "Secrets of Strixhaven",
+   "2026-04-24",
+   1
+  ],
+  [
+   "TLE",
+   "Avatar: The Last Airbender Eternal",
+   "2025-11-21",
+   1
+  ],
+  [
+   "PEOE",
+   "Edge of Eternities Promos",
+   "2025-08-01",
+   2
+  ],
+  [
+   "EOE",
+   "Edge of Eternities",
+   "2025-08-01",
+   2
+  ],
+  [
+   "FCA",
+   "Final Fantasy: Through the Ages",
+   "2025-06-13",
+   5
+  ],
+  [
+   "INR",
+   "Innistrad Remastered",
+   "2025-01-24",
+   4
+  ],
+  [
+   "DSC",
+   "Duskmourn: House of Horror Commander",
+   "2024-09-27",
+   2
+  ],
+  [
+   "MB2",
+   "Mystery Booster 2",
+   "2024-08-02",
+   1
+  ],
+  [
+   "BLC",
+   "Bloomburrow Commander",
+   "2024-08-02",
+   2
+  ],
+  [
+   "PMH3",
+   "Modern Horizons 3 Promos",
+   "2024-06-14",
+   1
+  ],
+  [
+   "MH3",
+   "Modern Horizons 3",
+   "2024-06-14",
+   2
+  ],
+  [
+   "M3C",
+   "Modern Horizons 3 Commander",
+   "2024-06-14",
+   1
+  ],
+  [
+   "PMKM",
+   "Murders at Karlov Manor Promos",
+   "2024-02-09",
+   1
+  ],
+  [
+   "MKM",
+   "Murders at Karlov Manor",
+   "2024-02-09",
+   1
+  ],
+  [
+   "LTC",
+   "Tales of Middle-earth Commander",
+   "2023-11-03",
+   1
+  ],
+  [
+   "WHO",
+   "Doctor Who",
+   "2023-10-13",
+   2
+  ],
+  [
+   "WOT",
+   "Wilds of Eldraine: Enchanting Tales",
+   "2023-09-08",
+   1
+  ],
+  [
+   "WOE",
+   "Wilds of Eldraine",
+   "2023-09-08",
+   1
+  ],
+  [
+   "PWOE",
+   "Wilds of Eldraine Promos",
+   "2023-09-08",
+   1
+  ],
+  [
+   "CMM",
+   "Commander Masters",
+   "2023-08-04",
+   3
+  ],
+  [
+   "MUL",
+   "Multiverse Legends",
+   "2023-04-21",
+   1
+  ],
+  [
+   "MOM",
+   "March of the Machine",
+   "2023-04-21",
+   1
+  ],
+  [
+   "DMR",
+   "Dominaria Remastered",
+   "2023-01-13",
+   1
+  ],
+  [
+   "PBRO",
+   "The Brothers' War Promos",
+   "2022-11-18",
+   1
+  ],
+  [
+   "BRO",
+   "The Brothers' War",
+   "2022-11-18",
+   1
+  ],
+  [
+   "ULST",
+   "The List (Unfinity Foil Edition)",
+   "2022-10-07",
+   1
+  ],
+  [
+   "DMC",
+   "Dominaria United Commander",
+   "2022-09-09",
+   3
+  ],
+  [
+   "2X2",
+   "Double Masters 2022",
+   "2022-07-08",
+   1
+  ],
+  [
+   "CLB",
+   "Commander Legends: Battle for Baldur's Gate",
+   "2022-06-10",
+   3
+  ],
+  [
+   "SLX",
+   "Universes Within",
+   "2022-03-03",
+   1
+  ],
+  [
+   "NEC",
+   "Neon Dynasty Commander",
+   "2022-02-18",
+   2
+  ],
+  [
+   "SLD",
+   "Secret Lair Drop",
+   "2021-10-15",
+   11
+  ],
+  [
+   "AFR",
+   "Adventures in the Forgotten Realms",
+   "2021-07-23",
+   1
+  ],
+  [
+   "MH2",
+   "Modern Horizons 2",
+   "2021-06-18",
+   1
+  ],
+  [
+   "PKHM",
+   "Kaldheim Promos",
+   "2021-02-05",
+   2
+  ],
+  [
+   "KHM",
+   "Kaldheim",
+   "2021-02-05",
+   1
+  ],
+  [
+   "CMR",
+   "Commander Legends",
+   "2020-11-20",
+   1
+  ],
+  [
+   "ZNR",
+   "Zendikar Rising",
+   "2020-09-25",
+   1
+  ],
+  [
+   "PZNR",
+   "Zendikar Rising Promos",
+   "2020-09-25",
+   1
+  ],
+  [
+   "PIKO",
+   "Ikoria: Lair of Behemoths Promos",
+   "2020-04-24",
+   1
+  ],
+  [
+   "IKO",
+   "Ikoria: Lair of Behemoths",
+   "2020-04-24",
+   1
+  ],
+  [
+   "PLST",
+   "The List",
+   "2019-11-07",
+   13
+  ],
+  [
+   "C19",
+   "Commander 2019",
+   "2019-08-23",
+   1
+  ],
+  [
+   "WAR",
+   "War of the Spark",
+   "2019-05-03",
+   1
+  ],
+  [
+   "PWAR",
+   "War of the Spark Promos",
+   "2019-05-03",
+   1
+  ],
+  [
+   "UMA",
+   "Ultimate Masters",
+   "2018-12-07",
+   1
+  ],
+  [
+   "PBBD",
+   "Battlebond Promos",
+   "2018-06-08",
+   1
+  ],
+  [
+   "BBD",
+   "Battlebond",
+   "2018-06-08",
+   1
+  ],
+  [
+   "UST",
+   "Unstable",
+   "2017-12-08",
+   1
+  ],
+  [
+   "V17",
+   "From the Vault: Transform",
+   "2017-11-24",
+   1
+  ],
+  [
+   "PORI",
+   "Magic Origins Promos",
+   "2015-07-17",
+   1
+  ],
+  [
+   "ROE",
+   "Rise of the Eldrazi",
+   "2010-04-23",
+   1
+  ],
+  [
+   "DIS",
+   "Dissension",
+   "2006-05-05",
+   1
+  ],
+  [
+   "SOK",
+   "Saviors of Kamigawa",
+   "2005-06-03",
+   1
+  ],
+  [
+   "CHK",
+   "Champions of Kamigawa",
+   "2004-10-01",
+   1
+  ]
+ ],
  "files": {
   "cards": {
    "path": "cards.json.gz",
-   "sha256": "e1c791798d283568b18de6fd0a77c86470e47ec2c433cd02645258bdc7b9c6e7",
-   "bytes": 9944,
-   "contentSha256": "6bbe97ac4fc40cf94c91ccb874325aefe6c6439f4bf137b652084889a974eb3c"
+   "sha256": "ef2ae2d0145efefddd25eacf6ee8cf626867f4e7fd99f1b0b7ef9c8caa5c70ab",
+   "bytes": 10332,
+   "contentSha256": "fb4ab480a7d2b955642dd967cdb17f9b1afd08d8ce3fd0a59a5f9be74e55f0d5"
   },
   "printings": {
    "pattern": "printings/{shard}.json.gz",

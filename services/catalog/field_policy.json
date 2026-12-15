@@ -43,6 +43,8 @@
     "printingCount": {"source": "scryfall",  "display": true, "export": false, "paid": false},
     "printingShard": {"source": "companion", "display": true, "export": false, "paid": true},
     "images":        {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "sets":          {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "finishes":      {"source": "scryfall",  "display": true, "export": false, "paid": false},
     "printing.id":   {"source": "companion", "display": true, "export": true,  "paid": true},
     "printing.set":  {"source": "scryfall",  "display": true, "export": true,  "paid": false},
     "printing.setName": {"source": "scryfall", "display": true, "export": true, "paid": false},
