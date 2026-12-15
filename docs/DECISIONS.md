@@ -160,7 +160,7 @@ Scryfall Oracle Cards, 13 Dec vs 14 Dec 2026 (both published 22:02 UTC), game ca
 | D-M4a-04 | **Approved.** |
 | D-M4a-05 | **Approved.** |
 | D-M4a-06 | **Approved.** |
-| D-M4a-07 | **Owner asked for more detail** before deciding (playstyle and preferences without commander profiles). |
+| D-M4a-07 | **Approved as built (option A), 15 Dec 2026.** Playstyle and preferences stay visible on the real catalog, with real commanders shown as "Not yet evaluated". The controls stay in the product so development keeps them in mind; testers are told they aren't finished. **Open item:** decide how playstyles will be evaluated for commanders (options so far: our own rules on card text, first-party deck analytics, or both). Not hidden (option B) and not text-tagged yet (option C). |
 | D-M4a-08 | **Approved.** |
 | D-M4a-09 | Superseded by D-M4a-11. |
 | D-M4a-10 | **Approved**, since superseded in practice by D-M4a-15: with the buttons moved beside the image, the name fits beside the back arrow. |
