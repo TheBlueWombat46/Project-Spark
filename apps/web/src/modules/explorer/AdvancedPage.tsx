@@ -39,9 +39,10 @@ export function AdvancedPage() {
         </Category>
 
         <Category id="abilities" title="Abilities" f={f}>
+          {/* Keywords first (owner, 14 Dec 2026): testers typed "lifelink" into rules text; keywords also come first on a creature's text box. */}
+          <KeywordPicker value={f.keywords} onChange={(v) => set('keywords', v)} />
           <label className="field"><span>Rules text contains</span>
             <input value={f.oracleText} onChange={(e) => set('oracleText', e.target.value)} placeholder="e.g. draw a card" /></label>
-          <KeywordPicker value={f.keywords} onChange={(v) => set('keywords', v)} />
         </Category>
 
         <Category id="characteristics" title="Characteristics" f={f}>

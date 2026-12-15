@@ -142,3 +142,10 @@ Scryfall Oracle Cards, 13 Dec vs 14 Dec 2026 (both published 22:02 UTC), game ca
 | ID | Decision |
 | --- | --- |
 | D-M4a-18 | **Move the compare entry out of the Profile menu** into a floating button in the bottom-right corner, shown only when commanders are picked, with their count. The compare screen gains **Clear all**, and takes over choosing which ones to show and exporting. Details in docs/specs/M4a-roadmap-adjustment.md. |
+
+## Owner notes from testing (14 Dec 2026)
+
+| ID | Decision |
+| --- | --- |
+| D-M4a-19 | **Keywords come before rules text in Advanced search → Abilities.** Testers typed keywords like "lifelink" into the rules-text box. Keywords also come first on a creature's text box. Built 14 Dec. |
+| D-M4a-20 | **Design-stage note:** the colors in the color selector may not stand out enough. No change now (placeholder visuals). Revisit contrast and the required/optional states when the visual design is done. |
