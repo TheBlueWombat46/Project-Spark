@@ -201,3 +201,7 @@ Phase 1 closed 15 Dec 2026. Report: docs/milestones/M4b-phase1-report.md. Paused
 ## M5 gap review and M6 Commander Intelligence plan (proposed 15 Dec 2026)
 
 Owner assignment 15 Dec 2026: brief M5 gap review, then initialize M6 (Commander Intelligence design). Document: "MTG Companion — M5 gap review and M6 Commander Intelligence plan" (Claude Docs, https://claude.ai/artifact/PM7K7yyL5FmDpd3Z1jxkN3). It holds the M5 gap analysis, M6 design plan, Commander Intelligence Framework v0.1, the updated roadmap proposal and decisions **D-M6-01 to D-M6-14**, all awaiting owner approval. Nothing is implemented. Paused at the review gate.
+
+## M6 Commander Intelligence research and methodology validation (16 Dec 2026)
+
+Owner assignment 16 Dec 2026: critically assess the five-commander exercise (Tatyova, Krenko, Zada, Brago, Phelddagrif) and propose a practical methodology. Document: "MTG Companion — M6 Commander Intelligence research and methodology validation" (Claude Docs, https://claude.ai/artifact/98ZZHvG9bXgAMqwr51iWFi). It holds the five-commander report, comparative findings, a methodology gap analysis, Commander Evaluation Framework v0.2, recommendations on D-M6-01 to 14 and new proposals **D-M6-15 to D-M6-19**, and the recommended next step (two-person repeatability trial). Nothing is approved or implemented. Paused for owner review.
