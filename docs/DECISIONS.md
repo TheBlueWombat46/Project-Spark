@@ -205,3 +205,8 @@ Owner assignment 15 Dec 2026: brief M5 gap review, then initialize M6 (Commander
 ## M6 Commander Intelligence research and methodology validation (16 Dec 2026)
 
 Owner assignment 16 Dec 2026: critically assess the five-commander exercise (Tatyova, Krenko, Zada, Brago, Phelddagrif) and propose a practical methodology. Document: "MTG Companion — M6 Commander Intelligence research and methodology validation" (Claude Docs, https://claude.ai/artifact/98ZZHvG9bXgAMqwr51iWFi). It holds the five-commander report, comparative findings, a methodology gap analysis, Commander Evaluation Framework v0.2, recommendations on D-M6-01 to 14 and new proposals **D-M6-15 to D-M6-19**, and the recommended next step (two-person repeatability trial). Nothing is approved or implemented. Paused for owner review.
+
+### Owner decisions from the first repeatability trial (17 Dec 2026)
+
+- **D-M6-20 (approved 17 Dec 2026): a commander's generic effect is not "directly enabled" strategy support.** Grand Arbiter Augustin IV is classified as an Azorius discount (generic) commander that is itself a stax piece; stax is a strategy players build *because of* that, i.e. "meaningfully improved", not "directly enabled". Strategy levels become: Directly enabled (text rewards that strategy's cards specifically) / Meaningfully improved / Generic value (helps any deck in its colors) / Compatible only.
+- **D-M6-21 (approved 17 Dec 2026): we evaluate commanders, not decks.** Floor and ceiling describe the commander's own impact. Deck-level judgement is replaced by a per-strategy **strategy support** rating (how well its colors support that strategy overall) next to **commander dependence** for that strategy. Published decklists become optional evidence, not the basis of a rating.
