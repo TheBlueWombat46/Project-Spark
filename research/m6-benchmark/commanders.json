@@ -1,0 +1,814 @@
+[
+ {
+  "name": "Krenko, Mob Boss",
+  "identity": "R",
+  "mv": 4,
+  "type": "Legendary Creature — Goblin Warrior",
+  "pt": [
+   "3",
+   "3"
+  ],
+  "keywords": [],
+  "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
+  "gc": false,
+  "first": "M13",
+  "firstDate": "2012-07-13",
+  "printings": 11,
+  "recent": false,
+  "patterns": [
+   "Goblins",
+   "Legends",
+   "Tokens"
+  ]
+ },
+ {
+  "name": "Talrand, Sky Summoner",
+  "identity": "U",
+  "mv": 4,
+  "type": "Legendary Creature — Merfolk Wizard",
+  "pt": [
+   "2",
+   "2"
+  ],
+  "keywords": [],
+  "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.",
+  "gc": false,
+  "first": "M13",
+  "firstDate": "2012-07-13",
+  "printings": 13,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Tokens"
+  ]
+ },
+ {
+  "name": "Urza, Lord High Artificer",
+  "identity": "U",
+  "mv": 4,
+  "type": "Legendary Creature — Human Artificer",
+  "pt": [
+   "1",
+   "4"
+  ],
+  "keywords": [],
+  "text": "When Urza enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\nTap an untapped artifact you control: Add {U}.\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+  "gc": false,
+  "first": "MH1",
+  "firstDate": "2019-06-14",
+  "printings": 6,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Tokens"
+  ]
+ },
+ {
+  "name": "Light-Paws, Emperor's Voice",
+  "identity": "W",
+  "mv": 2,
+  "type": "Legendary Creature — Fox Advisor",
+  "pt": [
+   "2",
+   "2"
+  ],
+  "keywords": [],
+  "text": "Whenever an Aura you control enters, if you cast it, you may search your library for an Aura card with mana value less than or equal to that Aura and with a different name than each Aura you control, put that card onto the battlefield attached to Light-Paws, then shuffle.",
+  "gc": false,
+  "first": "NEO",
+  "firstDate": "2022-02-18",
+  "printings": 3,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "K'rrik, Son of Yawgmoth",
+  "identity": "B",
+  "mv": 7,
+  "type": "Legendary Creature — Phyrexian Horror Minion",
+  "pt": [
+   "2",
+   "2"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "text": "({B/P} can be paid with either {B} or 2 life.)\nLifelink\nFor each {B} in a cost, you may pay 2 life rather than pay that mana.\nWhenever you cast a black spell, put a +1/+1 counter on K'rrik.",
+  "gc": false,
+  "first": "C19",
+  "firstDate": "2019-08-23",
+  "printings": 6,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Wilson, Refined Grizzly",
+  "identity": "G",
+  "mv": 2,
+  "type": "Legendary Creature — Bear Warrior",
+  "pt": [
+   "2",
+   "2"
+  ],
+  "keywords": [
+   "Choose a background",
+   "Reach",
+   "Trample",
+   "Vigilance",
+   "Ward"
+  ],
+  "text": "This spell can't be countered.\nReach, vigilance, trample\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nChoose a Background (You can have a Background as a second commander.)",
+  "gc": false,
+  "first": "CLB",
+  "firstDate": "2022-06-10",
+  "printings": 1,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Raised by Giants",
+  "identity": "G",
+  "mv": 6,
+  "type": "Legendary Enchantment — Background",
+  "pt": [
+   null,
+   null
+  ],
+  "keywords": [],
+  "text": "Commander creatures you own have base power and toughness 10/10 and are Giants in addition to their other types.",
+  "gc": false,
+  "first": "CLB",
+  "firstDate": "2022-06-10",
+  "printings": 2,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Kozilek, the Great Distortion",
+  "identity": "C",
+  "mv": 10,
+  "type": "Legendary Creature — Eldrazi",
+  "pt": [
+   "12",
+   "12"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "text": "When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.\nMenace\nDiscard a card with mana value X: Counter target spell with mana value X.",
+  "gc": false,
+  "first": "OGW",
+  "firstDate": "2016-01-22",
+  "printings": 4,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Meren of Clan Nel Toth",
+  "identity": "BG",
+  "mv": 4,
+  "type": "Legendary Creature — Human Shaman",
+  "pt": [
+   "3",
+   "4"
+  ],
+  "keywords": [],
+  "text": "Whenever another creature you control dies, you get an experience counter.\nAt the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
+  "gc": false,
+  "first": "C15",
+  "firstDate": "2015-11-13",
+  "printings": 6,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Aristocrats"
+  ]
+ },
+ {
+  "name": "Lathril, Blade of the Elves",
+  "identity": "BG",
+  "mv": 4,
+  "type": "Legendary Creature — Elf Noble",
+  "pt": [
+   "2",
+   "3"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever Lathril deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life.",
+  "gc": false,
+  "first": "KHC",
+  "firstDate": "2021-02-05",
+  "printings": 5,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Tokens"
+  ]
+ },
+ {
+  "name": "Sythis, Harvest's Hand",
+  "identity": "WG",
+  "mv": 2,
+  "type": "Legendary Enchantment Creature — Nymph",
+  "pt": [
+   "1",
+   "2"
+  ],
+  "keywords": [],
+  "text": "Whenever you cast an enchantment spell, you gain 1 life and draw a card.",
+  "gc": false,
+  "first": "PMH2",
+  "firstDate": "2021-05-06",
+  "printings": 5,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Teysa Karlov",
+  "identity": "WB",
+  "mv": 4,
+  "type": "Legendary Creature — Human Advisor",
+  "pt": [
+   "2",
+   "4"
+  ],
+  "keywords": [],
+  "text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nCreature tokens you control have vigilance and lifelink.",
+  "gc": false,
+  "first": "PRNA",
+  "firstDate": "2019-01-25",
+  "printings": 5,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Tatyova, Benthic Druid",
+  "identity": "UG",
+  "mv": 5,
+  "type": "Legendary Creature — Merfolk Druid",
+  "pt": [
+   "3",
+   "3"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "text": "Landfall — Whenever a land you control enters, you gain 1 life and draw a card.",
+  "gc": false,
+  "first": "DOM",
+  "firstDate": "2018-04-27",
+  "printings": 10,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Lands"
+  ]
+ },
+ {
+  "name": "Brago, King Eternal",
+  "identity": "WU",
+  "mv": 4,
+  "type": "Legendary Creature — Spirit Noble",
+  "pt": [
+   "2",
+   "4"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "text": "Flying\nWhenever Brago deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control.",
+  "gc": false,
+  "first": "CNS",
+  "firstDate": "2014-06-06",
+  "printings": 6,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Blink"
+  ]
+ },
+ {
+  "name": "Grand Arbiter Augustin IV",
+  "identity": "WU",
+  "mv": 4,
+  "type": "Legendary Creature — Human Advisor",
+  "pt": [
+   "2",
+   "3"
+  ],
+  "keywords": [],
+  "text": "White spells you cast cost {1} less to cast.\nBlue spells you cast cost {1} less to cast.\nSpells your opponents cast cost {1} more to cast.",
+  "gc": true,
+  "first": "DIS",
+  "firstDate": "2006-05-05",
+  "printings": 6,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Stax"
+  ]
+ },
+ {
+  "name": "Kinnan, Bonder Prodigy",
+  "identity": "UG",
+  "mv": 2,
+  "type": "Legendary Creature — Human Druid",
+  "pt": [
+   "2",
+   "2"
+  ],
+  "keywords": [],
+  "text": "Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+  "gc": false,
+  "first": "IKO",
+  "firstDate": "2020-04-24",
+  "printings": 4,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Yuriko, the Tiger's Shadow",
+  "identity": "UB",
+  "mv": 3,
+  "type": "Legendary Creature — Human Ninja",
+  "pt": [
+   "1",
+   "3"
+  ],
+  "keywords": [
+   "Commander ninjutsu"
+  ],
+  "text": "Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.",
+  "gc": false,
+  "first": "C18",
+  "firstDate": "2018-08-10",
+  "printings": 8,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Prosper, Tome-Bound",
+  "identity": "BR",
+  "mv": 4,
+  "type": "Legendary Creature — Tiefling Warlock",
+  "pt": [
+   "1",
+   "4"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Treasure"
+  ],
+  "text": "Deathtouch\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\nPact Boon — Whenever you play a card from exile, create a Treasure token.",
+  "gc": false,
+  "first": "AFC",
+  "firstDate": "2021-07-23",
+  "printings": 5,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Tokens"
+  ]
+ },
+ {
+  "name": "Wyleth, Soul of Steel",
+  "identity": "WR",
+  "mv": 3,
+  "type": "Legendary Creature — Human Warrior",
+  "pt": [
+   "2",
+   "2"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "text": "Trample\nWhenever Wyleth attacks, draw a card for each Aura and Equipment attached to it.",
+  "gc": false,
+  "first": "CMR",
+  "firstDate": "2020-11-20",
+  "printings": 1,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Thrasios, Triton Hero",
+  "identity": "UG",
+  "mv": 2,
+  "type": "Legendary Creature — Merfolk Wizard",
+  "pt": [
+   "1",
+   "3"
+  ],
+  "keywords": [
+   "Partner",
+   "Scry"
+  ],
+  "text": "{4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)",
+  "gc": false,
+  "first": "C16",
+  "firstDate": "2016-11-11",
+  "printings": 5,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Tymna the Weaver",
+  "identity": "WB",
+  "mv": 3,
+  "type": "Legendary Creature — Human Cleric",
+  "pt": [
+   "2",
+   "2"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Partner"
+  ],
+  "text": "Lifelink\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\nPartner (You can have two commanders if both have partner.)",
+  "gc": false,
+  "first": "C16",
+  "firstDate": "2016-11-11",
+  "printings": 4,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Edgar Markov",
+  "identity": "WBR",
+  "mv": 6,
+  "type": "Legendary Creature — Vampire Knight",
+  "pt": [
+   "4",
+   "4"
+  ],
+  "keywords": [
+   "Eminence",
+   "First strike",
+   "Haste"
+  ],
+  "text": "Eminence — Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.\nFirst strike, haste\nWhenever Edgar attacks, put a +1/+1 counter on each Vampire you control.",
+  "gc": false,
+  "first": "C17",
+  "firstDate": "2017-08-25",
+  "printings": 3,
+  "recent": false,
+  "patterns": [
+   "Vampires",
+   "Legends",
+   "Tokens"
+  ]
+ },
+ {
+  "name": "Isshin, Two Heavens as One",
+  "identity": "WBR",
+  "mv": 3,
+  "type": "Legendary Creature — Human Samurai",
+  "pt": [
+   "3",
+   "4"
+  ],
+  "keywords": [],
+  "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+  "gc": false,
+  "first": "NEO",
+  "firstDate": "2022-02-18",
+  "printings": 5,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Ghave, Guru of Spores",
+  "identity": "WBG",
+  "mv": 5,
+  "type": "Legendary Creature — Fungus Shaman",
+  "pt": [
+   "0",
+   "0"
+  ],
+  "keywords": [],
+  "text": "Ghave enters with five +1/+1 counters on it.\n{1}, Remove a +1/+1 counter from a creature you control: Create a 1/1 green Saproling creature token.\n{1}, Sacrifice a creature: Put a +1/+1 counter on target creature.",
+  "gc": false,
+  "first": "CMD",
+  "firstDate": "2011-06-17",
+  "printings": 6,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Tokens",
+   "Aristocrats"
+  ]
+ },
+ {
+  "name": "Zur the Enchanter",
+  "identity": "WUB",
+  "mv": 4,
+  "type": "Legendary Creature — Human Wizard",
+  "pt": [
+   "1",
+   "4"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "text": "Flying\nWhenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.",
+  "gc": false,
+  "first": "CSP",
+  "firstDate": "2006-07-21",
+  "printings": 8,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Chulane, Teller of Tales",
+  "identity": "WUG",
+  "mv": 5,
+  "type": "Legendary Creature — Human Druid",
+  "pt": [
+   "2",
+   "4"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "text": "Vigilance\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\n{3}, {T}: Return target creature you control to its owner's hand.",
+  "gc": false,
+  "first": "ELD",
+  "firstDate": "2019-10-04",
+  "printings": 3,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Lands"
+  ]
+ },
+ {
+  "name": "Muldrotha, the Gravetide",
+  "identity": "UBG",
+  "mv": 6,
+  "type": "Legendary Creature — Elemental Avatar",
+  "pt": [
+   "6",
+   "6"
+  ],
+  "keywords": [],
+  "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)",
+  "gc": false,
+  "first": "DOM",
+  "firstDate": "2018-04-27",
+  "printings": 9,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Lord Windgrace",
+  "identity": "BRG",
+  "mv": 5,
+  "type": "Legendary Planeswalker — Windgrace",
+  "pt": [
+   null,
+   null
+  ],
+  "keywords": [],
+  "text": "+2: Discard a card, then draw a card. If a land card is discarded this way, draw an additional card.\n−3: Return up to two target land cards from your graveyard to the battlefield.\n−11: Destroy up to six target nonland permanents, then create six 2/2 green Cat Warrior creature tokens with forestwalk.\nLord Windgrace can be your commander.",
+  "gc": false,
+  "first": "C18",
+  "firstDate": "2018-08-10",
+  "printings": 3,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Tokens",
+   "Lands"
+  ]
+ },
+ {
+  "name": "Phelddagrif",
+  "identity": "WUG",
+  "mv": 4,
+  "type": "Legendary Creature — Phelddagrif",
+  "pt": [
+   "4",
+   "4"
+  ],
+  "keywords": [],
+  "text": "{G}: Phelddagrif gains trample until end of turn. Target opponent creates a 1/1 green Hippo creature token.\n{W}: Phelddagrif gains flying until end of turn. Target opponent gains 2 life.\n{U}: Return Phelddagrif to its owner's hand. Target opponent may draw a card.",
+  "gc": false,
+  "first": "ALL",
+  "firstDate": "1996-06-10",
+  "printings": 1,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Tokens",
+   "Group hug"
+  ]
+ },
+ {
+  "name": "Atraxa, Praetors' Voice",
+  "identity": "WUBG",
+  "mv": 4,
+  "type": "Legendary Creature — Phyrexian Angel Horror",
+  "pt": [
+   "4",
+   "4"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying",
+   "Lifelink",
+   "Proliferate",
+   "Vigilance"
+  ],
+  "text": "Flying, vigilance, deathtouch, lifelink\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "gc": false,
+  "first": "C16",
+  "firstDate": "2016-11-11",
+  "printings": 6,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Kenrith, the Returned King",
+  "identity": "WUBRG",
+  "mv": 5,
+  "type": "Legendary Creature — Human Noble",
+  "pt": [
+   "5",
+   "5"
+  ],
+  "keywords": [],
+  "text": "{R}: All creatures gain trample and haste until end of turn.\n{1}{G}: Put a +1/+1 counter on target creature.\n{2}{W}: Target player gains 5 life.\n{3}{U}: Target player draws a card.\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control.",
+  "gc": false,
+  "first": "ELD",
+  "firstDate": "2019-10-04",
+  "printings": 7,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Group hug"
+  ]
+ },
+ {
+  "name": "Najeela, the Blade-Blossom",
+  "identity": "WUBRG",
+  "mv": 3,
+  "type": "Legendary Creature — Human Warrior",
+  "pt": [
+   "3",
+   "2"
+  ],
+  "keywords": [],
+  "text": "Whenever a Warrior attacks, you may have its controller create a 1/1 white Warrior creature token that's tapped and attacking.\n{W}{U}{B}{R}{G}: Untap all attacking creatures. They gain trample, lifelink, and haste until end of turn. After this phase, there is an additional combat phase. Activate only during combat.",
+  "gc": false,
+  "first": "BBD",
+  "firstDate": "2018-06-08",
+  "printings": 5,
+  "recent": false,
+  "patterns": [
+   "Legends",
+   "Tokens"
+  ]
+ },
+ {
+  "name": "Zada, Hedron Grinder",
+  "identity": "R",
+  "mv": 4,
+  "type": "Legendary Creature — Goblin Ally",
+  "pt": [
+   "3",
+   "3"
+  ],
+  "keywords": [],
+  "text": "Whenever you cast an instant or sorcery spell that targets only Zada, copy that spell for each other creature you control that the spell could target. Each copy targets a different one of those creatures.",
+  "gc": false,
+  "first": "BFZ",
+  "firstDate": "2015-10-02",
+  "printings": 8,
+  "recent": false,
+  "patterns": [
+   "Goblins",
+   "Legends"
+  ]
+ },
+ {
+  "name": "Jodah, the Unifier",
+  "identity": "WUBRG",
+  "mv": 5,
+  "type": "Legendary Creature — Human Wizard",
+  "pt": [
+   "5",
+   "5"
+  ],
+  "keywords": [],
+  "text": "Legendary creatures you control get +X/+X, where X is the number of legendary creatures you control.\nWhenever you cast a legendary spell from your hand, exile cards from the top of your library until you exile a legendary nonland card with lesser mana value. You may cast that card without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+  "gc": false,
+  "first": "DMU",
+  "firstDate": "2022-09-09",
+  "printings": 4,
+  "recent": false,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Captain Marvel, Earth's Protector",
+  "identity": "W",
+  "mv": 5,
+  "type": "Legendary Creature — Human Kree Hero",
+  "pt": [
+   "5",
+   "4"
+  ],
+  "keywords": [
+   "Flash",
+   "Flying",
+   "Lifelink",
+   "Power-up"
+  ],
+  "text": "Flash\nFlying, lifelink\nPower-up — {5}{W}{W}: Put a +1/+1 counter and an indestructible counter on Captain Marvel. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)",
+  "gc": false,
+  "first": "MSH",
+  "firstDate": "2026-06-26",
+  "printings": 1,
+  "recent": true,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "Titania, Rugged Rumbler",
+  "identity": "BG",
+  "mv": 3,
+  "type": "Legendary Creature — Human Villain",
+  "pt": [
+   "5",
+   "5"
+  ],
+  "keywords": [
+   "Ward"
+  ],
+  "text": "As an additional cost to cast this spell, discard a card or pay {2}.\nWard—Discard a card or pay {2}. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player discards a card or pays {2}.)",
+  "gc": false,
+  "first": "MSH",
+  "firstDate": "2026-06-26",
+  "printings": 1,
+  "recent": true,
+  "patterns": [
+   "Legends"
+  ]
+ },
+ {
+  "name": "McCoy, Not a Bricklayer",
+  "identity": "WG",
+  "mv": 5,
+  "type": "Legendary Creature — Human Doctor",
+  "pt": [
+   "0",
+   "4"
+  ],
+  "keywords": [],
+  "text": "Whenever McCoy or another Doctor you control enters, put a +1/+1 counter on each creature you control.\nCreatures you control with counters on them have lifelink.",
+  "gc": false,
+  "first": "TRC",
+  "firstDate": "2026-11-13",
+  "printings": 1,
+  "recent": true,
+  "patterns": [
+   "Legends"
+  ]
+ }
+]

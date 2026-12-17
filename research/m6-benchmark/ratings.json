@@ -1,0 +1,622 @@
+[
+ {
+  "name": "Krenko, Mob Boss",
+  "resilience": "Low",
+  "resilience_why": "No protection; 3/3",
+  "floor": "Without haste it makes its first tokens a turn after landing: one Goblin, then two.",
+  "ceiling": "With lords and haste, one activation doubles a wide Goblin board in a single turn.",
+  "strategies": [
+   {
+    "strategy": "Goblins",
+    "dependence": "Low",
+    "dependence_why": "A deep Goblin pool, lords and damage engines work without it; it supplies the explosive turn",
+    "support": "High",
+    "support_why": "Anchor; hundreds of Goblins in red",
+    "count": 388
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Talrand, Sky Summoner",
+  "resilience": "Low",
+  "resilience_why": "No protection; 2/2",
+  "floor": "A 2/2 that makes a 2/2 flyer for each instant or sorcery.",
+  "ceiling": "Cheap cantrips and copies turn into a flock of Drakes in one turn.",
+  "strategies": [
+   {
+    "strategy": "Spellslinger",
+    "dependence": "Medium",
+    "dependence_why": "Mono-blue spells are useful alone, but Talrand is the deck's main way to turn them into a board",
+    "support": "Medium",
+    "support_why": "Plenty of instants and sorceries in blue; few other payoffs in mono-blue",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Urza, Lord High Artificer",
+  "resilience": "Low",
+  "resilience_why": "No protection; 1/4",
+  "floor": "Makes a Construct and turns every artifact into blue mana.",
+  "ceiling": "Floods the board with artifact mana and casts free cards with its {5} ability every turn.",
+  "strategies": [
+   {
+    "strategy": "Artifacts",
+    "dependence": "Low",
+    "dependence_why": "Artifact decks run well without it; it adds mana and a free-card outlet",
+    "support": "High",
+    "support_why": "Deep pool of colorless and blue artifact support",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Light-Paws, Emperor's Voice",
+  "resilience": "Low",
+  "resilience_why": "No protection; 2/2 (Auras can protect it, but that's the deck)",
+  "floor": "A 2/2 for 2 that fetches a cheaper Aura onto itself each time you cast one.",
+  "ceiling": "Each Aura cast assembles a protected, huge threat by chaining Aura tutors.",
+  "strategies": [
+   {
+    "strategy": "Auras (voltron)",
+    "dependence": "High",
+    "dependence_why": "The plan is Light-Paws herself wearing the Auras; without it the Auras need another body and lose the tutoring",
+    "support": "Medium",
+    "support_why": "White has a solid Aura package but few protection-granting Auras",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "K'rrik, Son of Yawgmoth",
+  "resilience": "Low",
+  "resilience_why": "No protection; 2/2 lifelink",
+  "floor": "Often cast for about 4 mana plus life; grows with each black spell.",
+  "ceiling": "Paying life for every black pip lets you cast most of a hand in one turn and recoup it with lifelink.",
+  "strategies": [
+   {
+    "strategy": "Mono-black spells (life as mana)",
+    "dependence": "Medium",
+    "dependence_why": "Black spells work alone; K'rrik is the main way to turn life into extra casts",
+    "support": "High",
+    "support_why": "Mono-black is deep in cheap interaction, draw and payoffs",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Wilson, Refined Grizzly + Raised by Giants",
+  "resilience": "High",
+  "resilience_why": "Two types: ward {2} and, with the Background, toughness 10",
+  "floor": "Wilson alone is a 2/2 ward trampler for 2; with the Background, a 10/10.",
+  "ceiling": "A 10/10 reach, vigilance, trample commander with ward, threatening lethal commander damage in three hits.",
+  "strategies": [
+   {
+    "strategy": "Voltron",
+    "dependence": "High",
+    "dependence_why": "The commander pair is the plan",
+    "support": "Medium",
+    "support_why": "Green voltron has evasion and pump but limited protection",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Kozilek, the Great Distortion",
+  "resilience": "High",
+  "resilience_why": "Two types: toughness 12 and it counters spells, including removal, by discarding",
+  "floor": "Refills your hand to seven when cast.",
+  "ceiling": "A 12/12 menace that counters each spell it can match by discarding.",
+  "strategies": [
+   {
+    "strategy": "Colorless big mana",
+    "dependence": "Medium",
+    "dependence_why": "A ramp deck finds other payoffs; Kozilek is its biggest one",
+    "support": "Medium",
+    "support_why": "Colorless ramp and Eldrazi are a narrow pool",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Meren of Clan Nel Toth",
+  "resilience": "Low",
+  "resilience_why": "No protection; 3/4",
+  "floor": "Returns a creature card to hand each end step once creatures have died.",
+  "ceiling": "Returns a creature to the battlefield every turn, reusing enter and death effects.",
+  "strategies": [
+   {
+    "strategy": "Aristocrats and recursion",
+    "dependence": "Medium",
+    "dependence_why": "Sacrifice and recursion cards function alone; Meren is the deck's repeating recursion engine",
+    "support": "High",
+    "support_why": "Golgari is the deepest sacrifice and graveyard pair",
+    "count": 621
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Lathril, Blade of the Elves",
+  "resilience": "Low",
+  "resilience_why": "No protection; menace is evasion",
+  "floor": "Makes Elf tokens when it connects.",
+  "ceiling": "Tapping ten Elves drains each opponent for 10.",
+  "strategies": [
+   {
+    "strategy": "Elves",
+    "dependence": "Low",
+    "dependence_why": "Elf decks are self-sufficient in Golgari",
+    "support": "High",
+    "support_why": "Hundreds of Elves in green and black",
+    "count": 505
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Sythis, Harvest's Hand",
+  "resilience": "Low",
+  "resilience_why": "No protection; 1/2",
+  "floor": "A 2-mana engine that draws and gains 1 per enchantment cast.",
+  "ceiling": "Draws a card per enchantment, chaining through the whole hand.",
+  "strategies": [
+   {
+    "strategy": "Enchantress",
+    "dependence": "Low",
+    "dependence_why": "Many other enchantress draw engines exist in green and white",
+    "support": "High",
+    "support_why": "Selesnya has the deepest enchantment support",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Teysa Karlov",
+  "resilience": "Low",
+  "resilience_why": "No protection; 2/4",
+  "floor": "Gives creature tokens vigilance and lifelink.",
+  "ceiling": "Doubles every death trigger, so each sacrifice drains twice.",
+  "strategies": [
+   {
+    "strategy": "Aristocrats",
+    "dependence": "Low",
+    "dependence_why": "Death-trigger cards work without it; Teysa doubles them",
+    "support": "High",
+    "support_why": "Orzhov sacrifice and drain cards are plentiful",
+    "count": 594
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Tatyova, Benthic Druid",
+  "resilience": "Low",
+  "resilience_why": "No protection; 3/3",
+  "floor": "Draws a card and gains 1 life for each land.",
+  "ceiling": "Extra land drops become a stream of cards.",
+  "strategies": [
+   {
+    "strategy": "Lands",
+    "dependence": "Low",
+    "dependence_why": "Anchor",
+    "support": "High",
+    "support_why": "Simic ramp and landfall are deep",
+    "count": 452
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Brago, King Eternal",
+  "resilience": "Low",
+  "resilience_why": "No protection; flying is evasion; toughness 4",
+  "floor": "A 2/4 flyer that blinks your permanents when it connects.",
+  "ceiling": "Every combat resets every enter-the-battlefield effect, mana rock and lock piece.",
+  "strategies": [
+   {
+    "strategy": "Blink",
+    "dependence": "Low",
+    "dependence_why": "Many other blink effects and good ETB creatures in Azorius",
+    "support": "High",
+    "support_why": "Azorius has the most blink effects",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Grand Arbiter Augustin IV",
+  "resilience": "Medium",
+  "resilience_why": "One type: taxes opponents' spells, removal included",
+  "floor": "Saves 1 on each of your white or blue spells and taxes every opponent from the turn it lands.",
+  "ceiling": "With cheap spells and free untap effects it nets several mana a turn while slowing the table.",
+  "strategies": [
+   {
+    "strategy": "Stax",
+    "dependence": "Medium",
+    "dependence_why": "Other tax pieces exist, but without its discount your own taxes hit you too (owner rated Low in round 2)",
+    "support": "High",
+    "support_why": "Azorius is the best stax pair",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Kinnan, Bonder Prodigy",
+  "resilience": "Low",
+  "resilience_why": "No protection; 2/2",
+  "floor": "Adds an extra mana each time you tap a nonland permanent for mana.",
+  "ceiling": "With an untapping rock such as Basalt Monolith, infinite mana, then creatures off the top with its ability.",
+  "strategies": [
+   {
+    "strategy": "Mana rocks and dorks",
+    "dependence": "Low",
+    "dependence_why": "A mana-rock deck functions without it; Kinnan multiplies it and enables the combos",
+    "support": "High",
+    "support_why": "Simic dorks plus colorless rocks",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Yuriko, the Tiger's Shadow",
+  "resilience": "Medium",
+  "resilience_why": "One type: commander ninjutsu puts it into play from the command zone without casting, so no tax and no counterspells",
+  "floor": "Swaps in for any unblocked attacker for 2 mana.",
+  "ceiling": "Each Ninja hit draws a card and drains each opponent by that card's mana value.",
+  "strategies": [
+   {
+    "strategy": "Ninjas",
+    "dependence": "Medium",
+    "dependence_why": "Ninja decks need evasive attackers and work without it, but Yuriko is their card and damage engine",
+    "support": "Medium",
+    "support_why": "About 60 Ninjas in Dimir; the rest of the deck is evasive creatures and high-cost cards",
+    "count": 63
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Prosper, Tome-Bound",
+  "resilience": "Low",
+  "resilience_why": "No protection; deathtouch only deters attacks",
+  "floor": "Exiles a card to play each end step and makes Treasure when you play from exile.",
+  "ceiling": "Plays several exiled cards a turn, fuelled by its own Treasure.",
+  "strategies": [
+   {
+    "strategy": "Exile and impulse draw",
+    "dependence": "Medium",
+    "dependence_why": "Exile-play cards work without it, but Prosper is the main repeating source",
+    "support": "Medium",
+    "support_why": "Rakdos has a growing but moderate pool of exile-play payoffs",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Wyleth, Soul of Steel",
+  "resilience": "Low",
+  "resilience_why": "No protection; trample is evasion",
+  "floor": "Draws a card per Aura or Equipment when it attacks.",
+  "ceiling": "Suited up, it draws a handful per attack while hitting hard.",
+  "strategies": [
+   {
+    "strategy": "Equipment and Auras (voltron)",
+    "dependence": "High",
+    "dependence_why": "Wyleth is the body the deck builds around",
+    "support": "Medium",
+    "support_why": "Boros equipment is solid; protection is limited",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Thrasios, Triton Hero + Tymna the Weaver",
+  "resilience": "Low",
+  "resilience_why": "No protection on either",
+  "floor": "Two cheap creatures: a mana sink that draws, and combat card draw.",
+  "ceiling": "Turns spare mana into cards every turn and draws up to three after combat.",
+  "strategies": [
+   {
+    "strategy": "Four-color value",
+    "dependence": "Low",
+    "dependence_why": "Both are card-advantage add-ons to a deck of good cards",
+    "support": "High",
+    "support_why": "Four colors give the widest card pool",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Edgar Markov",
+  "resilience": "High",
+  "resilience_why": "Eminence works from the command zone",
+  "floor": "Makes a 1/1 Vampire for every Vampire spell even if never cast.",
+  "ceiling": "Cast and attacking, it adds a +1/+1 counter to every Vampire each combat.",
+  "strategies": [
+   {
+    "strategy": "Vampires",
+    "dependence": "Low",
+    "dependence_why": "Hundreds of Mardu Vampires, lords and anthems",
+    "support": "High",
+    "support_why": "About 400 Vampires in Mardu",
+    "count": 403
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Isshin, Two Heavens as One",
+  "resilience": "Low",
+  "resilience_why": "No protection; 3/4",
+  "floor": "No effect on its own: it needs attack triggers to double.",
+  "ceiling": "Doubles every attack trigger, so each combat counts twice.",
+  "strategies": [
+   {
+    "strategy": "Attack triggers",
+    "dependence": "Low",
+    "dependence_why": "Attack-trigger cards work without it; Isshin doubles them",
+    "support": "High",
+    "support_why": "Mardu has many attack-trigger creatures and enchantments",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Ghave, Guru of Spores",
+  "resilience": "Medium",
+  "resilience_why": "One type: enters as a 5/5",
+  "floor": "A 5/5 that turns its counters into Saprolings.",
+  "ceiling": "With a sacrifice outlet or counter doubler, infinite tokens or counters.",
+  "strategies": [
+   {
+    "strategy": "Counters and tokens",
+    "dependence": "Medium",
+    "dependence_why": "The counters-and-tokens deck works without it; Ghave is its converter and combo piece",
+    "support": "High",
+    "support_why": "Abzan is the deepest counters and tokens shard",
+    "count": 732
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Zur the Enchanter",
+  "resilience": "Low",
+  "resilience_why": "No protection; flying is evasion",
+  "floor": "A 1/4 flyer that fetches an enchantment of mana value 3 or less each attack.",
+  "ceiling": "Fetches a lock or protection piece every turn.",
+  "strategies": [
+   {
+    "strategy": "Enchantments",
+    "dependence": "Medium",
+    "dependence_why": "The enchantments work alone; Zur is the tutor that makes the deck consistent",
+    "support": "High",
+    "support_why": "Esper has deep enchantment control and protection",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Chulane, Teller of Tales",
+  "resilience": "Medium",
+  "resilience_why": "One type: it can return itself to hand",
+  "floor": "Draws a card and drops a land for each creature spell.",
+  "ceiling": "Chains cheap creatures and rebuys enter-the-battlefield creatures for a card each time.",
+  "strategies": [
+   {
+    "strategy": "Creature value (ETB)",
+    "dependence": "Low",
+    "dependence_why": "Bant creature value decks work without it",
+    "support": "High",
+    "support_why": "Bant has a deep ETB creature pool",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Muldrotha, the Gravetide",
+  "resilience": "Medium",
+  "resilience_why": "One type: toughness 6",
+  "floor": "A 6/6 that lets you replay a land and a permanent of each type from the graveyard each turn.",
+  "ceiling": "Replays a permanent of each type every turn, turning the graveyard into a second hand.",
+  "strategies": [
+   {
+    "strategy": "Graveyard self-mill",
+    "dependence": "Medium",
+    "dependence_why": "Sultai has other recursion, but Muldrotha is the main repeating engine",
+    "support": "High",
+    "support_why": "Sultai is the deepest graveyard shard",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Lord Windgrace",
+  "resilience": "Low",
+  "resilience_why": "No protection; a planeswalker with no defenses",
+  "floor": "Loots, drawing extra when it discards a land.",
+  "ceiling": "Returns two lands each turn and can wipe six permanents with its ultimate.",
+  "strategies": [
+   {
+    "strategy": "Lands",
+    "dependence": "Low",
+    "dependence_why": "Jund lands decks run on fetch lands and land recursion without it",
+    "support": "High",
+    "support_why": "Jund has strong land recursion",
+    "count": 494
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Phelddagrif",
+  "resilience": "Medium",
+  "resilience_why": "One type: returns itself to hand",
+  "floor": "A 4/4 for 4 that dodges removal by returning to hand.",
+  "ceiling": "An evasive, protected attacker whose gifts steer the table.",
+  "strategies": [
+   {
+    "strategy": "Group hug",
+    "dependence": "Medium",
+    "dependence_why": "Anchor",
+    "support": "Medium",
+    "support_why": "Bant has gifting cards, but fewer combat-politics tools",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Atraxa, Praetors' Voice",
+  "resilience": "Low",
+  "resilience_why": "No protection; flying and lifelink aren't protection",
+  "floor": "A 4/4 flyer with deathtouch, lifelink and vigilance.",
+  "ceiling": "Proliferates every end step, growing counters, planeswalkers and poison.",
+  "strategies": [
+   {
+    "strategy": "Counters",
+    "dependence": "Low",
+    "dependence_why": "Counters decks have many other proliferate and counter cards",
+    "support": "High",
+    "support_why": "Four colors of counter support",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Kenrith, the Returned King",
+  "resilience": "Medium",
+  "resilience_why": "One type: toughness 5",
+  "floor": "A 5/5 for 5 with five mana-sink abilities.",
+  "ceiling": "Uses its abilities to reanimate, draw, pump and haste the team as needed.",
+  "strategies": [
+   {
+    "strategy": "Five-color value and politics",
+    "dependence": "Low",
+    "dependence_why": "The deck is good cards in five colors; Kenrith is a flexible mana sink",
+    "support": "High",
+    "support_why": "Five colors",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Najeela, the Blade-Blossom",
+  "resilience": "Low",
+  "resilience_why": "No protection; 3/2",
+  "floor": "Each attacking Warrior makes a tapped, attacking Warrior token.",
+  "ceiling": "With five colors of mana, extra combats every turn, and infinite combats with untap effects.",
+  "strategies": [
+   {
+    "strategy": "Warriors",
+    "dependence": "Medium",
+    "dependence_why": "Warrior typal works as aggro without it, but the token engine and extra combats are Najeela's",
+    "support": "Medium",
+    "support_why": "Many Warriors across five colors, few Warrior payoffs",
+    "count": 1287
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Zada, Hedron Grinder",
+  "resilience": "Low",
+  "resilience_why": "No protection; 3/3",
+  "floor": "With no spells to copy, it's a 3/3 for 4.",
+  "ceiling": "A wide board plus a few cantrip pump spells draws a full hand and wins in one combat.",
+  "strategies": [
+   {
+    "strategy": "Targeted spells",
+    "dependence": "High",
+    "dependence_why": "Anchor",
+    "support": "Medium",
+    "support_why": "Many cheap red spells can target it, but most are weak alone",
+    "count": null
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Jodah, the Unifier",
+  "resilience": "Medium",
+  "resilience_why": "One type: toughness 5 (6 with its own buff)",
+  "floor": "A 6/6 for five that pumps your other legends.",
+  "ceiling": "Each legendary spell from hand brings a free cheaper legend, growing the board and the anthem.",
+  "strategies": [
+   {
+    "strategy": "Legends",
+    "dependence": "Medium",
+    "dependence_why": "Revised from High after round 2: the plan works on good legends; Jodah supplies the explosion",
+    "support": "High",
+    "support_why": "Thousands of legendary cards in five colors; mana is the constraint",
+    "count": 4569
+   }
+  ],
+  "recent": false
+ },
+ {
+  "name": "Captain Marvel, Earth's Protector",
+  "resilience": "Medium",
+  "resilience_why": "One type: power-up gives it an indestructible counter",
+  "floor": "A 5/4 flash flyer with lifelink.",
+  "ceiling": "With 7 more mana, an indestructible 6/5 flying lifelinker.",
+  "strategies": [],
+  "recent": true
+ },
+ {
+  "name": "Titania, Rugged Rumbler",
+  "resilience": "High",
+  "resilience_why": "Two types: ward (discard or pay 2) and toughness 5",
+  "floor": "A 5/5 ward body for 3 plus a discard or 2 mana.",
+  "ceiling": "The same: its text offers no growth or engine.",
+  "strategies": [],
+  "recent": true
+ },
+ {
+  "name": "McCoy, Not a Bricklayer",
+  "resilience": "Medium",
+  "resilience_why": "One type: toughness 5 after its own trigger puts a counter on it",
+  "floor": "Puts a +1/+1 counter on each creature and gives countered creatures lifelink.",
+  "ceiling": "Each Doctor entering pumps the whole team, which all gains lifelink.",
+  "strategies": [
+   {
+    "strategy": "+1/+1 counters",
+    "dependence": "Low",
+    "dependence_why": "Selesnya counters decks work without it",
+    "support": "High",
+    "support_why": "Selesnya is deep in counters",
+    "count": null
+   },
+   {
+    "strategy": "Doctors",
+    "dependence": "High",
+    "dependence_why": "Its Doctor clause is the reason to play Doctors",
+    "support": "Low",
+    "support_why": "Only 24 Doctors in Selesnya (61 counting changelings)",
+    "count": 24
+   }
+  ],
+  "recent": true
+ }
+]
