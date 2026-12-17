@@ -82,8 +82,8 @@
     "strategy": "Mono-black spells (life as mana)",
     "dependence": "Medium",
     "dependence_why": "Black spells work alone; K'rrik is the main way to turn life into extra casts",
-    "support": "High",
-    "support_why": "Mono-black is deep in cheap interaction, draw and payoffs",
+    "support": "Medium",
+    "support_why": "Mono-black has good spells, but a life-as-mana strategy is not among the deepest (anchors tightened, D-M6-26)",
     "count": null
    }
   ],
@@ -370,8 +370,8 @@
     "strategy": "Attack triggers",
     "dependence": "Low",
     "dependence_why": "Attack-trigger cards work without it; Isshin doubles them",
-    "support": "High",
-    "support_why": "Mardu has many attack-trigger creatures and enchantments",
+    "support": "Medium",
+    "support_why": "A solid Mardu pool, but not among the deepest strategies (D-M6-26)",
     "count": null
    }
   ],
@@ -406,8 +406,8 @@
     "strategy": "Enchantments",
     "dependence": "Medium",
     "dependence_why": "The enchantments work alone; Zur is the tutor that makes the deck consistent",
-    "support": "High",
-    "support_why": "Esper has deep enchantment control and protection",
+    "support": "Medium",
+    "support_why": "Esper enchantments are solid but shallower than Selesnya's (D-M6-26)",
     "count": null
    }
   ],
@@ -424,8 +424,8 @@
     "strategy": "Creature value (ETB)",
     "dependence": "Low",
     "dependence_why": "Bant creature value decks work without it",
-    "support": "High",
-    "support_why": "Bant has a deep ETB creature pool",
+    "support": "Medium",
+    "support_why": "A good Bant creature pool, but creature value isn't a top-tier strategy on its own (D-M6-26)",
     "count": null
    }
   ],
@@ -452,7 +452,7 @@
  {
   "name": "Lord Windgrace",
   "resilience": "Low",
-  "resilience_why": "No protection; a planeswalker with no defenses",
+  "resilience_why": "Planeswalker: starts Low (D-M6-29d); no early self-protection, as its removal is the ultimate",
   "floor": "Loots, drawing extra when it discards a land.",
   "ceiling": "Returns two lands each turn and can wipe six permanents with its ultimate.",
   "strategies": [
@@ -460,8 +460,8 @@
     "strategy": "Lands",
     "dependence": "Low",
     "dependence_why": "Jund lands decks run on fetch lands and land recursion without it",
-    "support": "High",
-    "support_why": "Jund has strong land recursion",
+    "support": "Medium",
+    "support_why": "Solid land recursion, but shallower than Simic landfall (D-M6-26)",
     "count": 494
    }
   ],
@@ -577,11 +577,20 @@
  },
  {
   "name": "Captain Marvel, Earth's Protector",
-  "resilience": "Medium",
-  "resilience_why": "One type: power-up gives it an indestructible counter",
+  "resilience": "Low",
+  "resilience_why": "Its only protection, indestructible via power-up, needs 7 more mana, so it adds little (D-M6-29c)",
   "floor": "A 5/4 flash flyer with lifelink.",
   "ceiling": "With 7 more mana, an indestructible 6/5 flying lifelinker.",
-  "strategies": [],
+  "strategies": [
+   {
+    "strategy": "Good-stuff / no specific strategy",
+    "dependence": "—",
+    "dependence_why": "D-M6-28",
+    "support": "—",
+    "support_why": "",
+    "count": null
+   }
+  ],
   "recent": true
  },
  {
@@ -590,7 +599,16 @@
   "resilience_why": "Two types: ward (discard or pay 2) and toughness 5",
   "floor": "A 5/5 ward body for 3 plus a discard or 2 mana.",
   "ceiling": "The same: its text offers no growth or engine.",
-  "strategies": [],
+  "strategies": [
+   {
+    "strategy": "Good-stuff / no specific strategy",
+    "dependence": "—",
+    "dependence_why": "D-M6-28",
+    "support": "—",
+    "support_why": "",
+    "count": null
+   }
+  ],
   "recent": true
  },
  {

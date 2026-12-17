@@ -26,7 +26,7 @@ c("Light-Paws, Emperor's Voice","Low","No protection; 2/2 (Auras can protect it,
 c("K'rrik, Son of Yawgmoth","Low","No protection; 2/2 lifelink",
   "Often cast for about 4 mana plus life; grows with each black spell.",
   "Paying life for every black pip lets you cast most of a hand in one turn and recoup it with lifelink.",
-  [s("Mono-black spells (life as mana)","Medium","Black spells work alone; K'rrik is the main way to turn life into extra casts","High","Mono-black is deep in cheap interaction, draw and payoffs")])
+  [s("Mono-black spells (life as mana)","Medium","Black spells work alone; K'rrik is the main way to turn life into extra casts","Medium","Mono-black has good spells, but a life-as-mana strategy is not among the deepest (anchors tightened, D-M6-26)")])
 c("Wilson, Refined Grizzly + Raised by Giants","High","Two types: ward {2} and, with the Background, toughness 10",
   "Wilson alone is a 2/2 ward trampler for 2; with the Background, a 10/10.",
   "A 10/10 reach, vigilance, trample commander with ward, threatening lethal commander damage in three hits.",
@@ -90,7 +90,7 @@ c("Edgar Markov","High","Eminence works from the command zone",
 c("Isshin, Two Heavens as One","Low","No protection; 3/4",
   "No effect on its own: it needs attack triggers to double.",
   "Doubles every attack trigger, so each combat counts twice.",
-  [s("Attack triggers","Low","Attack-trigger cards work without it; Isshin doubles them","High","Mardu has many attack-trigger creatures and enchantments")])
+  [s("Attack triggers","Low","Attack-trigger cards work without it; Isshin doubles them","Medium","A solid Mardu pool, but not among the deepest strategies (D-M6-26)")])
 c("Ghave, Guru of Spores","Medium","One type: enters as a 5/5",
   "A 5/5 that turns its counters into Saprolings.",
   "With a sacrifice outlet or counter doubler, infinite tokens or counters.",
@@ -98,19 +98,19 @@ c("Ghave, Guru of Spores","Medium","One type: enters as a 5/5",
 c("Zur the Enchanter","Low","No protection; flying is evasion",
   "A 1/4 flyer that fetches an enchantment of mana value 3 or less each attack.",
   "Fetches a lock or protection piece every turn.",
-  [s("Enchantments","Medium","The enchantments work alone; Zur is the tutor that makes the deck consistent","High","Esper has deep enchantment control and protection")])
+  [s("Enchantments","Medium","The enchantments work alone; Zur is the tutor that makes the deck consistent","Medium","Esper enchantments are solid but shallower than Selesnya's (D-M6-26)")])
 c("Chulane, Teller of Tales","Medium","One type: it can return itself to hand",
   "Draws a card and drops a land for each creature spell.",
   "Chains cheap creatures and rebuys enter-the-battlefield creatures for a card each time.",
-  [s("Creature value (ETB)","Low","Bant creature value decks work without it","High","Bant has a deep ETB creature pool")])
+  [s("Creature value (ETB)","Low","Bant creature value decks work without it","Medium","A good Bant creature pool, but creature value isn't a top-tier strategy on its own (D-M6-26)")])
 c("Muldrotha, the Gravetide","Medium","One type: toughness 6",
   "A 6/6 that lets you replay a land and a permanent of each type from the graveyard each turn.",
   "Replays a permanent of each type every turn, turning the graveyard into a second hand.",
   [s("Graveyard self-mill","Medium","Sultai has other recursion, but Muldrotha is the main repeating engine","High","Sultai is the deepest graveyard shard")])
-c("Lord Windgrace","Low","No protection; a planeswalker with no defenses",
+c("Lord Windgrace","Low","Planeswalker: starts Low (D-M6-29d); no early self-protection, as its removal is the ultimate",
   "Loots, drawing extra when it discards a land.",
   "Returns two lands each turn and can wipe six permanents with its ultimate.",
-  [s("Lands","Low","Jund lands decks run on fetch lands and land recursion without it","High","Jund has strong land recursion",494)])
+  [s("Lands","Low","Jund lands decks run on fetch lands and land recursion without it","Medium","Solid land recursion, but shallower than Simic landfall (D-M6-26)",494)])
 c("Phelddagrif","Medium","One type: returns itself to hand",
   "A 4/4 for 4 that dodges removal by returning to hand.",
   "An evasive, protected attacker whose gifts steer the table.",
@@ -135,14 +135,14 @@ c("Jodah, the Unifier","Medium","One type: toughness 5 (6 with its own buff)",
   "A 6/6 for five that pumps your other legends.",
   "Each legendary spell from hand brings a free cheaper legend, growing the board and the anthem.",
   [s("Legends","Medium","Revised from High after round 2: the plan works on good legends; Jodah supplies the explosion","High","Thousands of legendary cards in five colors; mana is the constraint",4569)])
-c("Captain Marvel, Earth's Protector","Medium","One type: power-up gives it an indestructible counter",
+c("Captain Marvel, Earth's Protector","Low","Its only protection, indestructible via power-up, needs 7 more mana, so it adds little (D-M6-29c)",
   "A 5/4 flash flyer with lifelink.",
   "With 7 more mana, an indestructible 6/5 flying lifelinker.",
-  [], recent=True)
+  [s("Good-stuff / no specific strategy","—","D-M6-28","—","")], recent=True)
 c("Titania, Rugged Rumbler","High","Two types: ward (discard or pay 2) and toughness 5",
   "A 5/5 ward body for 3 plus a discard or 2 mana.",
   "The same: its text offers no growth or engine.",
-  [], recent=True)
+  [s("Good-stuff / no specific strategy","—","D-M6-28","—","")], recent=True)
 c("McCoy, Not a Bricklayer","Medium","One type: toughness 5 after its own trigger puts a counter on it",
   "Puts a +1/+1 counter on each creature and gives countered creatures lifelink.",
   "Each Doctor entering pumps the whole team, which all gains lifelink.",

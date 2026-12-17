@@ -222,3 +222,11 @@ Report: "M6 data audit (phase 6.1)" (Claude Docs, https://claude.ai/artifact/SGu
 ## M6 benchmark under framework v0.3 (17 Dec 2026)
 
 Report: "M6 benchmark: 35 commanders under framework v0.3" (Claude Docs, https://claude.ai/artifact/TkFSMqzQ7rQL88jB1Xn2sA); data and ratings in research/m6-benchmark. 35 commanders (original 30-entry list + Zada and Jodah + three random 2026 commanders). Removal resilience spread 21/10/4 (Low/Medium/High) and commander dependence 16/13/5; strategy support bunched at High (23 of 34) and partly overlaps dependence. Awaiting owner decisions on: tightening strategy-support anchors; narrowing dependence to the commander's own text; a "no specific strategy" label; four removal-resilience edge cases (self-buffed toughness, commander ninjutsu, mana-costed protection, planeswalker commanders). Owner spot-check of six commanders pending.
+
+### Owner decisions on the benchmark findings (17 Dec 2026)
+
+- **D-M6-26 (approved): strategy support anchors tightened.** High now means among the deepest strategies in Commander; solid but not top-tier support is Medium.
+- **D-M6-27 (approved): commander dependence narrowed** to how much of the strategy's plan runs through the commander's own text; card-pool depth belongs to strategy support.
+- **D-M6-28 (approved for now): commanders whose text rewards no strategy get a "Good-stuff / no specific strategy" label.** Detail to grow with development and user feedback.
+- **D-M6-29 (approved): removal-resilience edge cases.** (a) Toughness the commander gives itself counts. (b) Commander ninjutsu counts as a protection type (avoids commander tax and counterspells). (c) Protection that costs extra mana counts in proportion to its requirement; an expensive one (e.g. 7 mana) adds little and does not raise a level on its own. (d) Planeswalker commanders start Low (they're attacked in four-player games) and rise only for self-protection such as token creation or built-in removal usable early.
+- Owner guidance: these features don't need to be perfect now; they will change with development and user feedback.
