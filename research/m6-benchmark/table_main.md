@@ -21,7 +21,7 @@
 | Thrasios, Triton Hero + Tymna the Weaver | WUBG | Low | Four-color value | Low | High |  |
 | Edgar Markov | WBR | High | Vampires | Low | High | 403 |
 | Isshin, Two Heavens as One | WBR | Low | Attack triggers | Low | High |  |
-| Ghave, Guru of Spores | WBG | Medium | Counters and tokens | Medium | High | 732 |
+| Ghave, Guru of Spores | WBG | Medium | Counters and tokens | Medium | High |  |
 | Zur the Enchanter | WUB | Low | Enchantments | Medium | High |  |
 | Chulane, Teller of Tales | WUG | Medium | Creature value (ETB) | Low | High |  |
 | Muldrotha, the Gravetide | UBG | Medium | Graveyard self-mill | Medium | High |  |

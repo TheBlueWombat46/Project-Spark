@@ -94,7 +94,7 @@ c("Isshin, Two Heavens as One","Low","No protection; 3/4",
 c("Ghave, Guru of Spores","Medium","One type: enters as a 5/5",
   "A 5/5 that turns its counters into Saprolings.",
   "With a sacrifice outlet or counter doubler, infinite tokens or counters.",
-  [s("Counters and tokens","Medium","The counters-and-tokens deck works without it; Ghave is its converter and combo piece","High","Abzan is the deepest counters and tokens shard",732)])
+  [s("Counters and tokens","Medium","The counters-and-tokens deck works without it; Ghave is its converter and combo piece","High","Abzan is the deepest counters and tokens shard")])
 c("Zur the Enchanter","Low","No protection; flying is evasion",
   "A 1/4 flyer that fetches an enchantment of mana value 3 or less each attack.",
   "Fetches a lock or protection piece every turn.",
