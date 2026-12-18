@@ -73,12 +73,18 @@ def resilience(faces: list, type_line_types: list[str]) -> dict:
     if _EMINENCE.search(t):
         return {'level': 'High', 'reason': 'Works from the command zone (eminence-like)', 'needsPerson': False}
 
-    kw = [ln for ln in t.split('\n') if _KW_LINE.search(ln)] + [m.group(1) for m in _GROUP_HAS.finditer(t)]
-    self_kw = _protection_lines(t, _SELF_HAS)
-    kw_cheap = [ln for ln, mana in self_kw if mana < COSTLY_MANA]
-    costly += [ln for ln, mana in self_kw if mana >= COSTLY_MANA]
-    if kw or kw_cheap:
-        found.append('protective keyword')
+    # Each different protective keyword is its own protection type (owner, 18 Dec 2026).
+    kws = set()
+    for ln in t.split('\n'):
+        if _KW_LINE.search(ln):
+            kws.update(re.findall(KEYWORDS, ln.split('—')[0]))
+    kws.update(m.group(1) for m in _GROUP_HAS.finditer(t))
+    for ln, mana in _protection_lines(t, _SELF_HAS):
+        if mana < COSTLY_MANA:
+            kws.update(re.findall(KEYWORDS, ln))
+        else:
+            costly.append(ln)
+    found += [{'protection from': 'protection'}.get(k, k) for k in sorted(kws)]
 
     is_pw = 'Planeswalker' in type_line_types and 'Creature' not in type_line_types
     tough = face[6]

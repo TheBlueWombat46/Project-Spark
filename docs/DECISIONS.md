@@ -253,3 +253,9 @@ Still open: Krenko and Zada re-runs (around 23 Dec).
   - Assumptions to confirm: activated protection costing **4+ mana** doesn't count on its own (D-M6-29c); two protective keywords are **one** protection type (as written in v0.3).
   - Suggested strategies only from audited patterns (typal, legends, creature tokens, aristocrats, lands, blink). Fresh samples: about 24 of 25 suggestions right. 1,088 of 3,762 commanders get a suggestion; the rest show none.
   - **Held for owner decision (deviation from D-M7-02 as written):** the "Good-stuff" label is *not* suggested automatically when no pattern matches. In the benchmark, only 2 of the 17 commanders with no match are Good-stuff; the rest reward strategies the audited patterns don't detect (spellslinger, counters, voltron…). Proposed: Good-stuff only from curation.
+
+### Owner decisions on 7.2 (18 Dec 2026)
+
+- **D-M7-07 (approved):** "Good-stuff / no specific strategy" comes from curation only. A commander matching no audited pattern shows no suggested strategies ("not yet evaluated"). Amends D-M7-02.
+- **D-M7-08 (approved):** activated protection costing 4 or more mana doesn't count as a protection type on its own; such commanders go to a person.
+- **D-M7-09 (approved):** each different protective keyword (hexproof, shroud, ward, indestructible, protection) counts as its own protection type, so two reach High. Amends v0.3 resilience rule.

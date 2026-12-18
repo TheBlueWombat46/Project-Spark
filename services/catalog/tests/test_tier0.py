@@ -25,7 +25,8 @@ def face(name, text, power='2', tough='2', type_line='Legendary Creature — Hum
     ('Test enters with five +1/+1 counters on it.', '0', CREATURE, 'Medium'),
     ('{1}{U}: Return Test to its owner\'s hand.', '4', CREATURE, 'Medium'),
     ('Commander ninjutsu {U}{B}', '3', CREATURE, 'Medium'),
-    ('Hexproof\nIndestructible', '3', CREATURE, 'Medium'),  # two keywords are one protection type
+    ('Hexproof\nIndestructible', '3', CREATURE, 'High'),  # each keyword is a type (owner, 18 Dec)
+    ('Flying, hexproof', '3', CREATURE, 'Medium'),
     ('Ward {2}', '10', CREATURE, 'High'),
     ('Eminence — Whenever you cast a Vampire spell, from the command zone or the battlefield, create a token.', '4', CREATURE, 'High'),
     ('{7}: Test gains indestructible until end of turn.', '4', CREATURE, None),  # costly protection: a person decides

@@ -995,9 +995,9 @@
   },
   "profiles": {
    "path": "profiles.json.gz",
-   "sha256": "ad3256b8be7db18c11db9d5260792ce0cee61ef944a52ab7ddd727b3d369f9e0",
-   "bytes": 838,
-   "contentSha256": "541a4dcfea52d73a692ab6bb1ea7536bd744d1e51998f8793da264b7ab1f0aa1"
+   "sha256": "deb76006d3184c0b709d7b0a3f537efbfd2f0e2a151ef8b4b04466c77a614ff2",
+   "bytes": 836,
+   "contentSha256": "6dbd6a2364099afc6f456d96bd04388336ad7ac4dcfe5624fd5711b293d9ae66"
   },
   "rulings": {
    "pattern": "rulings/{shard}.json.gz",
