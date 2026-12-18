@@ -231,3 +231,16 @@ Report: "M6 benchmark: 35 commanders under framework v0.3" (Claude Docs, https:/
 - **D-M6-29 (approved): removal-resilience edge cases.** (a) Toughness the commander gives itself counts. (b) Commander ninjutsu counts as a protection type (avoids commander tax and counterspells). (c) Protection that costs extra mana counts in proportion to its requirement; an expensive one (e.g. 7 mana) adds little and does not raise a level on its own. (d) Planeswalker commanders start Low (they're attacked in four-player games) and rise only for self-protection such as token creation or built-in removal usable early.
 - Owner guidance: these features don't need to be perfect now; they will change with development and user feedback.
 - **Owner spot-check of the M6 benchmark (17 Dec 2026): all six edge cases agreed** (Kozilek, Yuriko, Light-Paws, Isshin, Captain Marvel, McCoy); no comments or changes.
+
+## M7 plan — owner decisions (17 Dec 2026)
+
+Plan doc: https://claude.ai/artifact/QQB9UN7czGMHnVG1U34FB8 — all six approved by the owner as recommended.
+
+- **D-M7-01 (approved):** profiles reach the app through a static pipeline: a versioned profiles file in the repo, merged at catalog build, read like the catalog. No backend.
+- **D-M7-02 (approved):** two-tier coverage. Tier 0 for every commander: facts, removal resilience by rule ("computed"), suggested strategies or "Good-stuff" ("suggested"). Tier 1 curated batches add dependence, support, floor and ceiling.
+- **D-M7-03 (approved):** v0.3 fields replace the sample 1–5 ratings on the profile, search and compare screens, within the approved layouts. Playstyle selector keeps the 13 tags.
+- **D-M7-04 (approved):** consistency, complexity and explosive preferences stay visible, marked "not available yet".
+- **D-M7-05 (approved):** after the first 35, the owner picks each ~50-commander batch (preconstructed decks, recent sets, player requests). Never popularity.
+- **D-M7-06 (approved):** start M7 phases 7.1–7.6, then a review gate before further batches.
+
+Still open: Krenko and Zada re-runs (around 23 Dec).
