@@ -4,8 +4,8 @@
  * same ports as the fixture adapter, so the UI doesn't change. M4b swaps this for
  * an HTTP adapter against our API; the snapshot format is ours, not a provider's.
  *
- * Unknown stays unknown: no commander profiles, combos, popularity, prices or
- * rulings exist in this build, and the ports return null / [] for them, never 0.
+ * Unknown stays unknown: no combos, popularity or prices exist in this build, and the ports
+ * return null / [] for them, never 0. Commander profiles (M7) come from `profiles.json.gz`.
  */
 import { SAMPLE_COLLECTION } from '../../fixtures/collection';
 import { SAMPLE_RULES } from '../../fixtures/rules';
@@ -18,7 +18,7 @@ import { countCommanders, randomCommander, searchCommanders, suggestRelaxations,
 import {
   PortError,
   type CardFace, type CardIdentity, type CardLayout, type Color, type CommanderReason, type DataSourceInfo,
-  type Finish, type PairingKind, type Printing, type Rarity, type Ruling,
+  type CommanderProfile, type Finish, type PairingKind, type Printing, type Rarity, type Ruling,
 } from './contracts';
 import type { DataPorts } from './ports';
 
@@ -31,13 +31,20 @@ type FaceRow = [string, string, string, string, string, string | null, string | 
 export interface CardsFile { format: string; columns: string[]; faceColumns: string[]; rows: unknown[][] }
 export interface PrintingsFile { format: string; columns: string[]; cards: Record<string, unknown[][]> }
 export interface RulingsFile { format: string; columns: string[]; cards: Record<string, [string, 'wotc' | 'scryfall', string][]> }
+/** Commander profiles (framework v0.3), keyed by card ID; written by services/catalog/mtgc_catalog/profiles.py. */
+export interface ProfilesFile { format: string; method: string; profiles: Record<string, Omit<CommanderProfile, 'cardId' | 'isSample'>> }
+const PROFILE_FORMAT = 'mtgc-profiles/1';
+
 export interface Manifest {
   format: string; buildId: string; scope: 'full' | 'test'; asOf: string | null; builtAt: string; staleAfterHours: number;
   sources: { key: string; provider: string; role: 'primary' | 'secondary'; attribution: string | null; termsUrl: string | null }[];
   counts: { cards: number; commanders: number; pairOnly?: number; printings: number };
   keywords: [string, number][];
   sets?: [string, string, string, number][];
-  files: { cards: { path: string; sha256: string }; printings: { pattern: string; shards: number }; rulings?: { pattern: string; shards: number } };
+  files: {
+    cards: { path: string; sha256: string }; printings: { pattern: string; shards: number };
+    rulings?: { pattern: string; shards: number }; profiles?: { path: string };
+  };
   unknownByDesign: string[];
 }
 
@@ -125,9 +132,17 @@ export interface CatalogData {
   byId: Map<string, CardIdentity>;
   shardOf: Map<string, number>;
   commanders: Candidate[];
+  profiles: Map<string, CommanderProfile>;
 }
 
-export function indexCatalog(manifest: Manifest, file: CardsFile): CatalogData {
+export function decodeProfiles(file: ProfilesFile | null): Map<string, CommanderProfile> {
+  const out = new Map<string, CommanderProfile>();
+  if (!file || file.format !== PROFILE_FORMAT) return out;
+  for (const [cardId, p] of Object.entries(file.profiles)) out.set(cardId, { ...p, cardId, isSample: false });
+  return out;
+}
+
+export function indexCatalog(manifest: Manifest, file: CardsFile, profilesFile: ProfilesFile | null = null): CatalogData {
   if (file.format !== FORMAT || manifest.format !== FORMAT) throw new PortError('FORMAT', 'The card catalog is in a format this version doesn’t understand.');
   const cards: CardIdentity[] = [];
   const byId = new Map<string, CardIdentity>();
@@ -139,8 +154,9 @@ export function indexCatalog(manifest: Manifest, file: CardsFile): CatalogData {
     shardOf.set(card.id, shard);
   }
   // Single-commander discovery: only cards that can lead a deck alone (pair-only Backgrounds stay out).
-  const commanders = cards.filter((c) => c.commanderEligible).map((card) => ({ card, profile: null }));
-  return { manifest, cards, byId, shardOf, commanders };
+  const profiles = decodeProfiles(profilesFile);
+  const commanders = cards.filter((c) => c.commanderEligible).map((card) => ({ card, profile: profiles.get(card.id) ?? null }));
+  return { manifest, cards, byId, shardOf, commanders, profiles };
 }
 
 /** Precompute normalized search text in small slices while the page is idle, so the first search on a phone isn't slow. */
@@ -182,8 +198,13 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
   const load = () => {
     loading ??= (async () => {
       const manifest = await readJson<Manifest>(await get('manifest.json'));
-      const file = await readJson<CardsFile>(await get(manifest.files.cards.path));
-      const data = indexCatalog(manifest, file);
+      const profilesPath = manifest.files.profiles?.path;
+      const [file, profiles] = await Promise.all([
+        get(manifest.files.cards.path).then((r) => readJson<CardsFile>(r)),
+        // Profiles are optional: an older catalog, or a failed fetch, leaves every commander "Not yet evaluated".
+        profilesPath ? get(profilesPath).then((r) => readJson<ProfilesFile>(r)).catch(() => null) : Promise.resolve(null),
+      ]);
+      const data = indexCatalog(manifest, file, profiles);
       warmSearchIndex(data.cards);
       return data;
     })().catch((e) => { loading = null; throw e; });
@@ -254,7 +275,7 @@ export function createCatalogPorts(opts: CatalogAdapterOptions = {}): DataPorts 
       countCommanders: async (c) => countCommanders((await load()).commanders, c),
       suggestRelaxations: async (c) => suggestRelaxations((await load()).commanders, c),
       randomCommander: async (c, seed) => randomCommander((await load()).commanders, c, seed),
-      getProfile: async () => null,
+      getProfile: async (id) => (await load()).profiles.get(id) ?? null,
       getBackgrounds: async () => (await load()).cards.filter((c) => c.pairOnly),
       getCommanders: async () => (await load()).commanders.map((x) => x.card),
     },

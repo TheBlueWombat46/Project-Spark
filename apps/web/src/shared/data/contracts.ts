@@ -104,35 +104,41 @@ export interface DataSourceInfo {
   unknownByDesign: string[];
 }
 
-export type EvidenceKind = 'verified' | 'observed' | 'estimated';
-export type Confidence = 'low' | 'medium' | 'high';
+/* ---------- Commander profiles: Commander Evaluation Framework v0.3 (D-M6-24..29, D-M7-01..09) ---------- */
 
-export interface Metric {
-  key: MetricKey;
-  label: string;
-  kind: EvidenceKind;
-  /** 1–5 scale for estimates; null means unknown (never zero). */
-  value: number | null;
-  confidence: Confidence | null;
-  rationale: string;
-  evidence: string[];
+export type Level = 'Low' | 'Medium' | 'High';
+export const LEVELS: readonly Level[] = ['Low', 'Medium', 'High'];
+
+/** A rated field: level, the reason in words, and confidence assigned by rule. */
+export interface Rated { level: Level; reason: string; confidence: Level; count?: number }
+
+export interface ProfileStrategy {
+  name: string;
+  /** One of the 13 searchable playstyles, or null (shown on the profile, not searchable yet; D-M6-03). */
+  tag: PlaystyleTag | null;
+  /** curated = rated by a person; suggested = found in the commander's text, not yet confirmed. */
+  source: 'curated' | 'suggested';
+  dependence: Rated | null;
+  support: Rated | null;
 }
-
-export type MetricKey =
-  | 'consistency' | 'resilience' | 'explosive' | 'flexibility'
-  | 'dependency' | 'complexity' | 'bracket' | 'popularity'
-  | 'hiddenGem' | 'deckCost';
 
 export interface CommanderProfile {
   cardId: string;
-  rubricVersion: string;
-  evaluatedAt: string;
-  isSample: true;
-  playstyles: { tag: PlaystyleTag; strength: 1 | 2 | 3 }[];
-  strengths: string[];
-  weaknesses: string[];
-  metrics: Metric[];
-  limitations: string;
+  method: string;
+  /** curated = reviewed by a person (Tier 1); computed = rule-based fields only (Tier 0). */
+  tier: 'curated' | 'computed';
+  /** The card changed since it was reviewed. */
+  stale: boolean;
+  isSample: boolean;
+  reviewedAt?: string | null;
+  checkedBy?: string | null;
+  /** level null = the rule needs a person's judgment for this commander. */
+  resilience: { level: Level | null; reason: string; confidence: Level | null; source: 'curated' | 'computed' };
+  strategies: ProfileStrategy[];
+  /** "Good-stuff / no specific strategy" (D-M6-28), set by curation only (D-M7-07). */
+  goodStuff: boolean;
+  floor: string | null;
+  ceiling: string | null;
 }
 
 export const PLAYSTYLES = [
@@ -157,7 +163,9 @@ export type ColorSelection = Record<ColorToken, ColorState>;
 export type Strictness = 'hard' | 'soft';
 export type PreferenceLevel = 'any' | 'low' | 'medium' | 'high';
 export interface PreferenceSetting { level: PreferenceLevel; strictness: Strictness }
-export type PreferenceKey = 'consistency' | 'resilience' | 'complexity' | 'explosive';
+export type PreferenceKey = 'consistency' | 'resilience' | 'dependence' | 'complexity' | 'explosive';
+/** Preferences with no v0.3 source yet: shown, marked "not available yet", never matched (D-M7-04). */
+export const UNAVAILABLE_PREFERENCES: readonly PreferenceKey[] = ['consistency', 'complexity', 'explosive'];
 
 export interface CommanderCriteria {
   colors: ColorSelection;

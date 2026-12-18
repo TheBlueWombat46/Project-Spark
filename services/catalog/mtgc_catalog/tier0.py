@@ -17,7 +17,7 @@ COSTLY_MANA = 4  # activated protection costing this much mana or more doesn't c
 KEYWORDS = r'(hexproof|shroud|indestructible|ward|protection from)'
 _KW_LINE = re.compile(rf'^(?:[a-z\' ]+(?: \{{[^}}]*\}})?, )*{KEYWORDS}')
 _SELF_HAS = re.compile(rf'~ (?:has|gains?) [^.]*?{KEYWORDS}')
-_GROUP_HAS = re.compile(rf'(?<!other )(?:creatures|commanders|legendary creatures|permanents) you control (?:have|gain) [^.]*?{KEYWORDS}')
+_GROUP_HAS = re.compile(rf'(?:creatures|commanders|legendary creatures|permanents) you control (?:have|gain) [^.]*?{KEYWORDS}')
 _SELF_PROTECT = re.compile(
     r'return ~ to its owner\'s hand|~ phases out|regenerate ~|commander ninjutsu|exile ~, then return it'
     r'|return target creature you control to its owner\'s hand|~ can\'t be the target')
@@ -78,7 +78,10 @@ def resilience(faces: list, type_line_types: list[str]) -> dict:
     for ln in t.split('\n'):
         if _KW_LINE.search(ln):
             kws.update(re.findall(KEYWORDS, ln.split('—')[0]))
-    kws.update(m.group(1) for m in _GROUP_HAS.finditer(t))
+    for m in _GROUP_HAS.finditer(t):  # "creatures you control have X" covers the commander; "other …" doesn't
+        clause = re.split(r'[.\n]', t[:m.start()])[-1]
+        if 'other' not in clause:
+            kws.add(m.group(1))
     for ln, mana in _protection_lines(t, _SELF_HAS):
         if mana < COSTLY_MANA:
             kws.update(re.findall(KEYWORDS, ln))
@@ -187,4 +190,7 @@ def creature_types(cards: list[dict]) -> set[str]:
     found = {s for c in legal if 'Creature' in (c['types'] or []) for s in (c['subtypes'] or [])}
     other = {s for c in legal if 'Creature' not in (c['types'] or []) and not {'Kindred', 'Tribal'} & set(c['types'] or [])
              and {'Artifact', 'Enchantment', 'Land'} & set(c['types'] or []) for s in (c['subtypes'] or [])}
-    return found - other
+    types = found - other
+    if {'Time', 'Lord'} <= types:  # the only two-word creature type, split by the catalog's type parser
+        types = (types - {'Time', 'Lord'}) | {'Time Lord'}
+    return types

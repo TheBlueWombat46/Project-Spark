@@ -6,7 +6,8 @@ import {
 import { CombosSection, PrintingsSection, RulingsSection } from './ProfileSections';
 import {
   PLAYSTYLE_LABELS,
-  type CardIdentity, type CardLayout, type CardOwnership, type PairingKind, type CommanderProfile, type Metric, type PlaystyleTag, type Printing,
+  type CardIdentity, type CardLayout, type CardOwnership, type PairingKind, type CommanderProfile, type Level, type PlaystyleTag, type Printing,
+  type Rated,
 } from '../../shared/data/contracts';
 import { usePorts } from '../../shared/data/DataContext';
 import { SourceNote } from '../../shared/data/useSource';
@@ -236,7 +237,7 @@ function ProfileBody({ data }: { data: Loaded }) {
       </Section>
 
       {card.commanderEligible && (
-        <Section title="Commander Specs" badge={profile ? <SampleTag /> : undefined} defaultOpen>
+        <Section title="Commander Specs" badge={profile?.isSample ? <SampleTag /> : undefined} defaultOpen>
           {profile ? <CommanderSpecs p={profile} /> : (
             <p><strong>Not yet evaluated.</strong> This commander has no profile yet, so its strengths and ratings are unknown.</p>
           )}
@@ -266,53 +267,93 @@ function Section({ title, children, defaultOpen = false, badge, id }: { title: s
   );
 }
 
+const DATE = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const fmtDate = (d: string) => DATE.format(new Date(`${d}T00:00:00Z`));
+
+/** Commander Specs under framework v0.3 (D-M7-03): floor and ceiling, removal resilience, strategies. */
 function CommanderSpecs({ p }: { p: CommanderProfile }) {
+  const curated = p.tier === 'curated';
   return (
     <div className="specs">
-      <p className="muted small">Sample profile · rubric {p.rubricVersion} · {p.evaluatedAt}. {p.limitations}</p>
-      <h3>Playstyles</h3>
-      <ul className="chips">
-        {p.playstyles.map((s) => (
-          <li key={s.tag} className="chip on">{PLAYSTYLE_LABELS[s.tag]} <span className="muted">{'●'.repeat(s.strength)}</span></li>
-        ))}
-      </ul>
-      <div className="two-col">
-        <div><h3>Strengths</h3><ul>{p.strengths.map((x) => <li key={x}>{x}</li>)}</ul></div>
-        <div><h3>Weaknesses</h3><ul>{p.weaknesses.map((x) => <li key={x}>{x}</li>)}</ul></div>
-      </div>
-      <h3>Ratings</h3>
+      <p className="muted small">
+        {curated
+          ? <>Reviewed profile · {p.reviewedAt ? fmtDate(p.reviewedAt) : 'date unknown'}{p.checkedBy === 'owner' ? ' · spot-checked' : ''} · method {p.method}</>
+          : <>Automatic profile: only what a published rule can decide from the card’s text. A person hasn’t reviewed it yet.</>}
+      </p>
+      {p.stale && (
+        <p className="msg msg-warn" role="note">This card changed after its review, so this profile may be out of date.</p>
+      )}
+      {(p.floor || p.ceiling) && (
+        <dl className="floor-ceiling">
+          {p.floor && <><dt>Floor</dt><dd>{p.floor}</dd></>}
+          {p.ceiling && <><dt>Ceiling</dt><dd>{p.ceiling}</dd></>}
+        </dl>
+      )}
       <ul className="metrics">
-        {p.metrics.map((m) => <MetricRow key={m.key} m={m} />)}
+        <LevelRow label="Removal resilience" value={p.resilience.level ? p.resilience as Rated : null} kind={p.resilience.source === 'curated' ? 'reviewed' : 'rule'}
+          unknown={`The rule can’t settle this one: ${p.resilience.reason.replace(/^Needs a person: /, '')}. A reviewer will rate it.`} />
       </ul>
-      <p className="muted small">Ratings are estimates, not win rates. Bracket describes a typical build, not the card alone.</p>
+      <h2 className="specs-h">Strategies</h2>
+      {p.goodStuff && <p><strong>Good-stuff.</strong> This commander doesn’t reward a specific strategy; it fits a deck of strong cards in its colors.</p>}
+      {p.strategies.length === 0 && !p.goodStuff && (
+        <p><span className="metric-unknown">Not yet evaluated</span> No strategy was found in its text by the patterns we trust, and no one has reviewed it yet.</p>
+      )}
+      {p.strategies.map((st) => (
+        <div key={st.name} className="strategy">
+          <p className="strategy-head">
+            <strong>{st.name}</strong>
+            {st.tag && PLAYSTYLE_LABELS[st.tag] !== st.name && <span className="muted small">Playstyle: {PLAYSTYLE_LABELS[st.tag]}</span>}
+            {st.source === 'suggested' && <span className="tag tag-estimated">Suggested</span>}
+          </p>
+          {st.source === 'suggested' ? (
+            <p className="muted small">Found in the commander’s text. Dependence and support are not yet evaluated.</p>
+          ) : (
+            <ul className="metrics">
+              <LevelRow label="Commander dependence" value={st.dependence} kind="reviewed" unknown="Not yet evaluated" />
+              <LevelRow label="Strategy support" value={st.support} kind="reviewed" unknown="Not yet evaluated" />
+            </ul>
+          )}
+        </div>
+      ))}
+      <p className="muted small">
+        Low, Medium or High are judgments from the card’s text and the strength of its colors, not win rates or popularity.
+        Dependence: how much the plan runs through the commander. Support: how deep its colors are for the plan.
+      </p>
     </div>
   );
 }
 
-function MetricRow({ m }: { m: Metric }) {
+const KIND_LABEL = { rule: 'Rule', reviewed: 'Reviewed' } as const;
+
+function LevelRow({ label, value, kind, unknown }: { label: string; value: Rated | null; kind: 'rule' | 'reviewed'; unknown: string }) {
   const [open, setOpen] = useState(false);
-  const kind = m.kind === 'estimated' ? 'Estimate' : m.kind === 'observed' ? 'Observed' : 'Verified';
   return (
     <li className="metric">
       <button className="metric-head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <span className="metric-label">{m.label}</span>
-        {m.value === null ? (
-          <span className="metric-unknown">Unknown</span>
-        ) : (
-          <span className="meter" role="img" aria-label={`${m.value} out of 5`}>
-            {[1, 2, 3, 4, 5].map((i) => <span key={i} className={i <= m.value! ? 'on' : ''} />)}
-            <span className="meter-num">{m.value}/5</span>
-          </span>
-        )}
-        <span className={`tag tag-${m.kind}`}>{kind}</span>
-        {m.value !== null && <SampleTag />}
+        <span className="metric-label">{label}</span>
+        {value ? <LevelBadge level={value.level} /> : <span className="metric-unknown">Needs review</span>}
+        <span className={`tag ${kind === 'rule' ? 'tag-verified' : 'tag-estimated'}`}>{KIND_LABEL[kind]}</span>
       </button>
+      <p className="metric-reason">{value ? value.reason : unknown}</p>
       {open && (
         <div className="metric-detail">
-          <p>{m.rationale}</p>
-          <p className="muted small">Confidence: {m.confidence ?? 'unknown'} · Evidence: {m.evidence.length ? m.evidence.join('; ') : 'none'}</p>
+          <p className="muted small">
+            {value ? <>Confidence: {value.confidence}. </> : null}
+            {kind === 'rule' ? 'Decided by the removal-resilience rule from the card’s text.' : 'Rated by a reviewer from the card’s text.'}
+            {value?.count !== undefined && <> Catalog count: {value.count.toLocaleString('en-US')} cards in these colors.</>}
+          </p>
         </div>
       )}
     </li>
+  );
+}
+
+function LevelBadge({ level }: { level: Level }) {
+  const n = level === 'Low' ? 1 : level === 'Medium' ? 2 : 3;
+  return (
+    <span className={`level level-${level.toLowerCase()}`} role="img" aria-label={level}>
+      {[1, 2, 3].map((i) => <span key={i} className={i <= n ? 'on' : ''} aria-hidden="true" />)}
+      <span className="meter-num" aria-hidden="true">{level}</span>
+    </span>
   );
 }

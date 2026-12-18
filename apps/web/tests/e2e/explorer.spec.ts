@@ -103,10 +103,10 @@ test('T27–T29 primary filters, Not yet evaluated group, secondary rules', asyn
 });
 
 test('T34 zero matches offer working relaxations', async ({ page }) => {
-  await page.goto('/#/explorer/results?type=commanders&c=W!U!B!R!G!&p=aristocrats');
+  await page.goto('/#/explorer/results?type=commanders&c=W!U!B!G!&p=aristocrats');
   await expect(page.getByText('No matches')).toBeVisible();
   await page.getByRole('button', { name: /Remove primary playstyle/ }).click();
-  await expect(page.getByRole('link', { name: /Najeela/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Atraxa/ })).toBeVisible();
 });
 
 test('T15, T33, T38 Chaos opens a profile; reroll keeps constraints', async ({ page }) => {
@@ -126,7 +126,8 @@ test('T15, T33, T38 Chaos opens a profile; reroll keeps constraints', async ({ p
 
 test('T40 image and text views show the same results in the same order', async ({ page }) => {
   await page.goto('/#/explorer/results?type=commanders&c=B?R?');
-  const imageNames = await page.locator('.result-grid a').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label')));
+  // The image view's label adds “, not yet evaluated” for commanders without a profile; the names must match.
+  const imageNames = await page.locator('.result-grid a').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label')!.replace(/, not yet evaluated$/, '')));
   await page.getByRole('button', { name: 'View settings' }).click();
   await page.getByRole('button', { name: 'Text list' }).click();
   await page.getByRole('button', { name: 'Done' }).click();
@@ -167,11 +168,13 @@ test('T11 refresh keeps commander draft', async ({ page }) => {
 });
 
 test('T45–T50 profile order, ineligible cards, unknown metrics, multi-face', async ({ page }) => {
-  await page.goto('/#/explorer/card/omnath-mana');
+  await page.goto('/#/explorer/card/krenko');
   const summaries = await page.locator('details > summary > span:first-child').allTextContents();
   expect(summaries).toEqual(['Card information', 'Commander Specs', 'Combos and interactions', 'Printings and collection', 'Rulings']);
-  await expect(page.locator('.metric-unknown').first()).toBeVisible();
   await expect(page.getByText('SAMPLE').first()).toBeVisible();
+  await expect(page.getByText(/Without haste it makes its first tokens/)).toBeVisible();
+  await page.getByRole('button', { name: /Commander dependence/ }).click();
+  await expect(page.getByText(/Confidence: Medium/)).toBeVisible();
   await page.goto('/#/explorer/card/jace-tms');
   await expect(page.getByRole('heading', { name: 'Jace, the Mind Sculptor' })).toBeVisible();
   await expect(page.getByText('Commander Specs')).toHaveCount(0);
@@ -179,7 +182,7 @@ test('T45–T50 profile order, ineligible cards, unknown metrics, multi-face', a
   await expect(page.getByRole('heading', { name: /Back: Tibalt/ })).toBeVisible();
   await page.getByRole('button', { name: 'Show back face' }).click();
   await expect(page.locator('.profile-image .cf-name')).toHaveText('Tibalt, Cosmic Impostor');
-  await page.goto('/#/explorer/card/kozilek-gd');
+  await page.goto('/#/explorer/card/omnath-mana');
   await expect(page.getByText('Not yet evaluated.')).toBeVisible();
 });
 

@@ -176,7 +176,7 @@ def test_manifest_records_provenance_and_unknowns(built):
     roles = {s['key']: s for s in m['sources']}
     assert roles['scryfall-oracle']['role'] == 'primary' and roles['mtgjson-atomic']['role'] == 'secondary'
     assert all(len(s['sha256']) == 64 for s in m['sources'])
-    assert m['profiles']['computed'] == m['counts']['commanders'] + m['counts']['pairOnly']  # M7 Tier 0
+    assert m['profiles']['computed'] + m['profiles']['curated'] == m['counts']['commanders'] + m['counts']['pairOnly']  # M7
     for k in ('popularity', 'prices', 'combos'):
         assert k in m['unknownByDesign']
     assert all(not v['paid'] for k, v in m['fieldPolicy']['fields'].items() if v['source'] != 'companion')

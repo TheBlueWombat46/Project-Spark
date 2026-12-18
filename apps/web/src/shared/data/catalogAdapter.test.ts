@@ -90,18 +90,31 @@ describe('catalog adapter: commander discovery', () => {
     expect(colorless.matches.map((m) => m.card.name).sort()).toEqual(['Kozilek, the Great Distortion']);
   });
 
-  it('never invents profiles: a primary playstyle lists matches as not yet evaluated', async () => {
+  it('loads profiles: reviewed for the benchmark commanders, automatic for the rest (M7)', async () => {
+    const p = ports();
+    const by = await byName();
+    const reviewed = await p.commanders.getProfile(by.get("K'rrik, Son of Yawgmoth")!.id);
+    expect(reviewed).toMatchObject({ tier: 'curated', isSample: false, stale: false, resilience: { level: 'Low', source: 'curated' } });
+    expect(reviewed!.strategies[0]!.dependence).toMatchObject({ level: 'Medium', confidence: 'Medium' });
+    const auto = await p.commanders.getProfile(by.get('Shorikai, Genesis Engine')!.id);
+    expect(auto).toMatchObject({ tier: 'computed', floor: null, ceiling: null, goodStuff: false });
+    expect(auto!.strategies.every((s) => s.source === 'suggested' && s.dependence === null)).toBe(true);
+    expect(await p.commanders.getProfile(by.get('Sol Ring')!.id)).toBeNull();
+  });
+
+  it('a primary playstyle matches tagged strategies; unknown commanders stay "not yet evaluated"', async () => {
     const p = ports();
     const r = await p.commanders.searchCommanders({ ...defaultCriteria(), primary: 'tokens' });
-    expect(r.matches).toHaveLength(0);
-    expect(r.notEvaluated.length).toBe(VECTORS.cards.filter((v) => v.role === 'commander').length);
-    expect(await p.commanders.getProfile(r.notEvaluated[0]!.card.id)).toBeNull();
+    expect(r.matches.length).toBeGreaterThan(0);
+    for (const m of r.matches) expect(m.profile!.strategies.some((s) => s.tag === 'tokens')).toBe(true);
+    for (const m of r.notEvaluated) expect(m.profile?.tier ?? 'computed').toBe('computed');
+    expect(r.matches.length + r.notEvaluated.length).toBeLessThan(VECTORS.cards.filter((v) => v.role === 'commander').length);
   });
 
   it('hides commanders when a required preference is unknown, and says so', async () => {
     const p = ports();
     const c = defaultCriteria();
-    c.preferences.consistency = { level: 'high', strictness: 'hard' };
+    c.preferences.dependence = { level: 'high', strictness: 'hard' };
     const r = await p.commanders.searchCommanders(c);
     expect(r.matches).toHaveLength(0);
     expect(r.unknownForPreferences).toBeGreaterThan(0);

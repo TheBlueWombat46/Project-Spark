@@ -16,11 +16,17 @@ import { useWorkspace } from '../../shared/state/workspace';
 import { commanderToParams } from './criteriaUrl';
 
 
-const PREFS: { key: PreferenceKey; label: string; levels: [PreferenceLevel, string][] }[] = [
-  { key: 'consistency', label: 'Consistency', levels: [['any', 'Any'], ['medium', 'Medium+'], ['high', 'High']] },
-  { key: 'resilience', label: 'Resilience', levels: [['any', 'Any'], ['medium', 'Medium+'], ['high', 'High']] },
-  { key: 'explosive', label: 'Explosive potential', levels: [['any', 'Any'], ['medium', 'Medium+'], ['high', 'High']] },
-  { key: 'complexity', label: 'Piloting complexity', levels: [['any', 'Any'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']] },
+const PREFS: { key: PreferenceKey; label: string; help: string; levels: [PreferenceLevel, string][] }[] = [
+  { key: 'resilience', label: 'Removal resilience', help: 'How well the commander holds up against removal.',
+    levels: [['any', 'Any'], ['medium', 'Medium+'], ['high', 'High']] },
+  { key: 'dependence', label: 'Commander dependence', help: 'How much your primary playstyle’s plan runs through the commander’s own text.',
+    levels: [['any', 'Any'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']] },
+];
+/** Shown but not usable until there is a method for them (D-M7-04). */
+const UNAVAILABLE: { label: string; why: string }[] = [
+  { label: 'Consistency', why: 'No rating method yet.' },
+  { label: 'Explosive potential', why: 'No rating method yet; the profile’s ceiling sentence describes it.' },
+  { label: 'Piloting complexity', why: 'No rating method yet.' },
 ];
 
 /**
@@ -126,7 +132,7 @@ export function CommanderPage() {
         {notice && <p className="msg msg-info" role="status">{notice}</p>}
         <p className="muted small">Primary filters the results. Secondary only changes the order.</p>
         {mode === 'catalog' && (
-          <p className="msg msg-info">Commander profiles aren’t built yet, so no commander has a playstyle. With a primary playstyle chosen, every color match is listed under “Not yet evaluated”.</p>
+          <p className="msg msg-info">Most commanders have only suggested strategies so far. A commander whose playstyles aren’t known yet is listed under “Not yet evaluated” instead of being left out.</p>
         )}
       </section>
 
@@ -136,12 +142,13 @@ export function CommanderPage() {
             <span className="count">{Object.values(c.preferences).filter((p) => p.level !== 'any').length}</span>}
         </summary>
         <div className="category-body">
-          <p className="muted small">Preferences rank results higher. Turn on “Require” to filter instead. {mode === 'sample' ? 'Values in this prototype are sample placeholders.' : 'Ratings don’t exist yet for real commanders, so required preferences hide every commander (unknown isn’t zero).'}</p>
-          {PREFS.map(({ key, label, levels }) => {
+          <p className="muted small">Preferences rank results higher. Turn on “Require” to filter instead; commanders whose value is unknown are then hidden (unknown isn’t zero). Commander dependence needs a primary playstyle.</p>
+          {PREFS.map(({ key, label, help, levels }) => {
             const p = c.preferences[key];
             return (
               <fieldset key={key} className="pref-row">
                 <legend>{label}</legend>
+                <p className="muted small">{help}</p>
                 <div className="segmented">
                   {levels.map(([lv, l]) => (
                     <button key={lv} type="button" className={p.level === lv ? 'on' : ''} aria-pressed={p.level === lv}
@@ -156,6 +163,12 @@ export function CommanderPage() {
               </fieldset>
             );
           })}
+          {UNAVAILABLE.map(({ label, why }) => (
+            <div key={label} className="pref-row disabled">
+              <span>{label}</span> <span className="tag tag-unavailable">Not available yet</span>
+              <p className="muted small">{why}</p>
+            </div>
+          ))}
           <div className="pref-row disabled">
             <span>Budget</span> <span className="tag tag-unavailable">Not available yet</span>
             <p className="muted small">Needs an approved price source.</p>

@@ -995,9 +995,9 @@
   },
   "profiles": {
    "path": "profiles.json.gz",
-   "sha256": "deb76006d3184c0b709d7b0a3f537efbfd2f0e2a151ef8b4b04466c77a614ff2",
-   "bytes": 836,
-   "contentSha256": "6dbd6a2364099afc6f456d96bd04388336ad7ac4dcfe5624fd5711b293d9ae66"
+   "sha256": "66240fee8262d21575281c094d2593a01ac71a28e0d6693564b41c7b526f93ba",
+   "bytes": 1946,
+   "contentSha256": "3351eb169a05fabb61891d66845fb9df39366f2cf1bddc5f340d0b359e8ad9de"
   },
   "rulings": {
    "pattern": "rulings/{shard}.json.gz",
@@ -1139,12 +1139,43 @@
  "profiles": {
   "format": "mtgc-profiles/1",
   "method": "v0.3",
-  "curated": 0,
-  "computed": 25,
-  "resilienceNeedsPerson": 3,
-  "withSuggestedStrategies": 8,
+  "curated": 6,
+  "computed": 19,
+  "resilienceNeedsPerson": 2,
+  "withSuggestedStrategies": 7,
   "stale": [],
-  "orphaned": []
+  "orphaned": [
+   "Brago, King Eternal",
+   "Captain Marvel, Earth's Protector",
+   "Chulane, Teller of Tales",
+   "Edgar Markov",
+   "Ghave, Guru of Spores",
+   "Grand Arbiter Augustin IV",
+   "Isshin, Two Heavens as One",
+   "Jodah, the Unifier",
+   "Kinnan, Bonder Prodigy",
+   "Krenko, Mob Boss",
+   "Lathril, Blade of the Elves",
+   "Light-Paws, Emperor's Voice",
+   "Lord Windgrace",
+   "McCoy, Not a Bricklayer",
+   "Meren of Clan Nel Toth",
+   "Muldrotha, the Gravetide",
+   "Najeela, the Blade-Blossom",
+   "Phelddagrif",
+   "Prosper, Tome-Bound",
+   "Sythis, Harvest's Hand",
+   "Talrand, Sky Summoner",
+   "Tatyova, Benthic Druid",
+   "Teysa Karlov",
+   "Thrasios, Triton Hero",
+   "Titania, Rugged Rumbler",
+   "Urza, Lord High Artificer",
+   "Wyleth, Soul of Steel",
+   "Yuriko, the Tiger's Shadow",
+   "Zada, Hedron Grinder",
+   "Zur the Enchanter"
+  ]
  },
  "unknownByDesign": [
   "popularity",

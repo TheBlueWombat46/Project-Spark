@@ -133,6 +133,7 @@ button, input, select { font: inherit; color: inherit; }
 .msg { padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
 .msg-error { background: var(--err-bg); color: var(--err); border-left: 4px solid var(--err); }
 .msg-info { background: var(--info-bg); border-left: 4px solid var(--accent); }
+.msg-warn { background: var(--warn-bg); color: var(--warn); border-left: 4px solid #c99400; }
 .state { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .state-loading { flex-direction: row; align-items: center; color: var(--muted); }
 .state-error { border-color: var(--err); background: var(--err-bg); }
@@ -394,3 +395,16 @@ button, input, select { font: inherit; color: inherit; }
 .field textarea { width: 100%; min-width: 0; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .import-preview { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .unmatched { max-height: 240px; overflow: auto; }
+
+/* Commander Specs, framework v0.3 (M7) */
+.level { display: inline-flex; align-items: center; gap: 3px; }
+.level > span:not(.meter-num) { width: 14px; height: 8px; border-radius: 3px; background: var(--line); }
+.level > span.on { background: var(--accent); }
+.level .meter-num { margin-left: 6px; font-weight: 600; }
+.metric-reason { margin: -4px 0 10px; }
+.strategy { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.strategy-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; }
+.floor-ceiling { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 10px 0; }
+.floor-ceiling dt { font-weight: 600; color: var(--muted); }
+.floor-ceiling dd { margin: 0 0 6px; }
+.specs-h { font-size: 1rem; margin: 14px 0 6px; }

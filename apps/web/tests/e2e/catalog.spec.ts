@@ -75,12 +75,12 @@ test('M4a-03 approved color rules on real identities (W, B required; R optional)
   }
 });
 
-test('M4a-04 primary playstyle: real commanders are "Not yet evaluated", never scored', async ({ page }) => {
+test('M7 primary playstyle: tagged strategies match, unknown commanders are "Not yet evaluated"', async ({ page }) => {
   await page.goto('/#/explorer/commanders');
-  await expect(page.getByText('Commander profiles aren’t built yet')).toBeVisible();
+  await expect(page.getByText(/Most commanders have only suggested strategies so far/)).toBeVisible();
   await page.goto('/#/explorer/results?type=commanders&c=G!&p=tokens');
   await expect(page.getByRole('heading', { name: /Not yet evaluated/ })).toBeVisible();
-  await expect(page.locator('.rr-tags')).toHaveCount(0);
+  await expect(page.locator('.rr-tags', { hasText: /\/5/ })).toHaveCount(0);
 });
 
 test('M4a-05 unusual layouts: double-faced, split, meld result, Background, banned', async ({ page }) => {
@@ -112,7 +112,10 @@ test('M4a-06 card detail: provenance, unknown is not zero, real printings', asyn
   await openCard(page, "Atraxa, Praetors' Voice");
   await expect(page.getByText(/Card data: Scryfall · as of/)).toBeVisible();
   await expect(facts(page)).toContainText('Can be your commander');
-  await expect(page.getByText('Not yet evaluated.')).toBeVisible();
+  // M7: a reviewed v0.3 profile (benchmark batch), never 1–5 scores.
+  await expect(page.getByText(/Reviewed profile/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /Removal resilience/ })).toBeVisible();
+  await expect(page.getByText('Counters', { exact: true })).toBeVisible();
   await page.getByText('Combos and interactions').click();
   await expect(page.getByText(/Unknown — not “no combos”/)).toBeVisible();
   await page.getByText('Printings and collection').click();
@@ -182,14 +185,14 @@ test('M4a-09 large result sets render in pages and keep their place', async ({ p
   await expect(page.locator(`[data-anchor] a[aria-label="${name.replace(/"/g, '\\"')}"]`).first()).toBeInViewport();
 });
 
-test('M4a-10 compare shows Unknown for real commanders, not scores', async ({ page }) => {
+test('M4a-10 compare shows v0.3 fields for real commanders, not scores', async ({ page }) => {
   for (const name of ['Tymna the Weaver', 'Kenrith, the Returned King']) {
     await openCard(page, name);
     await page.getByRole('button', { name: new RegExp(`Add ${name} to compare`) }).click();
   }
   await page.getByRole('link', { name: 'Compare 2 commanders' }).click();
-  await expect(page.getByText('Ratings aren’t available yet, so they show as Unknown.')).toBeVisible();
-  await expect(page.locator('td .metric-unknown').first()).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: 'Removal resilience' })).toBeVisible();
+  await expect(page.locator('td strong', { hasText: 'Medium' }).first()).toBeVisible(); // Kenrith: toughness 5
   await expect(page.locator('td strong', { hasText: /\/5$/ })).toHaveCount(0);
 });
 

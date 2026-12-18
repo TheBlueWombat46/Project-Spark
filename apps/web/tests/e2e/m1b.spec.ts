@@ -157,7 +157,7 @@ test('T53–T56 compare: pick on card pages, floating button with count, compare
   await expect(page).toHaveURL(/ids=atraxa%2Comnath-mana$/);
   const table = page.locator('table.compare');
   await expect(table.locator('thead th')).toHaveCount(3);
-  await expect(table.getByText('Unknown').first()).toBeVisible();
+  await expect(table.getByText('Not yet evaluated').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Build with The Anvil' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Download CSV' })).toBeEnabled();
 });

@@ -48,15 +48,26 @@ describe('commander search: colors (T22)', () => {
 describe('commander search: playstyles (T27–T31)', () => {
   it('primary filters, and unprofiled commanders go to "Not yet evaluated"', () => {
     const r = searchCommanders(cands, crit({ primary: 'tokens' }));
-    for (const m of r.matches) expect(m.profile!.playstyles.some((p) => p.tag === 'tokens')).toBe(true);
-    expect(r.notEvaluated.map((m) => m.card.id).sort()).toEqual(['kozilek-gd', 'rhys']);
+    expect(r.matches.map((m) => m.card.id).sort()).toEqual(['edgar', 'krenko', 'lathril']);
+    for (const m of r.matches) expect(m.profile!.strategies.some((s) => s.tag === 'tokens')).toBe(true);
+    const unprofiled = cands.filter((x) => x.card.commanderEligible && !x.profile).map((x) => x.card.id).sort();
+    expect(r.notEvaluated.map((m) => m.card.id).sort()).toEqual(unprofiled);
+  });
+  it('a reviewed profile without the playstyle is left out; an automatic one is "Not yet evaluated"', () => {
+    const krenko = cands.find((x) => x.card.id === 'krenko')!;
+    const computed = { ...krenko, profile: { ...krenko.profile!, tier: 'computed' as const, strategies: [] } };
+    expect(searchCommanders([krenko], crit({ primary: 'control' })).notEvaluated).toHaveLength(0);
+    expect(searchCommanders([computed], crit({ primary: 'control' })).notEvaluated).toHaveLength(1);
   });
   it('secondary changes order only, not membership', () => {
     const a = searchCommanders(cands, crit({ primary: 'tokens' })).matches.map((m) => m.card.id).sort();
     const b = searchCommanders(cands, crit({ primary: 'tokens', secondary: 'aristocrats' })).matches;
     expect(b.map((m) => m.card.id).sort()).toEqual(a);
-    const top = sortItems(b, 'relevance')[0]!;
-    expect(top.profile!.playstyles.map((p) => p.tag)).toContain('aristocrats');
+    const krenko = cands.find((x) => x.card.id === 'krenko')!;
+    const both = { ...krenko, card: { ...krenko.card, id: 'both' }, profile: { ...krenko.profile!, strategies: [
+      ...krenko.profile!.strategies, { name: 'Sacrifice', tag: 'aristocrats' as const, source: 'curated' as const, dependence: null, support: null }] } };
+    const top = sortItems(searchCommanders([krenko, both], crit({ primary: 'tokens', secondary: 'aristocrats' })).matches, 'relevance')[0]!;
+    expect(top.card.id).toBe('both');
   });
   it('primary "Other" applies no playstyle filter and says so', () => {
     const r = searchCommanders(cands, crit({ primary: 'other', otherText: 'group hug' }));
@@ -68,19 +79,35 @@ describe('commander search: playstyles (T27–T31)', () => {
 describe('preferences: unknown is never zero (T33)', () => {
   it('hard preference hides unknowns and reports them; soft keeps them', () => {
     const base = defaultCriteria();
-    const hard = crit({ preferences: { ...base.preferences, consistency: { level: 'low', strictness: 'hard' } } });
+    const hard = crit({ preferences: { ...base.preferences, resilience: { level: 'high', strictness: 'hard' } } });
     const r = searchCommanders(cands, hard);
     expect(r.unknownForPreferences).toBeGreaterThan(0);
-    const soft = crit({ preferences: { ...base.preferences, consistency: { level: 'high', strictness: 'soft' } } });
+    expect(r.matches.map((m) => m.card.id).sort()).toEqual(['edgar', 'kozilek-gd']);
+    for (const m of r.matches) expect(m.profile!.resilience.level).toBe('High');
+    const soft = crit({ preferences: { ...base.preferences, resilience: { level: 'high', strictness: 'soft' } } });
     expect(searchCommanders(cands, soft).matches.length).toBe(searchCommanders(cands, base).matches.length);
+  });
+  it('commander dependence matches exactly, for the primary playstyle only', () => {
+    const base = defaultCriteria();
+    const r = searchCommanders(cands, crit({ primary: 'tokens', preferences: { ...base.preferences, dependence: { level: 'low', strictness: 'hard' } } }));
+    expect(r.matches.map((m) => m.card.id).sort()).toEqual(['edgar', 'krenko', 'lathril']);
+    const none = searchCommanders(cands, crit({ preferences: { ...base.preferences, dependence: { level: 'low', strictness: 'hard' } } }));
+    expect(none.matches).toHaveLength(0);
+  });
+  it('unavailable preferences are ignored and said so (D-M7-04)', () => {
+    const base = defaultCriteria();
+    const r = searchCommanders(cands, crit({ preferences: { ...base.preferences, consistency: { level: 'high', strictness: 'hard' } } }));
+    expect(r.matches.length).toBe(searchCommanders(cands, base).matches.length);
+    expect(r.notices.join(' ')).toMatch(/Consistency isn’t available yet/);
   });
 });
 
 describe('relaxation (T34)', () => {
   it('suggests changes that produce matches', () => {
+    const reviewed = cands.filter((x) => x.profile);
     const c = crit({ colors: decodeSelection('W!U!B!R!G!'), primary: 'aristocrats' });
-    expect(countCommanders(cands, c)).toBe(0);
-    const s = suggestRelaxations(cands, c);
+    expect(countCommanders(reviewed, c)).toBe(0);
+    const s = suggestRelaxations(reviewed, c);
     expect(s.length).toBeGreaterThan(0);
     for (const r of s) expect(r.count).toBeGreaterThan(0);
   });

@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import {
   BackButton, CardFrame, Empty, ErrorState, IdentityPips, Loading, ManaCost, PageHeader,
 } from '../../shared/components/ui';
-import { PLAYSTYLE_LABELS, type CardIdentity, type CommanderProfile, type GroupKey, type SortKey } from '../../shared/data/contracts';
+import { type CardIdentity, type CommanderProfile, type GroupKey, type SortKey } from '../../shared/data/contracts';
 import { usePorts } from '../../shared/data/DataContext';
 import type { Relaxation } from '../../shared/domain/commanderSearch';
 import { groupItems, primaryType, sortItems } from '../../shared/domain/sortGroup';
@@ -121,7 +121,9 @@ export function ResultsPage() {
               <ManaCost cost={it.card.faces[0]!.manaCost} />
               <span className="rr-type">{it.card.faces[0]!.typeLine}</span>
               <IdentityPips mask={it.card.identityMask} />
-              {it.profile && <span className="rr-tags">{it.profile.playstyles.slice(0, 2).map((p) => PLAYSTYLE_LABELS[p.tag]).join(' · ')}</span>}
+              {it.profile && it.profile.strategies.length > 0 && (
+                <span className="rr-tags">{it.profile.strategies.slice(0, 2).map((st) => st.name).join(' · ')}{it.profile.tier === 'computed' ? ' (suggested)' : ''}</span>
+              )}
             </Link>
           </li>
         ))}

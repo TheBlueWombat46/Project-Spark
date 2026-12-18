@@ -1,8 +1,8 @@
 import {
   PLAYSTYLE_LABELS,
   type CardIdentity, type CommanderCriteria, type CommanderProfile, type CommanderResultItem,
-  type CommanderSearchResult, type PreferenceKey, type PreferenceLevel, type PlaystyleTag,
-  type RandomResult,
+  type CommanderSearchResult, type Level, type PreferenceKey, type PreferenceLevel, type PlaystyleTag,
+  type ProfileStrategy, type RandomResult, UNAVAILABLE_PREFERENCES,
 } from '../data/contracts';
 import { checkSelection, emptySelection, matchesIdentity, optionalBoost, isAllNeutral } from './colors';
 import { pickUniform } from './sampler';
@@ -12,14 +12,18 @@ import { pickUniform } from './sampler';
  * Primary playstyle filters (D-22). Commanders with no profile go to a separate
  * "Not yet evaluated" group instead of disappearing (unknown ≠ 0).
  * Primary "Other" applies no playstyle match (D-23).
+ *
+ * M7 (framework v0.3, D-M7-03/04): a playstyle matches a strategy tagged with it. A curated profile without
+ * that tag doesn't match; a computed profile without it goes to "Not yet evaluated", because suggestions
+ * only cover the audited patterns. Preferences: removal resilience (at least the level) and commander
+ * dependence for the primary playstyle (exactly the level). Consistency, complexity and explosive have no
+ * source yet and are never matched.
  */
 
 export interface Candidate { card: CardIdentity; profile: CommanderProfile | null }
 
-const LEVEL_MIN: Record<Exclude<PreferenceLevel, 'any'>, number> = { low: 1, medium: 3, high: 4 };
-const PREF_METRIC: Record<PreferenceKey, string> = {
-  consistency: 'consistency', resilience: 'resilience', complexity: 'complexity', explosive: 'explosive',
-};
+const RANK: Record<Level, number> = { Low: 1, Medium: 2, High: 3 };
+const PREF_RANK: Record<Exclude<PreferenceLevel, 'any'>, number> = { low: 1, medium: 2, high: 3 };
 
 export function defaultCriteria(): CommanderCriteria {
   return {
@@ -30,28 +34,30 @@ export function defaultCriteria(): CommanderCriteria {
     preferences: {
       consistency: { level: 'any', strictness: 'soft' },
       resilience: { level: 'any', strictness: 'soft' },
+      dependence: { level: 'any', strictness: 'soft' },
       complexity: { level: 'any', strictness: 'soft' },
       explosive: { level: 'any', strictness: 'soft' },
     },
   };
 }
 
-function metricValue(p: CommanderProfile | null, key: string): number | null {
-  return p?.metrics.find((m) => m.key === key)?.value ?? null;
+/** The strategy that carries a playstyle: curated before suggested. */
+export function strategyFor(p: CommanderProfile | null, tag: PlaystyleTag): ProfileStrategy | undefined {
+  const all = p?.strategies.filter((x) => x.tag === tag) ?? [];
+  return all.find((x) => x.source === 'curated') ?? all[0];
 }
 
-/** Does a value satisfy a preference level? Complexity "low" means at most 2. */
-function meetsLevel(key: PreferenceKey, level: Exclude<PreferenceLevel, 'any'>, v: number): boolean {
-  if (key === 'complexity') {
-    if (level === 'low') return v <= 2;
-    if (level === 'medium') return v === 3;
-    return v >= 4;
-  }
-  return v >= LEVEL_MIN[level];
+/** The level a preference reads, or null when unknown. */
+function preferenceValue(p: CommanderProfile | null, key: PreferenceKey, primary: PlaystyleTag | null): Level | null {
+  if (!p) return null;
+  if (key === 'resilience') return p.resilience.level;
+  if (key === 'dependence') return primary ? strategyFor(p, primary)?.dependence?.level ?? null : null;
+  return null;
 }
 
-function hasTag(p: CommanderProfile, tag: PlaystyleTag) {
-  return p.playstyles.find((s) => s.tag === tag);
+/** Resilience: at least the chosen level. Dependence: exactly it (neither end is better). */
+function meetsLevel(key: PreferenceKey, level: Exclude<PreferenceLevel, 'any'>, v: Level): boolean {
+  return key === 'dependence' ? RANK[v] === PREF_RANK[level] : RANK[v] >= PREF_RANK[level];
 }
 
 export function searchCommanders(all: Candidate[], c: CommanderCriteria): CommanderSearchResult {
@@ -76,25 +82,24 @@ export function searchCommanders(all: Candidate[], c: CommanderCriteria): Comman
     let relevance = optionalBoost(cand.card.identityMask, c.colors) * 10;
 
     if (primaryTag) {
-      if (!cand.profile) {
-        notEvaluated.push({ ...cand, relevance: 0 });
+      const s = strategyFor(cand.profile, primaryTag);
+      if (!s) {
+        if (!cand.profile || cand.profile.tier === 'computed') notEvaluated.push({ ...cand, relevance: 0 });
         continue;
       }
-      const s = hasTag(cand.profile, primaryTag);
-      if (!s) continue;
-      relevance += s.strength * 5;
+      relevance += s.source === 'curated' ? 10 : 6;
     }
-    if (c.secondary && cand.profile) {
-      const s = hasTag(cand.profile, c.secondary);
-      if (s) relevance += s.strength * 2;
+    if (c.secondary) {
+      const s = strategyFor(cand.profile, c.secondary);
+      if (s) relevance += s.source === 'curated' ? 4 : 2;
     }
 
     let excludedByHard = false;
     let unknownHard = false;
     for (const key of Object.keys(c.preferences) as PreferenceKey[]) {
       const pref = c.preferences[key];
-      if (pref.level === 'any') continue;
-      const v = metricValue(cand.profile, PREF_METRIC[key]);
+      if (pref.level === 'any' || UNAVAILABLE_PREFERENCES.includes(key)) continue;
+      const v = preferenceValue(cand.profile, key, primaryTag);
       if (v === null) {
         if (pref.strictness === 'hard') unknownHard = true;
         continue;
@@ -108,6 +113,8 @@ export function searchCommanders(all: Candidate[], c: CommanderCriteria): Comman
 
     matches.push({ ...cand, relevance });
   }
+  const ignored = UNAVAILABLE_PREFERENCES.filter((k) => c.preferences[k]?.level !== 'any' && c.preferences[k] !== undefined);
+  if (ignored.length) notices.push(`${ignored.map((k) => k[0]!.toUpperCase() + k.slice(1)).join(', ')} isn’t available yet, so it isn’t used.`);
   if (unknownForPreferences > 0) {
     notices.push(`${unknownForPreferences} commander(s) hidden because a required preference is unknown for them.`);
   }
@@ -134,7 +141,7 @@ export function suggestRelaxations(all: Candidate[], c: CommanderCriteria): Rela
   }
   for (const key of Object.keys(c.preferences) as PreferenceKey[]) {
     const p = c.preferences[key];
-    if (p.level !== 'any' && p.strictness === 'hard') {
+    if (p.level !== 'any' && p.strictness === 'hard' && !UNAVAILABLE_PREFERENCES.includes(key)) {
       options.push({
         label: `Make ${key} a preference instead of a requirement`,
         criteria: { ...c, preferences: { ...c.preferences, [key]: { ...p, strictness: 'soft' } } },
@@ -170,6 +177,7 @@ export function randomCommander(all: Candidate[], c: CommanderCriteria, seed: nu
   }
   const cardId = pickUniform(pool, seed);
   const prof = all.find((a) => a.card.id === cardId)?.profile ?? null;
-  const suggested = prof ? [...prof.playstyles].sort((a, b) => b.strength - a.strength)[0]?.tag ?? null : null;
+  const tagged = prof?.strategies.filter((x) => x.tag) ?? [];
+  const suggested = (tagged.find((x) => x.source === 'curated') ?? tagged[0])?.tag ?? null;
   return { kind: 'ok', cardId, poolSize: pool.length, suggestedPlaystyle: suggested };
 }
