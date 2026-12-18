@@ -244,3 +244,12 @@ Plan doc: https://claude.ai/artifact/QQB9UN7czGMHnVG1U34FB8 — all six approved
 - **D-M7-06 (approved):** start M7 phases 7.1–7.6, then a review gate before further batches.
 
 Still open: Krenko and Zada re-runs (around 23 Dec).
+
+## M7 phases 7.1–7.2 (17 Dec 2026)
+
+- **7.1 done:** curated profiles file (`services/catalog/profiles/curated.json`, empty until 7.5), validation (build stops on errors), staleness by card-text fingerprint, `profiles.json.gz` in the catalog, run-summary lines.
+- **7.2 done:** Tier 0 for every commander (`mtgc_catalog/tier0.py`).
+  - Removal resilience by the D-M6-22/29 rule. Matches 31 of 32 benchmark ratings it settles (miss: McCoy's self-given toughness from an ETB counter on each creature, now sent to a person); 3 of 35 go to "needs a person". Two fresh random samples of 30 (seeds 20261218, 20261219): 58 of 60 consistent with the rule. Full catalog (13 Dec): 416 of 3,762 commanders need a person (self-buffs, X/* toughness, costly protection, planeswalkers with tokens or removal).
+  - Assumptions to confirm: activated protection costing **4+ mana** doesn't count on its own (D-M6-29c); two protective keywords are **one** protection type (as written in v0.3).
+  - Suggested strategies only from audited patterns (typal, legends, creature tokens, aristocrats, lands, blink). Fresh samples: about 24 of 25 suggestions right. 1,088 of 3,762 commanders get a suggestion; the rest show none.
+  - **Held for owner decision (deviation from D-M7-02 as written):** the "Good-stuff" label is *not* suggested automatically when no pattern matches. In the benchmark, only 2 of the 17 commanders with no match are Good-stuff; the rest reward strategies the audited patterns don't detect (spellslinger, counters, voltron…). Proposed: Good-stuff only from curation.

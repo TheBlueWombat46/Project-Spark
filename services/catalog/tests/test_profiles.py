@@ -52,11 +52,24 @@ def build_with(tmp_path, entries):
     return m, json.loads(gzip.open(out / 'profiles.json.gz').read())
 
 
-def test_no_profiles_ships_an_empty_file_and_stays_unknown(tmp_path):
+def test_every_commander_gets_a_computed_profile_and_nothing_else_does(tmp_path, catalog):
     m, d = build_with(tmp_path, [])
-    assert d == {'format': P.PROFILE_FORMAT, 'method': 'v0.3', 'profiles': {}}
-    assert 'commanderProfiles' in m['unknownByDesign']
+    commanders = {k for k, c in catalog.items() if c['commanderRole'] in ('commander', 'pair_only')}
+    assert set(d['profiles']) == commanders
+    assert all(p['tier'] == 'computed' and p['stale'] is False for p in d['profiles'].values())
+    assert 'commanderProfiles' not in m['unknownByDesign']
     assert m['files']['profiles']['path'] == 'profiles.json.gz'
+    assert m['profiles']['curated'] == 0 and m['profiles']['computed'] == len(commanders)
+
+
+def test_computed_profiles_rate_only_what_a_rule_settles(tmp_path, catalog):
+    _, d = build_with(tmp_path, [])
+    for p in d['profiles'].values():
+        assert p['floor'] is None and p['ceiling'] is None and p['goodStuff'] is False
+        r = p['resilience']
+        assert r['source'] == 'computed' and (r['confidence'] == 'High') == (r['level'] is not None)
+        assert all(s['source'] == 'suggested' and s['dependence'] is None and s['support'] is None for s in p['strategies'])
+    assert d['profiles'][KRRIK]['resilience']['level'] is None  # grows with counters: needs a person
 
 
 def test_a_curated_profile_ships_with_its_tier_and_without_internal_fields(tmp_path, catalog):
@@ -67,7 +80,7 @@ def test_a_curated_profile_ships_with_its_tier_and_without_internal_fields(tmp_p
     assert p['strategies'][0]['source'] == 'curated' and p['strategies'][0]['tag'] is None
     assert not {'basis', 'cardId', 'name'} & set(p)
     assert 'commanderProfiles' not in m['unknownByDesign']
-    assert m['profiles'] == {'format': P.PROFILE_FORMAT, 'method': 'v0.3', 'curated': 1, 'stale': [], 'orphaned': []}
+    assert m['profiles']['curated'] == 1 and m['profiles']['stale'] == [] and m['profiles']['orphaned'] == []
 
 
 def test_changed_card_text_marks_the_profile_stale(tmp_path, catalog):
@@ -91,7 +104,7 @@ def test_basis_covers_text_stats_game_changer_and_legality(catalog):
 
 def test_a_removed_card_is_reported_not_fatal(tmp_path, catalog):
     m, d = build_with(tmp_path, [krrik(catalog, cardId='cnotacard0000000', name='Gone Commander')])
-    assert d['profiles'] == {} and m['profiles']['orphaned'] == ['Gone Commander']
+    assert 'cnotacard0000000' not in d['profiles'] and m['profiles']['orphaned'] == ['Gone Commander']
 
 
 @pytest.mark.parametrize('change,message', [

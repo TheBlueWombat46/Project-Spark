@@ -256,7 +256,8 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
     try:
         curated = P.load_curated(profiles_path) if profiles_path else []
         ix = {c: i for i, c in enumerate(CARD_COLUMNS)}
-        card_view = {r[0]: {'name': r[1], 'faces': r[ix['faces']], 'gameChanger': r[ix['gameChanger']],
+        card_view = {r[0]: {'name': r[1], 'faces': r[ix['faces']], 'types': r[ix['types']], 'subtypes': r[ix['subtypes']],
+                            'gameChanger': r[ix['gameChanger']],
                             'commanderLegality': r[ix['commanderLegality']], 'commanderRole': r[ix['commanderRole']]}
                      for r in card_rows}
         profiles, profile_report = P.merge(curated, card_view)

@@ -995,9 +995,9 @@
   },
   "profiles": {
    "path": "profiles.json.gz",
-   "sha256": "73c2ba47f8bef3075bc69a560f88ccdc17a0d88b84c15adee5894b89ba006cdd",
-   "bytes": 69,
-   "contentSha256": "4be8c3d1af044b3978feb108ad0437c8f69f95db3e2a969ead025a888569d42d"
+   "sha256": "ad3256b8be7db18c11db9d5260792ce0cee61ef944a52ab7ddd727b3d369f9e0",
+   "bytes": 838,
+   "contentSha256": "541a4dcfea52d73a692ab6bb1ea7536bd744d1e51998f8793da264b7ab1f0aa1"
   },
   "rulings": {
    "pattern": "rulings/{shard}.json.gz",
@@ -1140,11 +1140,13 @@
   "format": "mtgc-profiles/1",
   "method": "v0.3",
   "curated": 0,
+  "computed": 25,
+  "resilienceNeedsPerson": 3,
+  "withSuggestedStrategies": 8,
   "stale": [],
   "orphaned": []
  },
  "unknownByDesign": [
-  "commanderProfiles",
   "popularity",
   "hiddenGems",
   "deckCounts",

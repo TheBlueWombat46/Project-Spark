@@ -248,7 +248,7 @@ describe('catalog adapter: card detail, provenance and loading', () => {
     expect(s.asOf).toMatch(/^2026-12-13/);
     expect(s.sources.map((x) => x.provider)).toEqual(['Scryfall', 'MTGJSON']);
     expect(s.stale).toBe(false);
-    expect(s.unknownByDesign).toEqual(expect.arrayContaining(['commanderProfiles', 'popularity', 'prices', 'combos']));
+    expect(s.unknownByDesign).toEqual(expect.arrayContaining(['popularity', 'prices', 'combos']));
     const later = await ports({ now: () => Date.parse('2026-12-20T00:00:00Z') }).catalog.source();
     expect(later.stale).toBe(true);
   });

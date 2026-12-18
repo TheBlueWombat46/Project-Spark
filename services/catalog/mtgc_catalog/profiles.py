@@ -4,7 +4,9 @@ Curated profiles live in `services/catalog/profiles/curated.json`, keyed by inte
 `basis`: a hash of the card text, Game Changer status and legality at review time. When the catalog's card no
 longer matches it, the profile ships with `stale: true` ("may be out of date") until it is re-checked.
 
-Computed Tier 0 fields (removal resilience by rule, suggested strategies) are added in phase 7.2.
+Every other commander gets a computed Tier 0 profile (tier0.py): removal resilience by rule, or "needs a person"
+where the rule calls for judgment, and strategies suggested from its own text. Computed profiles are rebuilt
+from today's text on every run, so they are never stale.
 Nothing here invents ratings: every rated value in the output comes from the curated file or a published rule.
 """
 from __future__ import annotations
@@ -12,6 +14,8 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+
+from . import tier0
 
 PROFILE_FORMAT = 'mtgc-profiles/1'
 METHOD = 'v0.3'
@@ -104,8 +108,19 @@ def load_curated(path: Path = CURATED_PATH) -> list[dict]:
     return out
 
 
+def computed(card: dict, creature_types: set[str]) -> dict:
+    res = tier0.resilience(card['faces'], card['types'])
+    return {'method': METHOD, 'tier': 'computed', 'stale': False,
+            'resilience': {'level': res['level'], 'reason': res['reason'], 'confidence': 'High' if res['level'] else None,
+                           'source': 'computed'},
+            'strategies': [{**s, 'source': 'suggested', 'dependence': None, 'support': None}
+                           for s in tier0.suggested_strategies(card['faces'], creature_types, card['subtypes'])],
+            'goodStuff': False, 'floor': None, 'ceiling': None}
+
+
 def merge(curated: list[dict], cards: dict[str, dict]) -> tuple[dict[str, dict], dict]:
-    """cards: id -> {'name', 'faces', 'gameChanger', 'commanderLegality', 'commanderRole'} for the catalog being built.
+    """cards: id -> {'name', 'faces', 'types', 'subtypes', 'gameChanger', 'commanderLegality', 'commanderRole'}
+    for the catalog being built.
     Returns (profiles by card ID, report). A profile whose card is gone is left out and reported, never fatal:
     card removals are governed by the catalog's own hold. A name mismatch means a wrong ID and is fatal."""
     profiles, orphaned, stale = {}, [], []
@@ -123,5 +138,15 @@ def merge(curated: list[dict], cards: dict[str, dict]) -> tuple[dict[str, dict],
             stale.append(p['name'])
         out = {k: v for k, v in p.items() if k not in ('cardId', 'name', 'basis')}
         profiles[p['cardId']] = {**out, 'stale': is_stale}
-    report = {'curated': len(profiles), 'stale': sorted(stale), 'orphaned': sorted(orphaned)}
+    n_curated = len(profiles)
+    ctypes = tier0.creature_types(list(cards.values()))
+    needs_person = with_suggestions = 0
+    for cid, c in cards.items():
+        if cid in profiles or c['commanderRole'] not in ('commander', 'pair_only'):
+            continue
+        profiles[cid] = computed(c, ctypes)
+        needs_person += profiles[cid]['resilience']['level'] is None
+        with_suggestions += bool(profiles[cid]['strategies'])
+    report = {'curated': n_curated, 'computed': len(profiles) - n_curated, 'resilienceNeedsPerson': needs_person,
+              'withSuggestedStrategies': with_suggestions, 'stale': sorted(stale), 'orphaned': sorted(orphaned)}
     return profiles, report

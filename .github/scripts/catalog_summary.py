@@ -34,7 +34,9 @@ def main(manifest_path, errors_path=None):
     print(f"{c['cards']:,} cards · {c['commanders']:,} commanders · {c['printings']:,} printings · {c.get('rulings', 0):,} rulings\n")
     pr = m.get('profiles')
     if pr:
-        print(f"Commander profiles ({pr['method']}): {pr['curated']:,} curated\n")
+        print(f"Commander profiles ({pr['method']}): {pr['curated']:,} curated · {pr.get('computed', 0):,} computed "
+              f"({pr.get('resilienceNeedsPerson', 0):,} need a person for resilience; "
+              f"{pr.get('withSuggestedStrategies', 0):,} with suggested strategies)\n")
         if pr['stale']:
             print(f"**Profiles to re-check, card changed ({len(pr['stale'])}):** {names(pr['stale'])}\n")
         if pr['orphaned']:
