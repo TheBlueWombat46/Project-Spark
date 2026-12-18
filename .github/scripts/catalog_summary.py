@@ -32,6 +32,13 @@ def main(manifest_path, errors_path=None):
     c, d = m['counts'], m['diff']
     print(f"Build `{m['buildId']}` · data as of {m['asOf'][:16].replace('T', ' ')} UTC\n")
     print(f"{c['cards']:,} cards · {c['commanders']:,} commanders · {c['printings']:,} printings · {c.get('rulings', 0):,} rulings\n")
+    pr = m.get('profiles')
+    if pr:
+        print(f"Commander profiles ({pr['method']}): {pr['curated']:,} curated\n")
+        if pr['stale']:
+            print(f"**Profiles to re-check, card changed ({len(pr['stale'])}):** {names(pr['stale'])}\n")
+        if pr['orphaned']:
+            print(f"**Profiles whose card left the catalog ({len(pr['orphaned'])}):** {names(pr['orphaned'])}\n")
     if not d.get('previous'):
         print('Not compared with a previous catalog.')
         return

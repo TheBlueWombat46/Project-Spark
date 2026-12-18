@@ -22,6 +22,7 @@ from collections import Counter, defaultdict
 from dataclasses import asdict
 from pathlib import Path
 
+from . import profiles as P
 from . import rules
 from .adapters import mtgjson, scryfall
 from .ids import IdMap
@@ -39,6 +40,8 @@ CARD_COLUMNS = ['id', 'name', 'layout', 'faces', 'manaValue', 'identity', 'color
 FACE_COLUMNS = ['name', 'manaCost', 'typeLine', 'oracleText', 'colors', 'power', 'toughness', 'loyalty', 'defense']
 PRINTING_COLUMNS = ['id', 'set', 'setName', 'collectorNumber', 'rarity', 'releasedAt', 'finishes', 'image']
 RULING_COLUMNS = ['date', 'source', 'text']  # D-M4b-03: shown, not exported, never paid
+# Commander profile fields (M7, framework v0.3; D-M7-01..03). Ours, derived by published rules or curated by people.
+PROFILE_FIELDS = ['tier', 'stale', 'resilience', 'strategies', 'goodStuff', 'floor', 'ceiling', 'reviewedAt', 'checkedBy']
 
 
 class Rejected(Exception):
@@ -68,7 +71,8 @@ def _gz(data: bytes) -> bytes:
 def check_policy(policy: dict):
     """Fail closed: every shipped field needs a policy entry that allows display."""
     fields = policy['fields']
-    shipped = CARD_COLUMNS + [f'printing.{c}' for c in PRINTING_COLUMNS] + [f'ruling.{c}' for c in RULING_COLUMNS]
+    shipped = (CARD_COLUMNS + [f'printing.{c}' for c in PRINTING_COLUMNS] + [f'ruling.{c}' for c in RULING_COLUMNS]
+               + [f'profile.{c}' for c in PROFILE_FIELDS])
     bad = [f for f in shipped if not fields.get(f, {}).get('display')]
     if bad:
         raise Rejected(f'Field policy does not allow display of: {", ".join(bad)}')
@@ -124,7 +128,8 @@ def read_previous(prev_dir: Path) -> dict[str, tuple[str, str, object, object]]:
 
 
 def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int, accept_hold: bool, report_dir: Path | None,
-          now: str | None = None, compress: bool = True, previous: Path | None = None) -> dict:
+          now: str | None = None, compress: bool = True, previous: Path | None = None,
+          profiles_path: Path | None = P.CURATED_PATH) -> dict:
     if not now and os.environ.get('SOURCE_DATE_EPOCH'):  # reproducible builds: fixed build time
         now = dt.datetime.fromtimestamp(int(os.environ['SOURCE_DATE_EPOCH']), dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     now = now or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -247,6 +252,17 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
             n_rulings += len(rows)
         counts['rulings'] = n_rulings
 
+    # Commander profiles (M7): curated v0.3 profiles, checked against today's card text.
+    try:
+        curated = P.load_curated(profiles_path) if profiles_path else []
+        ix = {c: i for i, c in enumerate(CARD_COLUMNS)}
+        card_view = {r[0]: {'name': r[1], 'faces': r[ix['faces']], 'gameChanger': r[ix['gameChanger']],
+                            'commanderLegality': r[ix['commanderLegality']], 'commanderRole': r[ix['commanderRole']]}
+                     for r in card_rows}
+        profiles, profile_report = P.merge(curated, card_view)
+    except P.ProfileError as e:
+        raise Rejected(f'Commander profiles: {e}') from None
+
     # 6. Diff against the last published build (0.5% disappearance hold)
     diff = {'added': 0, 'changed': 0, 'removed': 0, 'previous': 0}
     if store:
@@ -335,6 +351,9 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
                 r_hash[f'{i:02d}'] = hashlib.sha256(blob).hexdigest()
                 r_content[f'{i:02d}'] = hashlib.sha256(raw).hexdigest()
             rulings_files = {'pattern': 'rulings/{shard}' + ext, 'shards': SHARDS, 'sha256': r_hash, 'contentSha256': r_content}
+        profiles_raw = _dumps({'format': P.PROFILE_FORMAT, 'method': P.METHOD, 'profiles': dict(sorted(profiles.items()))})
+        profiles_blob = enc(profiles_raw)
+        (tmp / f'profiles{ext}').write_bytes(profiles_blob)
         src_meta = []
         for role, e in sorted(inputs.items()):
             prov = 'scryfall' if role.startswith('scryfall') else 'mtgjson'
@@ -358,8 +377,11 @@ def build(src: Path, out: Path, db_path: Path | None, scope: str, min_cards: int
             'files': {'cards': {'path': f'cards{ext}', 'sha256': hashlib.sha256(cards_blob).hexdigest(), 'bytes': len(cards_blob),
                                 'contentSha256': hashlib.sha256(cards_raw).hexdigest()},
                       'printings': {'pattern': 'printings/{shard}' + ext, 'shards': SHARDS, 'sha256': shard_hashes, 'contentSha256': shard_content},
+                      'profiles': {'path': f'profiles{ext}', 'sha256': hashlib.sha256(profiles_blob).hexdigest(),
+                                   'bytes': len(profiles_blob), 'contentSha256': hashlib.sha256(profiles_raw).hexdigest()},
                       **({'rulings': rulings_files} if rulings_files else {})},
-            'unknownByDesign': ['commanderProfiles', 'popularity', 'hiddenGems', 'deckCounts', 'combos', 'prices']
+            'profiles': {'format': P.PROFILE_FORMAT, 'method': P.METHOD, **profile_report},
+            'unknownByDesign': ([] if profiles else ['commanderProfiles']) + ['popularity', 'hiddenGems', 'deckCounts', 'combos', 'prices']
                                + ([] if rulings_files else ['rulings']),
         }
         (tmp / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
@@ -403,7 +425,7 @@ def main(argv=None):
     min_cards = a.min_cards if a.min_cards is not None else (25000 if a.scope == 'full' else 1)
     try:
         m = build(a.sources, a.out, a.db, a.scope, min_cards, a.accept_hold, a.report_dir, compress=not a.plain, previous=a.previous)
-    except (Rejected, scryfall.AdapterError) as e:
+    except (Rejected, scryfall.AdapterError) as e:  # profile errors arrive as Rejected
         print(f'REJECTED: {e}', file=sys.stderr)
         return 2
     except Held as e:

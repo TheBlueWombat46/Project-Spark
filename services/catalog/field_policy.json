@@ -1,6 +1,6 @@
 {
   "_comment": "Usage policy for every field the build writes to the web catalog (M2 P2: fail closed). A field with no entry, or with display=false, stops the build. paid=false everywhere: external-source data is never used in paid features (P7). Review by the dates given.",
-  "reviewedOn": "2026-12-13",
+  "reviewedOn": "2026-12-17",
   "reviewBy": "2027-06-13",
   "sources": {
     "scryfall": {
@@ -55,6 +55,15 @@
     "printing.image": {"source": "scryfall", "display": true, "export": false, "paid": false},
     "ruling.date":   {"source": "scryfall",  "display": true, "export": false, "paid": false},
     "ruling.source": {"source": "scryfall",  "display": true, "export": false, "paid": false},
-    "ruling.text":   {"source": "scryfall",  "display": true, "export": false, "paid": false}
+    "ruling.text":   {"source": "scryfall",  "display": true, "export": false, "paid": false},
+    "profile.tier":       {"source": "companion", "display": true, "export": false, "paid": false},
+    "profile.stale":      {"source": "companion", "display": true, "export": false, "paid": false},
+    "profile.resilience": {"source": "companion", "display": true, "export": false, "paid": false},
+    "profile.strategies": {"source": "companion", "display": true, "export": false, "paid": false},
+    "profile.goodStuff":  {"source": "companion", "display": true, "export": false, "paid": false},
+    "profile.floor":      {"source": "companion", "display": true, "export": false, "paid": false},
+    "profile.ceiling":    {"source": "companion", "display": true, "export": false, "paid": false},
+    "profile.reviewedAt": {"source": "companion", "display": true, "export": false, "paid": false},
+    "profile.checkedBy":  {"source": "companion", "display": true, "export": false, "paid": false}
   }
 }

@@ -89,7 +89,7 @@
   "conflictsByField": {}
  },
  "fieldPolicy": {
-  "reviewedOn": "2026-12-13",
+  "reviewedOn": "2026-12-17",
   "reviewBy": "2027-06-13",
   "fields": {
    "id": {
@@ -286,6 +286,60 @@
    },
    "ruling.text": {
     "source": "scryfall",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.tier": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.stale": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.resilience": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.strategies": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.goodStuff": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.floor": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.ceiling": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.reviewedAt": {
+    "source": "companion",
+    "display": true,
+    "export": false,
+    "paid": false
+   },
+   "profile.checkedBy": {
+    "source": "companion",
     "display": true,
     "export": false,
     "paid": false
@@ -939,6 +993,12 @@
     "63": "b669a2ae41e9e7b480386d15d7e522dad6f41123173f68c2db898752708adf67"
    }
   },
+  "profiles": {
+   "path": "profiles.json.gz",
+   "sha256": "73c2ba47f8bef3075bc69a560f88ccdc17a0d88b84c15adee5894b89ba006cdd",
+   "bytes": 69,
+   "contentSha256": "4be8c3d1af044b3978feb108ad0437c8f69f95db3e2a969ead025a888569d42d"
+  },
   "rulings": {
    "pattern": "rulings/{shard}.json.gz",
    "shards": 64,
@@ -1075,6 +1135,13 @@
     "63": "5d93375e7e140a7d1d265618c7c672d443e4067d2b1d98f6637968a843e66cf2"
    }
   }
+ },
+ "profiles": {
+  "format": "mtgc-profiles/1",
+  "method": "v0.3",
+  "curated": 0,
+  "stale": [],
+  "orphaned": []
  },
  "unknownByDesign": [
   "commanderProfiles",

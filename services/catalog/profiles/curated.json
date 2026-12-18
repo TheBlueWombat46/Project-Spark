@@ -1,0 +1,5 @@
+{
+ "format": "mtgc-profiles/1",
+ "_comment": "Curated commander profiles under framework v0.3 (D-M7-02). Keyed by internal card ID; 'basis' is profiles.basis_of() at review time. Filled in batches (D-M7-05); see profiles/README.md.",
+ "profiles": []
+}
