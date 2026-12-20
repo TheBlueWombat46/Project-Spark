@@ -277,3 +277,9 @@ Re-test checklist all passed. Owner changes, approved by the owner and applied:
 - **D-M7-11 Development notes:** explanation text and how each value was decided (Rule / Reviewed / Suggested, confidence, reviewed/automatic line, the "Needs review" wording) show only when "Show development notes" is on in Prototype tools. Off by default for testers, who see the values and their reasons, and "Not yet evaluated" where a value is unknown.
 - **D-M7-12 Specs are sort options, not preferences:** the "More preferences" block and its Require box are removed from Find Commanders. The results' Sort by now offers Removal resilience (High first) and Commander dependence (Low first; the primary playstyle's strategy, else the commander's lowest), with unknown values last. Consistency, Explosive potential and Piloting complexity are listed as "(not available yet)". The text list shows the sorted spec as a bar. Supersedes the preference UI of D-M7-03/04; old links with preferences still work.
 - **D-M7-13 Compare bars:** compare shows the same Low/Medium/High bars as the card profile.
+
+## M6 overview recorded (20 Dec 2026)
+
+Record of everything accomplished and discussed in M6: https://claude.ai/artifact/FDxq6VAtN7kf2bDbZkCxkT
+
+**Note for later (owner, 20 Dec 2026): rebuild the preferences filter** once commander profiles are more established. The "More preferences" block and Require box were removed (D-M7-12); specs are sort options for now. Revisit with a fuller rating set (after the deck database, D-M7-10), including methods for consistency, explosive potential and piloting complexity.
