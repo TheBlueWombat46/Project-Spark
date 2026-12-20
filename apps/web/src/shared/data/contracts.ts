@@ -202,7 +202,7 @@ export interface CardFilters {
 
 export interface SetInfo { code: string; name: string; releasedAt: string; cardCount: number }
 
-export type SortKey = 'relevance' | 'name' | 'manaValue';
+export type SortKey = 'relevance' | 'name' | 'manaValue' | 'resilience' | 'dependence';
 export type GroupKey = 'none' | 'type' | 'color' | 'manaValue';
 
 export interface Page<T> { items: T[]; total: number; nextCursor: string | null }

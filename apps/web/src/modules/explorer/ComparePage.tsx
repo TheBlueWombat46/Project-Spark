@@ -2,18 +2,20 @@ import { useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { BackButton, ErrorState, IdentityPips, Loading, PageHeader, SampleTag } from '../../shared/components/ui';
 import type { CommanderProfile, Level, ProfileStrategy, Rated } from '../../shared/data/contracts';
+import { LevelBadge } from '../../shared/components/LevelBadge';
 import { usePorts } from '../../shared/data/DataContext';
+import { useDevSettings } from '../../shared/state/devSettings';
 import { useAsync } from '../../shared/hooks/useAsync';
 import type { ShortlistRow } from '../../shared/domain/exportShortlist';
 import { useWorkspace } from '../../shared/state/workspace';
 import { ExportButtons, loadRows } from './compareData';
 
-const levelCell = (v: { level: Level | null; reason: string } | null | undefined, empty = 'Not yet evaluated') =>
-  v?.level ? <><strong>{v.level}</strong><span className="block muted small">{v.reason}</span></> : <span className="metric-unknown">{empty}</span>;
+const levelCell = (v: { level: Level | null; reason: string } | null | undefined) =>
+  v?.level ? <><LevelBadge level={v.level} /><span className="block muted small">{v.reason}</span></> : <span className="metric-unknown">Not yet evaluated</span>;
 
 /** Rows per commander (D-M7-03): v0.3 fields in place of the sample 1–5 ratings. */
 const ROWS: { label: string; cell: (p: CommanderProfile | null) => React.ReactNode }[] = [
-  { label: 'Removal resilience', cell: (p) => levelCell(p?.resilience, p ? 'Needs review' : 'Not yet evaluated') },
+  { label: 'Removal resilience', cell: (p) => levelCell(p?.resilience) },
   { label: 'Commander dependence', cell: (p) => perStrategy(p, (st) => st.dependence) },
   { label: 'Strategy support', cell: (p) => perStrategy(p, (st) => st.support) },
   { label: 'Floor', cell: (p) => p?.floor ?? <span className="metric-unknown">Not yet evaluated</span> },
@@ -23,14 +25,16 @@ const ROWS: { label: string; cell: (p: CommanderProfile | null) => React.ReactNo
 function perStrategy(p: CommanderProfile | null, pick: (st: ProfileStrategy) => Rated | null) {
   const rated = (p?.strategies ?? []).filter((st) => pick(st));
   if (!rated.length) return <span className="metric-unknown">Not yet evaluated</span>;
-  return rated.map((st) => <span key={st.name} className="block"><strong>{pick(st)!.level}</strong> <span className="muted small">for {st.name}</span></span>);
+  return rated.map((st) => (
+    <span key={st.name} className="block compare-level"><LevelBadge level={pick(st)!.level} /> <span className="muted small">for {st.name}</span></span>
+  ));
 }
 
-function strategiesCell(p: CommanderProfile | null) {
+function strategiesCell(p: CommanderProfile | null, dev: boolean) {
   if (!p) return <span className="metric-unknown">Not yet evaluated</span>;
   if (p.goodStuff) return 'Good-stuff (no specific strategy)';
   if (!p.strategies.length) return <span className="metric-unknown">Not yet evaluated</span>;
-  return <>{p.strategies.map((st) => st.name).join(', ')}{p.tier === 'computed' && <span className="block muted small">Suggested from its text</span>}</>;
+  return <>{p.strategies.map((st) => st.name).join(', ')}{dev && p.tier === 'computed' && <span className="block muted small">Suggested from its text</span>}</>;
 }
 
 /**
@@ -51,9 +55,8 @@ export function ComparePage() {
   const setShown = (ids: string[]) => setParams(ids.length ? { ids: ids.join(',') } : {}, { replace: true, state: location.state });
   const all = useAsync<ShortlistRow[]>(() => loadRows(ports, picked), [picked.join(',')]);
   const here = location.pathname + location.search;
-  const subtitle = ports.mode === 'sample'
-    ? 'Same measures for each. Sample cards carry real benchmark ratings.'
-    : 'Same measures for each. Most commanders have only rule-based fields so far.';
+  const dev = useDevSettings((d) => d.devNotes);
+  const subtitle = dev ? (ports.mode === 'sample' ? 'Sample cards carry real benchmark ratings.' : 'Most commanders have only rule-based fields so far.') : undefined;
 
   const clearAll = () => { setCleared(picked); setList([]); setParams({}, { replace: true, state: location.state }); };
   const undo = () => { if (cleared) setList(cleared); setCleared(null); };
@@ -129,7 +132,7 @@ export function ComparePage() {
                 </tr>
                 <tr>
                   <th scope="row">Strategies</th>
-                  {shownRows.map(({ card, profile }) => <td key={card.id}>{strategiesCell(profile)}</td>)}
+                  {shownRows.map(({ card, profile }) => <td key={card.id}>{strategiesCell(profile, dev)}</td>)}
                 </tr>
                 {ROWS.map((r) => (
                   <tr key={r.label}>
@@ -140,7 +143,9 @@ export function ComparePage() {
               </tbody>
             </table>
           </div>
-          <p className="small muted">{ports.mode === 'sample' && <SampleTag />} Ratings are judgments from card text, not win rates. “Not yet evaluated” is not a low score.</p>
+          {(dev || ports.mode === 'sample') && (
+            <p className="small muted">{ports.mode === 'sample' && <SampleTag />}{dev && ' Ratings are judgments from card text, not win rates. “Not yet evaluated” is not a low score.'}</p>
+          )}
           <div className="btn-row">
             <button className="btn btn-secondary" disabled aria-describedby="anvil-note">Build with The Anvil</button>
           </div>

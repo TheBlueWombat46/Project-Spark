@@ -5,7 +5,6 @@ import { ColorSelector } from '../../shared/components/ColorSelector';
 import {
   PLAYSTYLES, PLAYSTYLE_LABELS,
   type CommanderCriteria, type PlaystyleChoice, type PlaystyleTag,
-  type PreferenceKey, type PreferenceLevel,
 } from '../../shared/data/contracts';
 import { usePorts } from '../../shared/data/DataContext';
 import { checkSelection } from '../../shared/domain/colors';
@@ -16,23 +15,11 @@ import { useWorkspace } from '../../shared/state/workspace';
 import { commanderToParams } from './criteriaUrl';
 
 
-const PREFS: { key: PreferenceKey; label: string; help: string; levels: [PreferenceLevel, string][] }[] = [
-  { key: 'resilience', label: 'Removal resilience', help: 'How well the commander holds up against removal.',
-    levels: [['any', 'Any'], ['medium', 'Medium+'], ['high', 'High']] },
-  { key: 'dependence', label: 'Commander dependence', help: 'How much your primary playstyle’s plan runs through the commander’s own text.',
-    levels: [['any', 'Any'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']] },
-];
-/** Shown but not usable until there is a method for them (D-M7-04). */
-const UNAVAILABLE: { label: string; why: string }[] = [
-  { label: 'Consistency', why: 'No rating method yet.' },
-  { label: 'Explosive potential', why: 'No rating method yet; the profile’s ceiling sentence describes it.' },
-  { label: 'Piloting complexity', why: 'No rating method yet.' },
-];
-
 /**
  * Find Commanders (F07–F10): three-state colors (neutral = excluded, D-21; all neutral = any, D-30),
  * one primary playstyle that filters (D-22) plus an optional secondary that refines order,
- * expandable preferences, a live match count, and Chaos.
+ * a live match count, and Chaos. Profile specs are sort options on the results (owner, 20 Dec 2026),
+ * not preferences with a Require box.
  */
 export function CommanderPage() {
   const navigate = useNavigate();
@@ -40,6 +27,7 @@ export function CommanderPage() {
   const c = useWorkspace((s) => s.commanderDraft);
   const setC = useWorkspace((s) => s.setCommanderDraft);
   const seedSetting = useDevSettings((s) => s.chaosSeed);
+  const devNotes = useDevSettings((s) => s.devNotes);
   const [count, setCount] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [suggestPlaystyle, setSuggestPlaystyle] = useState(false);
@@ -53,6 +41,11 @@ export function CommanderPage() {
     commanders.countCommanders(c).then((n) => alive && setCount(n));
     return () => { alive = false; };
   }, [c, check.valid, commanders]);
+
+  // Preferences moved to the results' sort (20 Dec 2026): clear any left in a saved draft, since they can't be seen here.
+  useEffect(() => {
+    if (Object.values(c.preferences).some((p) => p.level !== 'any')) setC({ ...c, preferences: defaultCriteria().preferences });
+  }, [c, setC]);
 
   const update = (patch: Partial<CommanderCriteria>) => setC({ ...c, ...patch });
 
@@ -131,59 +124,14 @@ export function CommanderPage() {
         )}
         {notice && <p className="msg msg-info" role="status">{notice}</p>}
         <p className="muted small">Primary filters the results. Secondary only changes the order.</p>
-        {mode === 'catalog' && (
+        {mode === 'catalog' && devNotes && (
           <p className="msg msg-info">Most commanders have only suggested strategies so far. A commander whose playstyles aren’t known yet is listed under “Not yet evaluated” instead of being left out.</p>
         )}
       </section>
 
-      <details className="category">
-        <summary><span>More preferences</span>
-          {Object.values(c.preferences).filter((p) => p.level !== 'any').length > 0 &&
-            <span className="count">{Object.values(c.preferences).filter((p) => p.level !== 'any').length}</span>}
-        </summary>
-        <div className="category-body">
-          <p className="muted small">Preferences rank results higher. Turn on “Require” to filter instead; commanders whose value is unknown are then hidden (unknown isn’t zero). Commander dependence needs a primary playstyle.</p>
-          {PREFS.map(({ key, label, help, levels }) => {
-            const p = c.preferences[key];
-            return (
-              <fieldset key={key} className="pref-row">
-                <legend>{label}</legend>
-                <p className="muted small">{help}</p>
-                <div className="segmented">
-                  {levels.map(([lv, l]) => (
-                    <button key={lv} type="button" className={p.level === lv ? 'on' : ''} aria-pressed={p.level === lv}
-                      onClick={() => update({ preferences: { ...c.preferences, [key]: { ...p, level: lv } } })}>{l}</button>
-                  ))}
-                </div>
-                <label className="check small">
-                  <input type="checkbox" disabled={p.level === 'any'} checked={p.strictness === 'hard'}
-                    onChange={(e) => update({ preferences: { ...c.preferences, [key]: { ...p, strictness: e.target.checked ? 'hard' : 'soft' } } })} />
-                  Require
-                </label>
-              </fieldset>
-            );
-          })}
-          {UNAVAILABLE.map(({ label, why }) => (
-            <div key={label} className="pref-row disabled">
-              <span>{label}</span> <span className="tag tag-unavailable">Not available yet</span>
-              <p className="muted small">{why}</p>
-            </div>
-          ))}
-          <div className="pref-row disabled">
-            <span>Budget</span> <span className="tag tag-unavailable">Not available yet</span>
-            <p className="muted small">Needs an approved price source.</p>
-          </div>
-          <div className="pref-row disabled">
-            <span>Hidden gems</span> <span className="tag tag-unavailable">Not available yet</span>
-            <p className="muted small">Needs approved popularity data.</p>
-          </div>
-          <button type="button" className="link-btn" onClick={() => update({ preferences: defaultCriteria().preferences })}>Reset preferences</button>
-        </div>
-      </details>
-
       <section className="panel chaos" aria-labelledby="chaos-h">
         <h2 id="chaos-h">Chaos</h2>
-        <p className="muted small">Picks one commander at random that fits your colors and primary playstyle. Secondary and preferences are ignored. Single commanders only — partner pairings aren’t included yet.</p>
+        <p className="muted small">Picks one commander at random that fits your colors and primary playstyle. Secondary is ignored. Single commanders only — partner pairings aren’t included yet.</p>
         <label className="check small">
           <input type="checkbox" checked={suggestPlaystyle} onChange={(e) => setSuggestPlaystyle(e.target.checked)} />
           Also suggest a playstyle

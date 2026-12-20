@@ -270,3 +270,10 @@ Still open: Krenko and Zada re-runs (around 23 Dec).
 ## D-M7-10 — Pause commander rating work (owner, 20 Dec 2026)
 
 Commander ratings stay as they are until a deck database exists: a commander's real performance depends more on the deck than on the commander. No further curated batches (D-M7-05 on hold), and the Krenko/Zada stage re-runs are dropped for now. Tier 0 (rule-based) profiles keep updating with the daily build. The strategy-to-playstyle mapping from the benchmark batch stays as shipped, not separately reviewed. Revisit later in development (deep dive), with the deck database (see D-M6-25).
+
+## Owner re-test notes and changes (20 Dec 2026)
+
+Re-test checklist all passed. Owner changes, approved by the owner and applied:
+- **D-M7-11 Development notes:** explanation text and how each value was decided (Rule / Reviewed / Suggested, confidence, reviewed/automatic line, the "Needs review" wording) show only when "Show development notes" is on in Prototype tools. Off by default for testers, who see the values and their reasons, and "Not yet evaluated" where a value is unknown.
+- **D-M7-12 Specs are sort options, not preferences:** the "More preferences" block and its Require box are removed from Find Commanders. The results' Sort by now offers Removal resilience (High first) and Commander dependence (Low first; the primary playstyle's strategy, else the commander's lowest), with unknown values last. Consistency, Explosive potential and Piloting complexity are listed as "(not available yet)". The text list shows the sorted spec as a bar. Supersedes the preference UI of D-M7-03/04; old links with preferences still work.
+- **D-M7-13 Compare bars:** compare shows the same Low/Medium/High bars as the card profile.

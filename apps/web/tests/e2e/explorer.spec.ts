@@ -173,8 +173,18 @@ test('T45–T50 profile order, ineligible cards, unknown metrics, multi-face', a
   expect(summaries).toEqual(['Card information', 'Commander Specs', 'Combos and interactions', 'Printings and collection', 'Rulings']);
   await expect(page.getByText('SAMPLE').first()).toBeVisible();
   await expect(page.getByText(/Without haste it makes its first tokens/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /Commander dependence/ })).toHaveCount(0);
+  await expect(page.getByText('Reviewed', { exact: true })).toHaveCount(0);
+  // Development notes show how each value was decided.
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('mtgc.dev.v1') ?? '{"state":{}}');
+    s.state.devNotes = true;
+    localStorage.setItem('mtgc.dev.v1', JSON.stringify(s));
+  });
+  await page.reload();
   await page.getByRole('button', { name: /Commander dependence/ }).click();
   await expect(page.getByText(/Confidence: Medium/)).toBeVisible();
+  await expect(page.getByText(/Reviewed profile/)).toBeVisible();
   await page.goto('/#/explorer/card/jace-tms');
   await expect(page.getByRole('heading', { name: 'Jace, the Mind Sculptor' })).toBeVisible();
   await expect(page.getByText('Commander Specs')).toHaveCount(0);
@@ -245,4 +255,17 @@ test('T02 keyboard can reach and use the color selector and Find', async ({ page
   await expect(page.getByRole('button', { name: /^White:/ })).toHaveAccessibleName('White: Required');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: /^Blue:/ })).toBeFocused();
+});
+
+test('M7 sort by removal resilience lists High first, unknown last', async ({ page }) => {
+  await page.goto('/#/explorer/results?type=commanders');
+  await page.getByRole('button', { name: 'View settings' }).click();
+  await page.getByRole('radio', { name: 'Text list' }).or(page.getByRole('button', { name: 'Text list' })).click();
+  await page.getByLabel('Sort by').selectOption('resilience');
+  await page.getByRole('button', { name: 'Done' }).click();
+  const levels = await page.locator('.rr-spec').evaluateAll((els) => els.map((e) => e.querySelector('[role="img"]')?.getAttribute('aria-label') ?? null));
+  const rank = (l: string | null) => (l === 'High' ? 0 : l === 'Medium' ? 1 : l === 'Low' ? 2 : 3);
+  expect(levels.length).toBeGreaterThan(5);
+  expect(levels[0]).toBe('High');
+  expect(levels.map(rank)).toEqual([...levels.map(rank)].sort((a, b) => a - b));
 });

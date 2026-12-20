@@ -176,6 +176,10 @@ function PrototypeTools() {
         <input type="checkbox" checked={s.cardImages} onChange={(e) => s.set({ cardImages: e.target.checked })} />
         Show card images (linked from Scryfall)
       </label>
+      <label className="check">
+        <input type="checkbox" checked={s.devNotes} onChange={(e) => s.set({ devNotes: e.target.checked })} />
+        Show development notes (how profile values were decided)
+      </label>
       <fieldset className="field">
         <legend>Simulated network delay{mode === 'catalog' ? ' (sample data only)' : ''}</legend>
         <div className="segmented">

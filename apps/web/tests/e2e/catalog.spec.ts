@@ -77,7 +77,9 @@ test('M4a-03 approved color rules on real identities (W, B required; R optional)
 
 test('M7 primary playstyle: tagged strategies match, unknown commanders are "Not yet evaluated"', async ({ page }) => {
   await page.goto('/#/explorer/commanders');
-  await expect(page.getByText(/Most commanders have only suggested strategies so far/)).toBeVisible();
+  // Specs are sort options on the results now (20 Dec 2026): no preferences block, no Require box.
+  await expect(page.getByText('More preferences')).toHaveCount(0);
+  await expect(page.getByText('Require', { exact: true })).toHaveCount(0);
   await page.goto('/#/explorer/results?type=commanders&c=G!&p=tokens');
   await expect(page.getByRole('heading', { name: /Not yet evaluated/ })).toBeVisible();
   await expect(page.locator('.rr-tags', { hasText: /\/5/ })).toHaveCount(0);
@@ -113,8 +115,9 @@ test('M4a-06 card detail: provenance, unknown is not zero, real printings', asyn
   await expect(page.getByText(/Card data: Scryfall · as of/)).toBeVisible();
   await expect(facts(page)).toContainText('Can be your commander');
   // M7: a reviewed v0.3 profile (benchmark batch), never 1–5 scores.
-  await expect(page.getByText(/Reviewed profile/)).toBeVisible();
-  await expect(page.getByRole('button', { name: /Removal resilience/ })).toBeVisible();
+  await expect(page.getByText(/Reviewed profile/)).toHaveCount(0); // development notes are off for testers
+  await expect(page.locator('.metric .tag')).toHaveCount(0);
+  await expect(page.locator('.metric-label', { hasText: 'Removal resilience' })).toBeVisible();
   await expect(page.getByText('Counters', { exact: true })).toBeVisible();
   await page.getByText('Combos and interactions').click();
   await expect(page.getByText(/Unknown — not “no combos”/)).toBeVisible();
@@ -192,7 +195,7 @@ test('M4a-10 compare shows v0.3 fields for real commanders, not scores', async (
   }
   await page.getByRole('link', { name: 'Compare 2 commanders' }).click();
   await expect(page.getByRole('rowheader', { name: 'Removal resilience' })).toBeVisible();
-  await expect(page.locator('td strong', { hasText: 'Medium' }).first()).toBeVisible(); // Kenrith: toughness 5
+  await expect(page.locator('td [role="img"][aria-label="Medium"]').first()).toBeVisible(); // Kenrith: toughness 5, as a bar
   await expect(page.locator('td strong', { hasText: /\/5$/ })).toHaveCount(0);
 });
 

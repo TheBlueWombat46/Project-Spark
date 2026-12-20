@@ -12,6 +12,8 @@ export interface DevSettings {
   dataMode: 'catalog' | 'sample';
   /** Show linked card images from Scryfall when available (placeholder frames otherwise). */
   cardImages: boolean;
+  /** Development notes: how each profile value was decided (rule, reviewed, suggested) and explanations. Off for testers. */
+  devNotes: boolean;
   set: (p: Partial<Omit<DevSettings, 'set'>>) => void;
 }
 
@@ -25,13 +27,14 @@ export const useDevSettings = create<DevSettings>()(
       chaosSeed: null,
       dataMode: 'catalog',
       cardImages: true,
+      devNotes: false,
       set: (p) => set(p),
     }),
     {
       name: 'mtgc.dev.v1',
-      version: 2,
-      // v1 had no data mode: keep the reviewer's tools, start them on the real catalog.
-      migrate: (old) => ({ ...(old as object), dataMode: 'catalog', cardImages: true }) as DevSettings,
+      version: 3,
+      // v1 had no data mode; v2 had no development notes. Keep the reviewer's other tools.
+      migrate: (old, v) => ({ ...(v < 2 ? { dataMode: 'catalog', cardImages: true } : {}), devNotes: false, ...(old as object) }) as DevSettings,
     },
   ),
 );

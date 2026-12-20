@@ -408,3 +408,5 @@ button, input, select { font: inherit; color: inherit; }
 .floor-ceiling dt { font-weight: 600; color: var(--muted); }
 .floor-ceiling dd { margin: 0 0 6px; }
 .specs-h { font-size: 1rem; margin: 14px 0 6px; }
+.compare-level { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
+.rr-spec { margin-left: auto; }

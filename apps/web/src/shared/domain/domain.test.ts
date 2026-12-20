@@ -7,7 +7,7 @@ import { decodeSelection, identityToColors } from './colors';
 import { defaultCriteria, randomCommander, searchCommanders, suggestRelaxations, countCommanders } from './commanderSearch';
 import { cardOwnership, validateCollection } from './ownership';
 import { mulberry32, pickUniform } from './sampler';
-import { groupItems, sortItems } from './sortGroup';
+import { dependenceOf, groupItems, sortItems } from './sortGroup';
 
 const cands = __fixture.candidates;
 const crit = (patch: Partial<ReturnType<typeof defaultCriteria>>) => ({ ...defaultCriteria(), ...patch });
@@ -144,6 +144,17 @@ describe('Chaos sampler (T36–T38)', () => {
 });
 
 describe('sort and group (T41–T42)', () => {
+  it('sorts by removal resilience (High first) and dependence (Low first), unknown last', () => {
+    const profiled = cands.filter((x) => x.card.commanderEligible);
+    const res = sortItems(profiled, 'resilience').map((x) => x.profile?.resilience.level ?? null);
+    const rank = (l: string | null) => (l === 'High' ? 0 : l === 'Medium' ? 1 : l === 'Low' ? 2 : 3);
+    expect(res.map(rank)).toEqual([...res.map(rank)].sort((a, b) => a - b));
+    expect(res.at(-1)).toBeNull();
+    const dep = sortItems(profiled, 'dependence', 'tokens').map((x) => dependenceOf(x.profile, 'tokens'));
+    const d = (l: string | null) => (l === 'Low' ? 0 : l === 'Medium' ? 1 : l === 'High' ? 2 : 3);
+    expect(dep.map(d)).toEqual([...dep.map(d)].sort((a, b) => a - b));
+    expect(dep.slice(0, 3).every((l) => l === 'Low')).toBe(true);
+  });
   const items = SAMPLE_CARDS.map((card) => ({ card }));
   it('sorts stably with an ID tie-break', () => {
     const a = sortItems(items, 'manaValue');

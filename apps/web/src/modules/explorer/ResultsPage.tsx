@@ -7,7 +7,9 @@ import {
 import { type CardIdentity, type CommanderProfile, type GroupKey, type SortKey } from '../../shared/data/contracts';
 import { usePorts } from '../../shared/data/DataContext';
 import type { Relaxation } from '../../shared/domain/commanderSearch';
-import { groupItems, primaryType, sortItems } from '../../shared/domain/sortGroup';
+import { dependenceOf, groupItems, primaryType, sortItems } from '../../shared/domain/sortGroup';
+import { LevelBadge } from '../../shared/components/LevelBadge';
+import { useDevSettings } from '../../shared/state/devSettings';
 import { useAsync } from '../../shared/hooks/useAsync';
 import { useScrollRestore } from '../../shared/hooks/useScrollRestore';
 import { useWorkspace } from '../../shared/state/workspace';
@@ -58,10 +60,14 @@ export function ResultsPage() {
     return { items: r.items.map((card) => ({ card })), notEvaluated: [], notices: [], relaxations: [] };
   }, [key, type]);
 
-  const sortKey: SortKey = type === 'cards' && view.sort === 'relevance' ? 'name' : view.sort;
+  const devNotes = useDevSettings((d) => d.devNotes);
+  const commanderOnly = view.sort === 'relevance' || view.sort === 'resilience' || view.sort === 'dependence';
+  const sortKey: SortKey = type === 'cards' && commanderOnly ? 'name' : view.sort;
+  const primaryTag = type === 'commanders' ? paramsToCommander(params).primary : null;
+  const primary = primaryTag && primaryTag !== 'other' ? primaryTag : null;
   const groups = useMemo(
-    () => (s.status === 'success' ? groupItems(sortItems(s.data.items, sortKey), view.group) : []),
-    [s.status, s.data, sortKey, view.group],
+    () => (s.status === 'success' ? groupItems(sortItems(s.data.items, sortKey, primary), view.group) : []),
+    [s.status, s.data, sortKey, view.group, primary],
   );
   const total = s.status === 'success' ? s.data.items.length + s.data.notEvaluated.length : 0;
 
@@ -122,8 +128,12 @@ export function ResultsPage() {
               <span className="rr-type">{it.card.faces[0]!.typeLine}</span>
               <IdentityPips mask={it.card.identityMask} />
               {it.profile && it.profile.strategies.length > 0 && (
-                <span className="rr-tags">{it.profile.strategies.slice(0, 2).map((st) => st.name).join(' · ')}{it.profile.tier === 'computed' ? ' (suggested)' : ''}</span>
+                <span className="rr-tags">{it.profile.strategies.slice(0, 2).map((st) => st.name).join(' · ')}{devNotes && it.profile.tier === 'computed' ? ' (suggested)' : ''}</span>
               )}
+              {(sortKey === 'resilience' || sortKey === 'dependence') && (() => {
+                const lv = sortKey === 'resilience' ? it.profile?.resilience.level : dependenceOf(it.profile, primary);
+                return <span className="rr-spec">{lv ? <LevelBadge level={lv} /> : <span className="muted small">Not yet evaluated</span>}</span>;
+              })()}
             </Link>
           </li>
         ))}
@@ -222,8 +232,18 @@ export function ResultsPage() {
                 {type === 'commanders' && <option value="relevance">Best match</option>}
                 <option value="name">Name</option>
                 <option value="manaValue">Mana value</option>
+                {type === 'commanders' && <>
+                  <option value="resilience">Removal resilience (high first)</option>
+                  <option value="dependence">Commander dependence (low first)</option>
+                  <option disabled>Consistency (not available yet)</option>
+                  <option disabled>Explosive potential (not available yet)</option>
+                  <option disabled>Piloting complexity (not available yet)</option>
+                </>}
               </select>
             </label>
+            {type === 'commanders' && (sortKey === 'resilience' || sortKey === 'dependence') && (
+              <p className="muted small">Commanders without this rating are listed last.{sortKey === 'dependence' && !primary ? ' With no primary playstyle, each commander’s lowest dependence is used.' : ''}</p>
+            )}
             <label className="field"><span>Group by</span>
               <select value={view.group} onChange={(e) => setView({ group: e.target.value as GroupKey })}>
                 <option value="none">No grouping</option>
