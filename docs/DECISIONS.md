@@ -283,3 +283,7 @@ Re-test checklist all passed. Owner changes, approved by the owner and applied:
 Record of everything accomplished and discussed in M6: https://claude.ai/artifact/FDxq6VAtN7kf2bDbZkCxkT
 
 **Note for later (owner, 20 Dec 2026): rebuild the preferences filter** once commander profiles are more established. The "More preferences" block and Require box were removed (D-M7-12); specs are sort options for now. Revisit with a fuller rating set (after the deck database, D-M7-10), including methods for consistency, explosive potential and piloting complexity.
+
+## M7 closed (20 Dec 2026)
+
+Owner re-test passed; M7 closed. Overview: https://claude.ai/artifact/WscbgBSM15U1zabiU6x4F7 · report: docs/milestones/M7-report.md. (The 20 Dec "M6 overview" covers M6 research and links to M7.) Next: M8 release hardening, plan for approval.
